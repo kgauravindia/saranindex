@@ -672,6 +672,152 @@ require_once __DIR__ . '/includes/header.php';
         </div>
     </div>
 
+    <!-- Official Veterinary Camp & Animal Hospital Directory (saran.nic.in/veterinary-camp/) -->
+    <div id="veterinary-camp" class="pt-4 mb-5">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+            <div class="card-header text-white py-3 px-4 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%);">
+                <div>
+                    <h4 class="fw-bold font-heading mb-0 text-white d-flex align-items-center gap-2">
+                        <i class="bi bi-heart-pulse-fill text-warning"></i> Sonpur Mela Veterinary Camp & Animal Hospital Doctors
+                    </h4>
+                    <small class="text-white-50">Official 24x7 animal healthcare and ward doctors deployed by District Administration Saran.</small>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="category/agriculture/agri-veterinary-doctors" class="btn btn-warning btn-sm rounded-pill fw-bold text-dark px-3">
+                        <i class="bi bi-people-fill me-1"></i> View All Veterinary Doctors
+                    </a>
+                    <a href="https://saran.nic.in/veterinary-camp/" target="_blank" rel="noopener" class="badge bg-white text-dark text-decoration-none px-2.5 py-1.5 rounded-pill small">
+                        Source: saran.nic.in <i class="bi bi-box-arrow-up-right ms-0.5"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="p-4">
+                <div class="row g-3">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-success text-white rounded-pill px-2 py-0.5 extra-small fw-bold">Mela Incharge</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">Dr. Alok Singh</h6>
+                            <p class="text-muted extra-small mb-2">Animal Husbandry Camp Incharge</p>
+                            <a href="tel:7903721700" class="btn btn-outline-success btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 7903721700
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-primary text-white rounded-pill px-2 py-0.5 extra-small fw-bold">Horse Ward (Ghoda Bazar)</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">Dr. Jyoti Kumar</h6>
+                            <p class="text-muted extra-small mb-2">Equine Care & Fitness Check</p>
+                            <a href="tel:8986018637" class="btn btn-outline-primary btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 8986018637
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-info-subtle text-info-emphasis rounded-pill px-2 py-0.5 extra-small fw-bold">Cow Ward</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">Dr. Mukesh Kumar</h6>
+                            <p class="text-muted extra-small mb-2">Bovine Health & Treatment</p>
+                            <a href="tel:9334054184" class="btn btn-outline-info btn-sm w-100 rounded-pill fw-bold font-monospace text-dark">
+                                <i class="bi bi-telephone-fill me-1"></i> 9334054184
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-warning-subtle text-dark rounded-pill px-2 py-0.5 extra-small fw-bold">Elephant Bazar</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">Dr. Meenu Kumari</h6>
+                            <p class="text-muted extra-small mb-2">Pachyderm & Large Animal Care</p>
+                            <a href="tel:9523807500" class="btn btn-outline-warning text-dark btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 9523807500
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-secondary-subtle text-dark rounded-pill px-2 py-0.5 extra-small fw-bold">Bail Bazar (Bull Market)</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">Dr. Vipin Kumar</h6>
+                            <p class="text-muted extra-small mb-2">Bull Health & Foot/Mouth Care</p>
+                            <a href="tel:9835413696" class="btn btn-outline-secondary btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 9835413696
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-secondary-subtle text-dark rounded-pill px-2 py-0.5 extra-small fw-bold">Goat Ward (Bakri Bazar)</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">Dr. Mukesh Kumar</h6>
+                            <p class="text-muted extra-small mb-2">Caprine Medicine & Deworming</p>
+                            <a href="tel:9693061384" class="btn btn-outline-secondary btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 9693061384
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-dark text-white rounded-pill px-2 py-0.5 extra-small fw-bold">Buffalo Ward</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">Dr. Menka Kumari</h6>
+                            <p class="text-muted extra-small mb-2">Bovine Treatment & Emergency Care</p>
+                            <a href="tel:6203253595" class="btn btn-outline-dark btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 6203253595
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-secondary-subtle text-dark rounded-pill px-2 py-0.5 extra-small fw-bold">Baghsala Section</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">Dr. Vinita Yashvir</h6>
+                            <p class="text-muted extra-small mb-2">Livestock Checkup & Care</p>
+                            <a href="tel:7301859947" class="btn btn-outline-secondary btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 7301859947
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-danger-subtle text-danger rounded-pill px-2 py-0.5 extra-small fw-bold">Veterinary Hospital Sonpur</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">Dr. Vijay Prasad Mandal</h6>
+                            <p class="text-muted extra-small mb-2">Govt. Hospital OPD & Clinical Care</p>
+                            <a href="tel:9155688071" class="btn btn-outline-danger btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 9155688071
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-danger text-white rounded-pill px-2 py-0.5 extra-small fw-bold">Night Emergency Hospital</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">Dr. Ranjan Kumar</h6>
+                            <p class="text-muted extra-small mb-2">24x7 Night Emergency Response</p>
+                            <a href="tel:7903844504" class="btn btn-danger btn-sm w-100 rounded-pill fw-bold font-monospace text-white">
+                                <i class="bi bi-telephone-fill me-1"></i> 7903844504
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-success text-white rounded-pill px-2 py-0.5 extra-small fw-bold">Mobile Ambulance Van</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">Dr. Alok Singh</h6>
+                            <p class="text-muted extra-small mb-2">Dist. Animal Husbandry Ambulance</p>
+                            <a href="tel:7903721700" class="btn btn-success btn-sm w-100 rounded-pill fw-bold font-monospace text-white">
+                                <i class="bi bi-telephone-fill me-1"></i> 7903721700
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-danger text-white rounded-pill px-2 py-0.5 extra-small fw-bold">Night Service Pandal Camp</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">Dr. Akhilesh Thakur</h6>
+                            <p class="text-muted extra-small mb-2">24x7 Main Animal Pandal Camp</p>
+                            <a href="tel:9934728962" class="btn btn-danger btn-sm w-100 rounded-pill fw-bold font-monospace text-white">
+                                <i class="bi bi-telephone-fill me-1"></i> 9934728962
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Verified Sonpur Local Directory Section -->
     <div class="pt-4 mb-5">
         <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">

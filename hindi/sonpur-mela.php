@@ -651,6 +651,152 @@ require_once __DIR__ . '/includes/header.php';
         </div>
     </div>
 
+    <!-- आधिकारिक पशु चिकित्सा शिविर एवं अस्पताल निर्देशिका (saran.nic.in/veterinary-camp/) -->
+    <div id="veterinary-camp" class="pt-4 mb-5">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+            <div class="card-header text-white py-3 px-4 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%);">
+                <div>
+                    <h4 class="fw-bold font-heading mb-0 text-white d-flex align-items-center gap-2">
+                        <i class="bi bi-heart-pulse-fill text-warning"></i> सोनपुर मेला पशु चिकित्सा शिविर एवं पशु चिकित्सक हेल्पलाइन
+                    </h4>
+                    <small class="text-white-50">सारण जिला प्रशासन द्वारा मेला क्षेत्र में तैनात 24x7 पशु चिकित्सा एवं विभिन्न वार्डों के डॉक्टर।</small>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="category/agriculture/agri-veterinary-doctors" class="btn btn-warning btn-sm rounded-pill fw-bold text-dark px-3">
+                        <i class="bi bi-people-fill me-1"></i> सभी पशु चिकित्सक देखें
+                    </a>
+                    <a href="https://saran.nic.in/veterinary-camp/" target="_blank" rel="noopener" class="badge bg-white text-dark text-decoration-none px-2.5 py-1.5 rounded-pill small">
+                        स्रोत: saran.nic.in <i class="bi bi-box-arrow-up-right ms-0.5"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="p-4">
+                <div class="row g-3">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-success text-white rounded-pill px-2 py-0.5 extra-small fw-bold">मेला प्रभारी</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">डॉ. आलोक सिंह</h6>
+                            <p class="text-muted extra-small mb-2">पशुपालन शिविर प्रभारी</p>
+                            <a href="tel:7903721700" class="btn btn-outline-success btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 7903721700
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-primary text-white rounded-pill px-2 py-0.5 extra-small fw-bold">घोड़ा वार्ड (घोड़ा बाजार)</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">डॉ. ज्योति कुमार</h6>
+                            <p class="text-muted extra-small mb-2">अश्व चिकित्सा एवं फिटनेस जांच</p>
+                            <a href="tel:8986018637" class="btn btn-outline-primary btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 8986018637
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-info-subtle text-info-emphasis rounded-pill px-2 py-0.5 extra-small fw-bold">गाय वार्ड</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">डॉ. मुकेश कुमार</h6>
+                            <p class="text-muted extra-small mb-2">गौवंश स्वास्थ्य एवं चिकित्सा</p>
+                            <a href="tel:9334054184" class="btn btn-outline-info btn-sm w-100 rounded-pill fw-bold font-monospace text-dark">
+                                <i class="bi bi-telephone-fill me-1"></i> 9334054184
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-warning-subtle text-dark rounded-pill px-2 py-0.5 extra-small fw-bold">हाथी बाजार</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">डॉ. मीनू कुमारी</h6>
+                            <p class="text-muted extra-small mb-2">विशालकाय पशु चिकित्सा एवं जांच</p>
+                            <a href="tel:9523807500" class="btn btn-outline-warning text-dark btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 9523807500
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-secondary-subtle text-dark rounded-pill px-2 py-0.5 extra-small fw-bold">बैल बाजार</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">डॉ. विपिन कुमार</h6>
+                            <p class="text-muted extra-small mb-2">बैल स्वास्थ्य एवं खुरपका-मुंहपका देखरेख</p>
+                            <a href="tel:9835413696" class="btn btn-outline-secondary btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 9835413696
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-secondary-subtle text-dark rounded-pill px-2 py-0.5 extra-small fw-bold">बकरी वार्ड (बकरी बाजार)</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">डॉ. मुकेश कुमार</h6>
+                            <p class="text-muted extra-small mb-2">अजा-मेष चिकित्सा एवं कृमिनाशक</p>
+                            <a href="tel:9693061384" class="btn btn-outline-secondary btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 9693061384
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-dark text-white rounded-pill px-2 py-0.5 extra-small fw-bold">भैंस वार्ड</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">डॉ. मेनका कुमारी</h6>
+                            <p class="text-muted extra-small mb-2">महिष चिकित्सा एवं आपातकालीन देखरेख</p>
+                            <a href="tel:6203253595" class="btn btn-outline-dark btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 6203253595
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-secondary-subtle text-dark rounded-pill px-2 py-0.5 extra-small fw-bold">बाघसाला खंड</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">डॉ. विनीता यशवीर</h6>
+                            <p class="text-muted extra-small mb-2">पशु स्वास्थ्य परीक्षण व चिकित्सा</p>
+                            <a href="tel:7301859947" class="btn btn-outline-secondary btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 7301859947
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-danger-subtle text-danger rounded-pill px-2 py-0.5 extra-small fw-bold">पशु चिकित्सालय सोनपुर</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">डॉ. विजय प्रसाद मंडल</h6>
+                            <p class="text-muted extra-small mb-2">प्रथम वर्गीय सरकारी अस्पताल ओपीडी</p>
+                            <a href="tel:9155688071" class="btn btn-outline-danger btn-sm w-100 rounded-pill fw-bold font-monospace">
+                                <i class="bi bi-telephone-fill me-1"></i> 9155688071
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-danger text-white rounded-pill px-2 py-0.5 extra-small fw-bold">रात्रि आपातकालीन सेवा</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">डॉ. रंजन कुमार</h6>
+                            <p class="text-muted extra-small mb-2">24x7 रात्रि आपातकालीन पशु चिकित्सा</p>
+                            <a href="tel:7903844504" class="btn btn-danger btn-sm w-100 rounded-pill fw-bold font-monospace text-white">
+                                <i class="bi bi-telephone-fill me-1"></i> 7903844504
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-success text-white rounded-pill px-2 py-0.5 extra-small fw-bold">मोबाइल एम्बुलेंस वैन</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">डॉ. आलोक सिंह</h6>
+                            <p class="text-muted extra-small mb-2">जिला पशुपालन कार्यालय सचल सेवा</p>
+                            <a href="tel:7903721700" class="btn btn-success btn-sm w-100 rounded-pill fw-bold font-monospace text-white">
+                                <i class="bi bi-telephone-fill me-1"></i> 7903721700
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <span class="badge bg-danger text-white rounded-pill px-2 py-0.5 extra-small fw-bold">रात्रि सेवा मुख्य पंडाल</span>
+                            <h6 class="fw-bold text-dark mt-1.5 mb-1">डॉ. अखिलेश ठाकुर</h6>
+                            <p class="text-muted extra-small mb-2">24x7 मुख्य पशुपालन पंडाल शिविर</p>
+                            <a href="tel:9934728962" class="btn btn-danger btn-sm w-100 rounded-pill fw-bold font-monospace text-white">
+                                <i class="bi bi-telephone-fill me-1"></i> 9934728962
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- सोनपुर प्रखंड की सत्यापित सेवाएं -->
     <div class="pt-4 mb-5">
         <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
