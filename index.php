@@ -84,6 +84,8 @@ if (empty($top_categories)) {
         <div class="d-flex align-items-center justify-content-center flex-wrap gap-2 pt-2">
             <span class="text-white-50 small fw-semibold me-1"><i class="bi bi-lightning-charge-fill text-warning me-1"></i>Popular:</span>
             <a href="sonpur-mela" class="hero-tag-pill" style="background: rgba(245, 158, 11, 0.25); border-color: rgba(245, 158, 11, 0.6); color: #fef08a;"><i class="bi bi-fire text-warning me-1"></i> Sonpur Mela</a>
+            <a href="pincode.php" class="hero-tag-pill" style="background: rgba(56, 189, 248, 0.25); border-color: rgba(56, 189, 248, 0.6); color: #bae6fd;"><i class="bi bi-mailbox2 text-info me-1"></i> PIN Codes & Post Offices</a>
+            <a href="ifsc.php" class="hero-tag-pill"><i class="bi bi-bank2 text-warning me-1"></i> Bank IFSC</a>
             <a href="search?q=Doctor" class="hero-tag-pill"><i class="bi bi-heart-pulse text-danger me-1"></i> Doctors</a>
             <a href="search?q=School" class="hero-tag-pill"><i class="bi bi-mortarboard text-warning me-1"></i> Schools</a>
             <a href="panchayat" class="hero-tag-pill"><i class="bi bi-building text-info me-1"></i> 318 Panchayats</a>
@@ -346,6 +348,70 @@ if (empty($top_categories)) {
                     <a href="whos-who" class="btn btn-warning text-dark fw-bold rounded-pill px-4 py-2 shadow-sm">
                         <i class="bi bi-people-fill me-1"></i> Explore Who's Who <i class="bi bi-arrow-right ms-1"></i>
                     </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Postal & PIN Code Directory Quick Access Showcase Banner -->
+        <div class="card border-0 rounded-4 shadow-sm mt-3 p-4 bg-white border overflow-hidden position-relative">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-7">
+                    <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+                        <span class="badge bg-primary text-white fw-bold rounded-pill px-3 py-1 small">
+                            <i class="bi bi-mailbox2 me-1"></i>Official Indian Postal Directory
+                        </span>
+                        <span class="badge bg-warning-subtle text-dark border border-warning-subtle rounded-pill px-2.5 py-1 small fw-semibold">
+                            <i class="bi bi-geo-alt-fill text-danger me-1"></i>Saran District (Chapra)
+                        </span>
+                    </div>
+                    <h3 class="fw-bold font-heading text-dark mb-1 fs-4">
+                        Saran Post Offices & PIN Code Directory
+                    </h3>
+                    <p class="text-secondary small mb-3">
+                        Comprehensive registry of all Head Post Offices (H.O), Sub Offices (S.O), Branch Offices (B.O), and 1,800+ delivery localities across all 20 blocks of Saran district.
+                    </p>
+
+                    <!-- Popular PIN Code Quick Chips -->
+                    <div class="d-flex flex-wrap gap-1.5 align-items-center">
+                        <span class="text-muted extra-small fw-bold text-uppercase me-1"><i class="bi bi-pin-map-fill text-danger"></i> Popular PINs:</span>
+                        <a href="pincode.php?code=841301" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841301 <small class="text-muted">(Chapra Sadar)</small></a>
+                        <a href="pincode.php?code=841419" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841419 <small class="text-muted">(Mirzapur / Amnour)</small></a>
+                        <a href="pincode.php?code=841418" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841418 <small class="text-muted">(Marhaura)</small></a>
+                        <a href="pincode.php?code=841101" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841101 <small class="text-muted">(Sonepur)</small></a>
+                        <a href="pincode.php?code=841219" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841219 <small class="text-muted">(Parsa)</small></a>
+                        <a href="pincode.php?code=841207" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841207 <small class="text-muted">(Dighwara)</small></a>
+                        <a href="pincode.php?code=841208" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841208 <small class="text-muted">(Ekma)</small></a>
+                        <a href="pincode.php?code=841403" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841403 <small class="text-muted">(Baniapur)</small></a>
+                        <a href="pincode.php?code=841417" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841417 <small class="text-muted">(Mashrakh)</small></a>
+                        <a href="pincode.php?code=841311" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841311 <small class="text-muted">(Garkha)</small></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="p-3.5 bg-light rounded-4 border">
+                        <form action="pincode.php" method="GET" class="mb-2.5">
+                            <label class="form-label small fw-bold text-dark mb-1.5 d-flex align-items-center gap-1">
+                                <i class="bi bi-search text-primary"></i> Lookup 6-Digit PIN Code:
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-secondary-subtle text-primary">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                </span>
+                                <input type="text" name="code" class="form-control font-monospace fw-bold border-secondary-subtle" placeholder="e.g. 841301 or 841419" maxlength="6" pattern="[0-9]{6}" required>
+                                <button class="btn btn-primary fw-bold px-3" type="submit">
+                                    Lookup
+                                </button>
+                            </div>
+                        </form>
+                        <div class="d-flex align-items-center justify-content-between pt-2 border-top gap-2 flex-wrap">
+                            <a href="pincode.php" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold">
+                                <i class="bi bi-mailbox2 me-1"></i> Postal Directory
+                            </a>
+                            <a href="ifsc.php" class="btn btn-outline-secondary btn-sm rounded-pill fw-semibold">
+                                <i class="bi bi-bank2 me-1"></i> Bank IFSC Search
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
