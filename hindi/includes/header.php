@@ -16,6 +16,9 @@ $meta_description = $meta_description ?? 'सारण इंडेक्स स
 
       gtag('config', 'G-JXF2R5T3F0');
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1272970612043134"
+         crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="<?php echo HINDI_BASE_URL; ?>">
