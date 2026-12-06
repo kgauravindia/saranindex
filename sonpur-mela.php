@@ -138,14 +138,17 @@ require_once __DIR__ . '/includes/header.php';
                         <i class="bi bi-fire fs-6"></i>
                         <span>Asia's Largest Historic Fair • Harihar Kshetra</span>
                     </span>
+                    <a href="https://sonepurmela.in/" target="_blank" rel="noopener" class="badge bg-white bg-opacity-20 text-white rounded-pill px-3 py-1.5 small fw-semibold text-decoration-none border border-white border-opacity-25">
+                        <i class="bi bi-globe2 text-warning me-1"></i> sonepurmela.in <i class="bi bi-box-arrow-up-right ms-1" style="font-size:0.65rem;"></i>
+                    </a>
                     <a href="https://saran.nic.in/festival/sonepur-mela/" target="_blank" rel="noopener" class="badge bg-white bg-opacity-20 text-white rounded-pill px-3 py-1.5 small fw-semibold text-decoration-none border border-white border-opacity-25">
-                        <i class="bi bi-patch-check-fill text-warning me-1"></i> Official Ref: saran.nic.in <i class="bi bi-box-arrow-up-right ms-1" style="font-size:0.65rem;"></i>
+                        <i class="bi bi-patch-check-fill text-warning me-1"></i> saran.nic.in <i class="bi bi-box-arrow-up-right ms-1" style="font-size:0.65rem;"></i>
                     </a>
                     <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3 py-1.5 small fw-semibold">
                         <i class="bi bi-geo-alt-fill text-warning me-1"></i> Sonpur, Saran (Bihar)
                     </span>
                     <span class="badge bg-success rounded-pill px-3 py-1.5 small fw-semibold">
-                        <i class="bi bi-calendar-event me-1"></i> Kartik Purnima Annual Celebration
+                        <i class="bi bi-calendar-event me-1"></i> 22 Nov – 23 Dec 2026 (32 Days)
                     </span>
                 </div>
 
@@ -188,8 +191,12 @@ require_once __DIR__ . '/includes/header.php';
 
                     <ul class="list-unstyled mb-0 d-flex flex-column gap-2.5 font-sans" style="font-size: 0.9rem;">
                         <li class="d-flex align-items-center justify-content-between border-bottom pb-2">
-                            <span class="text-muted"><i class="bi bi-calendar3 me-1.5 text-primary"></i>Period</span>
-                            <strong class="text-dark">Kartik Purnima (~30 Days)</strong>
+                            <span class="text-muted"><i class="bi bi-calendar3 me-1.5 text-primary"></i>2026 Dates</span>
+                            <strong class="text-dark">22 Nov – 23 Dec 2026</strong>
+                        </li>
+                        <li class="d-flex align-items-center justify-content-between border-bottom pb-2">
+                            <span class="text-muted"><i class="bi bi-brightness-high me-1.5 text-warning"></i>Kartik Purnima</span>
+                            <strong class="text-dark">24 Nov 2026 (Main Snan)</strong>
                         </li>
                         <li class="d-flex align-items-center justify-content-between border-bottom pb-2">
                             <span class="text-muted"><i class="bi bi-water me-1.5 text-info"></i>Confluence</span>
@@ -244,8 +251,8 @@ require_once __DIR__ . '/includes/header.php';
             <div class="card border-0 shadow-sm rounded-4 p-3.5 text-center h-100 bg-white border-top border-4 border-success">
                 <div class="text-success fs-2 mb-1"><i class="bi bi-calendar-check"></i></div>
                 <div class="display-6 fw-bolder text-dark font-heading mb-0">32 Days</div>
-                <div class="text-muted small fw-semibold">Fair Duration</div>
-                <div class="badge bg-success-subtle text-success rounded-pill mt-2 px-2.5 py-1 small fw-bold">Nov - Dec Annually</div>
+                <div class="text-muted small fw-semibold">Fair Duration (2026)</div>
+                <div class="badge bg-success-subtle text-success rounded-pill mt-2 px-2.5 py-1 small fw-bold">22 Nov – 23 Dec 2026</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
@@ -253,7 +260,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="text-danger fs-2 mb-1"><i class="bi bi-telephone-outbound"></i></div>
                 <div class="display-6 fw-bolder text-dark font-heading mb-0">24x7</div>
                 <div class="text-muted small fw-semibold">Mela Control Room</div>
-                <div class="badge bg-danger-subtle text-danger rounded-pill mt-2 px-2.5 py-1 small fw-bold">06158-222201 / 112</div>
+                <div class="badge bg-danger-subtle text-danger rounded-pill mt-2 px-2.5 py-1 small fw-bold">06158-222536 / 112</div>
             </div>
         </div>
     </div>
@@ -561,6 +568,70 @@ require_once __DIR__ . '/includes/header.php';
         </div>
     </div>
 
+    <!-- 2026 Official Parking Zones, Prohibited Items & Fair Guidelines (sonepurmela.in) -->
+    <div id="parking-and-rules" class="pt-2 mb-5">
+        <div class="row g-4">
+            <!-- 7 Designated Parking Zones -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100 p-4 bg-white">
+                    <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-3 bg-primary-subtle text-primary p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <i class="bi bi-p-square-fill fs-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold font-heading text-dark mb-0">7 Designated Parking Zones</h5>
+                                <small class="text-muted">Official vehicle parking sites (sonepurmela.in)</small>
+                            </div>
+                        </div>
+                        <span class="badge bg-primary text-white rounded-pill px-2.5 py-1">7 Sites</span>
+                    </div>
+                    <div class="row g-2 small">
+                        <div class="col-sm-6"><div class="p-2.5 rounded-3 bg-light border"><strong class="text-primary font-monospace">01.</strong> Near ANM School Parking</div></div>
+                        <div class="col-sm-6"><div class="p-2.5 rounded-3 bg-light border"><strong class="text-primary font-monospace">02.</strong> Opposite SBI Parking</div></div>
+                        <div class="col-sm-6"><div class="p-2.5 rounded-3 bg-light border"><strong class="text-primary font-monospace">03.</strong> Shivvachan Chowk Parking</div></div>
+                        <div class="col-sm-6"><div class="p-2.5 rounded-3 bg-light border"><strong class="text-primary font-monospace">04.</strong> Near Anandpur Chowk</div></div>
+                        <div class="col-sm-6"><div class="p-2.5 rounded-3 bg-light border"><strong class="text-primary font-monospace">05.</strong> Near Hariharnath Dharamshala</div></div>
+                        <div class="col-sm-6"><div class="p-2.5 rounded-3 bg-light border"><strong class="text-primary font-monospace">06.</strong> Barbatta Chowk Parking</div></div>
+                        <div class="col-12"><div class="p-2.5 rounded-3 bg-light border"><strong class="text-primary font-monospace">07.</strong> Railway Parking near Main Pandal</div></div>
+                    </div>
+                    <div class="mt-3 pt-2 border-top d-flex align-items-center justify-content-between flex-wrap gap-2">
+                        <small class="text-muted"><i class="bi bi-mic-fill text-warning me-1"></i><strong>Sonpur Idol 2026:</strong> Season 2 (Junior & Senior)</small>
+                        <a href="https://wa.me/919430022220" target="_blank" rel="noopener" class="btn btn-success btn-sm rounded-pill px-3 fw-semibold">
+                            <i class="bi bi-whatsapp me-1"></i> AI Helpdesk: +91 94300 22220
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prohibited Items & Visitor Guidelines -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100 p-4 bg-white border-top border-4 border-danger">
+                    <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-3 bg-danger-subtle text-danger p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <i class="bi bi-exclamation-octagon-fill fs-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold font-heading text-dark mb-0">Prohibited Items & Fair Guidelines</h5>
+                                <small class="text-muted">Mandatory District Administration regulations</small>
+                            </div>
+                        </div>
+                        <span class="badge bg-danger text-white rounded-pill px-2.5 py-1">Strictly Banned</span>
+                    </div>
+                    <ul class="list-unstyled small text-secondary mb-3 d-flex flex-column gap-1.5">
+                        <li><i class="bi bi-x-circle-fill text-danger me-1.5"></i> <strong>Wildlife Protection:</strong> Sale/purchase of <strong>birds</strong> and <strong>elephants</strong> (banned since 2004 under Wildlife Protection Act, 1972).</li>
+                        <li><i class="bi bi-x-circle-fill text-danger me-1.5"></i> <strong>Alcohol & Intoxicants:</strong> Complete ban on liquor across the fairground & Bihar.</li>
+                        <li><i class="bi bi-x-circle-fill text-danger me-1.5"></i> <strong>Hazardous Materials:</strong> Explosives, fire-starting & flammable materials, gas cylinders, pressurized containers, poisons, oxidizers, infectious or radioactive substances.</li>
+                    </ul>
+                    <div class="p-2.5 rounded-3 bg-success-subtle text-success-emphasis small">
+                        <i class="bi bi-info-circle-fill me-1"></i> <strong>Entry Fee:</strong> Entry to the open fairground is <strong>free</strong> (rides, shows, and exhibitions have separate tickets). Bathe only at designated barricaded Sangam Ghats.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 24x7 Helplines & Emergency Support Section -->
     <div id="helpline" class="pt-4 mb-5">
         <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
@@ -591,9 +662,9 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="helpline-box p-3.5 h-100 text-center">
                     <div class="text-primary fs-2 mb-1"><i class="bi bi-headset"></i></div>
                     <h6 class="fw-bold text-dark mb-1">Mela Central Control Room</h6>
-                    <div class="fs-5 fw-bold text-primary font-monospace mb-1">06158-222201</div>
-                    <small class="text-muted d-block mb-2">Central Camp Office Sonpur (NIC Saran)</small>
-                    <a href="tel:06158222201" class="btn btn-primary btn-sm w-100 rounded-pill fw-bold">Call Control Room</a>
+                    <div class="fs-5 fw-bold text-primary font-monospace mb-1">06158-222536</div>
+                    <small class="text-muted d-block mb-2">Alt: 06158-222201 • Central Camp Sonpur</small>
+                    <a href="tel:06158222536" class="btn btn-primary btn-sm w-100 rounded-pill fw-bold">Call 06158-222536</a>
                 </div>
             </div>
 
