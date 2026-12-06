@@ -501,19 +501,25 @@ if (empty($top_categories)) {
     <div class="container">
         <div class="p-4 p-md-5 rounded-4 shadow-sm border" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);">
             <div class="row align-items-center g-4">
-                <div class="col-lg-8">
+                <div class="col-lg-7">
                     <span class="badge bg-primary text-white fw-bold px-3 py-1 rounded-pill mb-2 small">Free Public Directory</span>
                     <h3 class="fw-bold font-heading text-dark mb-2">Own a Business or Service in Saran?</h3>
                     <p class="text-secondary mb-0" style="max-width: 650px; line-height: 1.6;">
                         List your shop, healthcare clinic, school, advocate practice, or service on <strong>Saran Index</strong> for free. Connect with thousands of local citizens searching daily across Chapra and all 20 blocks.
                     </p>
                 </div>
-                <div class="col-lg-4 text-lg-end">
+                <div class="col-lg-5 text-lg-end">
                     <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
                         <a href="add-contact" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow-sm">
                             <i class="bi bi-plus-circle me-1"></i> Add Free Listing
                         </a>
-                        <a href="dashboard" class="btn btn-outline-secondary rounded-pill px-4 py-2.5 fw-semibold">
+                        <a href="registration-form.pdf" target="_blank" rel="noopener" class="btn btn-success rounded-pill px-3.5 py-2.5 fw-bold shadow-sm">
+                            <i class="bi bi-file-earmark-pdf me-1"></i> Registration Form (PDF)
+                        </a>
+                        <a href="registration-help" class="btn btn-outline-primary rounded-pill px-3.5 py-2.5 fw-semibold">
+                            <i class="bi bi-question-circle me-1"></i> Registration Help
+                        </a>
+                        <a href="dashboard" class="btn btn-outline-secondary rounded-pill px-3.5 py-2.5 fw-semibold">
                             <i class="bi bi-shield-check me-1"></i> Claim Business
                         </a>
                     </div>

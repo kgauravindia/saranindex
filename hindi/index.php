@@ -505,19 +505,25 @@ if (empty($top_categories)) {
     <div class="container">
         <div class="p-4 p-md-5 rounded-4 shadow-sm border" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);">
             <div class="row align-items-center g-4">
-                <div class="col-lg-8">
+                <div class="col-lg-7">
                     <span class="badge bg-primary text-white fw-bold px-3 py-1 rounded-pill mb-2 small">मुफ़्त सार्वजनिक निर्देशिका</span>
                     <h3 class="fw-bold font-heading text-dark mb-2">सारण में आपका व्यापार या सेवा है?</h3>
                     <p class="text-secondary mb-0" style="max-width: 650px; line-height: 1.6;">
                         <strong>सारण इंडेक्स</strong> पर अपनी दुकान, अस्पताल/क्लिनिक, स्कूल, वकालत या सेवा को मुफ़्त में पंजीकृत करें। छपरा और सभी 20 प्रखंडों से प्रतिदिन सर्च करने वाले हजारों नागरिकों से सीधे जुड़ें।
                     </p>
                 </div>
-                <div class="col-lg-4 text-lg-end">
+                <div class="col-lg-5 text-lg-end">
                     <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
                         <a href="add-contact" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow-sm">
                             <i class="bi bi-plus-circle me-1"></i> मुफ़्त लिस्टिंग जोड़ें
                         </a>
-                        <a href="dashboard" class="btn btn-outline-secondary rounded-pill px-4 py-2.5 fw-semibold">
+                        <a href="../registration-form.pdf" target="_blank" rel="noopener" class="btn btn-success rounded-pill px-3.5 py-2.5 fw-bold shadow-sm">
+                            <i class="bi bi-file-earmark-pdf me-1"></i> पंजीकरण फॉर्म (PDF)
+                        </a>
+                        <a href="registration-help" class="btn btn-outline-primary rounded-pill px-3.5 py-2.5 fw-semibold">
+                            <i class="bi bi-question-circle me-1"></i> पंजीकरण सहायता
+                        </a>
+                        <a href="dashboard" class="btn btn-outline-secondary rounded-pill px-3.5 py-2.5 fw-semibold">
                             <i class="bi bi-shield-check me-1"></i> व्यापार क्लेम करें
                         </a>
                     </div>

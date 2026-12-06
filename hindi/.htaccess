@@ -73,6 +73,7 @@
     RewriteRule ^canals?/?$ nahar.php [L,QSA]
     RewriteRule ^add-listing(\.php)?/?$ add-contact.php [L,QSA]
     RewriteRule ^add-contact(\.php)?/?$ add-contact.php [L,QSA]
+    RewriteRule ^registration-help/?$ registration-help.php [L,QSA]
     RewriteRule ^about/?$ about.php [L,QSA]
     RewriteRule ^contact/?$ contact.php [L,QSA]
     RewriteRule ^privacy-policy/?$ privacy-policy.php [L,QSA]
