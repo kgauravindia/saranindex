@@ -722,6 +722,239 @@ require_once __DIR__ . '/includes/header.php';
         </div>
     </div>
 
+    <!-- आधिकारिक चिकित्सा शिविर, अस्पताल एवं मेला ड्यूटी पर तैनात चिकित्सक (sonepurmela.in/facilities/medical) -->
+    <div id="medical-doctors" class="pt-4 mb-5">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+            <div class="card-header text-white py-3 px-4 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background: linear-gradient(135deg, #9f1239 0%, #be123c 100%);">
+                <div>
+                    <h4 class="fw-bold font-heading mb-0 text-white d-flex align-items-center gap-2">
+                        <i class="bi bi-hospital-fill text-warning"></i> मेला ड्यूटी पर तैनात चिकित्सक, चिकित्सा शिविर एवं एम्बुलेंस पोस्ट (2026)
+                    </h4>
+                    <small class="text-white-50">24x7 खुले अस्पताल, अस्थायी औषधालय, स्वास्थ्य नोडल अधिकारी एवं एम्बुलेंस चिकित्सक (22 नवंबर – 23 दिसंबर 2026)।</small>
+                </div>
+                <a href="https://sonepurmela.in/facilities/medical" target="_blank" rel="noopener" class="badge bg-white text-dark text-decoration-none px-2.5 py-1.5 rounded-pill small">
+                    स्रोत: sonepurmela.in <i class="bi bi-box-arrow-up-right ms-0.5"></i>
+                </a>
+            </div>
+            <div class="p-4">
+                <!-- स्वास्थ्य विभाग अधिकारी संपर्क -->
+                <div class="row g-2 mb-4">
+                    <div class="col-md-4">
+                        <div class="p-3 rounded-3 bg-danger-subtle border border-danger-subtle h-100">
+                            <span class="badge bg-danger text-white rounded-pill extra-small mb-1">सिविल सर्जन, सारण</span>
+                            <div class="fw-bold text-dark small">डॉ. सागर दुलाल सिन्हा</div>
+                            <a href="tel:9470003720" class="fw-bold font-monospace text-danger text-decoration-none small"><i class="bi bi-telephone-fill me-1"></i>9470003720</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 rounded-3 bg-danger-subtle border border-danger-subtle h-100">
+                            <span class="badge bg-danger text-white rounded-pill extra-small mb-1">अनुमंडल चिकित्सा पदाधिकारी, सोनपुर</span>
+                            <div class="fw-bold text-dark small">डॉ. पूनम कुमारी</div>
+                            <a href="tel:9470003718" class="fw-bold font-monospace text-danger text-decoration-none small"><i class="bi bi-telephone-fill me-1"></i>9470003718</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 rounded-3 bg-danger-subtle border border-danger-subtle h-100">
+                            <span class="badge bg-danger text-white rounded-pill extra-small mb-1">स्वास्थ्य विभाग, सोनपुर</span>
+                            <div class="fw-bold text-dark small">मृत्युंजय पांडेय</div>
+                            <a href="tel:9934665048" class="fw-bold font-monospace text-danger text-decoration-none small"><i class="bi bi-telephone-fill me-1"></i>9934665048</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8 अस्पताल एवं अस्थायी औषधालय -->
+                <h6 class="fw-bold font-heading text-dark mb-2.5"><i class="bi bi-plus-square-fill text-danger me-1.5"></i>24x7 अस्पताल एवं अस्थायी औषधालय</h6>
+                <div class="row g-2.5 mb-4 small">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="fw-bold text-dark mb-1">अनुमंडल अस्पताल, सोनपुर</div>
+                            <div class="text-muted extra-small mb-1.5">अंग्रेजी बाजार रोड • 24x7 खुला</div>
+                            <div><strong>डॉ. पूनम कुमारी:</strong> <a href="tel:9801727971" class="font-monospace">9801727971</a></div>
+                            <div><strong>मृत्युंजय पांडेय:</strong> <a href="tel:7004348708" class="font-monospace">7004348708</a></div>
+                            <div><strong>नंद कुमार:</strong> <a href="tel:7549939135" class="font-monospace">7549939135</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="fw-bold text-dark mb-1">अतिरिक्त प्रा. स्वा. केंद्र, नौडीहा</div>
+                            <div class="text-muted extra-small mb-1.5">नौडिहा पहलेजा रोड • 24x7 खुला</div>
+                            <div><strong>डॉ. संजय कुमार:</strong> <a href="tel:8603131723" class="font-monospace">8603131723</a></div>
+                            <div><strong>डॉ. रामरघुवीर कुँवर:</strong> <a href="tel:8521291998" class="font-monospace">8521291998</a></div>
+                            <div><strong>संजू कुमारी:</strong> <a href="tel:6200263380" class="font-monospace">6200263380</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="fw-bold text-dark mb-1">अस्थायी औषधालय, नखास</div>
+                            <div class="text-muted extra-small mb-1.5">रेलवे ओवरब्रिज के नीचे • 24x7</div>
+                            <div><strong>डॉ. पूनम कुमारी:</strong> <a href="tel:9801727971" class="font-monospace">9801727971</a></div>
+                            <div><strong>मृत्युंजय पांडेय:</strong> <a href="tel:7004348708" class="font-monospace">7004348708</a></div>
+                            <div><strong>राजेश कुमार:</strong> <a href="tel:7295894744" class="font-monospace">7295894744</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="fw-bold text-dark mb-1">अस्थायी औषधालय, कालीघाट</div>
+                            <div class="text-muted extra-small mb-1.5">कालीघाट मंदिर के पास • 24x7</div>
+                            <div><strong>डॉ. पूनम कुमारी:</strong> <a href="tel:9801727971" class="font-monospace">9801727971</a></div>
+                            <div><strong>ओम प्रकाश:</strong> <a href="tel:7301814322" class="font-monospace">7301814322</a></div>
+                            <div><strong>राजेश कुमार:</strong> <a href="tel:7295894744" class="font-monospace">7295894744</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="fw-bold text-dark mb-1">अस्थायी औषधालय, मीना बाजार</div>
+                            <div class="text-muted extra-small mb-1.5">मीना बाजार थाना के पास • 24x7</div>
+                            <div><strong>डॉ. पूनम कुमारी:</strong> <a href="tel:9801727971" class="font-monospace">9801727971</a></div>
+                            <div><strong>ओम प्रकाश:</strong> <a href="tel:7301814322" class="font-monospace">7301814322</a></div>
+                            <div><strong>राजेश कुमार:</strong> <a href="tel:7295894744" class="font-monospace">7295894744</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="fw-bold text-dark mb-1">हरिहरनाथ मंदिर के बाहर</div>
+                            <div class="text-muted extra-small mb-1.5">मंदिर के मुख्य गेट पर • 24x7</div>
+                            <div><strong>डॉ. पूनम कुमारी:</strong> <a href="tel:9801727971" class="font-monospace">9801727971</a></div>
+                            <div><strong>ओम प्रकाश:</strong> <a href="tel:7301814322" class="font-monospace">7301814322</a></div>
+                            <div><strong>राजेश कुमार:</strong> <a href="tel:7295894744" class="font-monospace">7295894744</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="fw-bold text-dark mb-1">हरिहरनाथ मंदिर के अंदर</div>
+                            <div class="text-muted extra-small mb-1.5">मंदिर परिसर के अंदर • 24x7</div>
+                            <div><strong>डॉ. पूनम कुमारी:</strong> <a href="tel:9801727971" class="font-monospace">9801727971</a></div>
+                            <div><strong>ओम प्रकाश:</strong> <a href="tel:7301814322" class="font-monospace">7301814322</a></div>
+                            <div><strong>राजेश कुमार:</strong> <a href="tel:7295894744" class="font-monospace">7295894744</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="fw-bold text-dark mb-1">अस्थायी औषधालय, पहलेजा घाट</div>
+                            <div class="text-muted extra-small mb-1.5">पहलेजा घाट पर • 24x7</div>
+                            <div><strong>डॉ. पूनम कुमारी:</strong> <a href="tel:9801727971" class="font-monospace">9801727971</a></div>
+                            <div><strong>नीतीश कुमार:</strong> <a href="tel:9852714984" class="font-monospace">9852714984</a></div>
+                            <div><strong>राजेश कुमार:</strong> <a href="tel:7295894744" class="font-monospace">7295894744</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9 एम्बुलेंस पोस्ट एवं साथ के चिकित्सक -->
+                <h6 class="fw-bold font-heading text-dark mb-2.5"><i class="bi bi-truck-front-fill text-danger me-1.5"></i>एम्बुलेंस पोस्ट एवं ड्यूटी पर तैनात चिकित्सक</h6>
+                <div class="row g-2.5 small">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong class="text-dark">कालीघाट और हरिहर नाथ मोड़</strong>
+                                <span class="badge bg-dark font-monospace">BR01PN 8292</span>
+                            </div>
+                            <div class="mb-1.5"><a href="tel:9264430219" class="fw-bold font-monospace text-danger text-decoration-none"><i class="bi bi-telephone-fill me-1"></i>9264430219</a></div>
+                            <div>• डॉ. माला कुमारी (होम्यो, अमनौर): <a href="tel:8601411703" class="font-monospace">8601411703</a></div>
+                            <div>• डॉ. व्रज मोहन पटेल (आयुष, बनियापुर): <a href="tel:9572225510" class="font-monospace">9572225510</a></div>
+                            <div>• डॉ. राजीव यादव (आयुष, मढ़ौरा): <a href="tel:6203061722" class="font-monospace">6203061722</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong class="text-dark">साधु गाछी, सोनपुर</strong>
+                                <span class="badge bg-dark font-monospace">BR01PP 1158</span>
+                            </div>
+                            <div class="mb-1.5"><a href="tel:9264430230" class="fw-bold font-monospace text-danger text-decoration-none"><i class="bi bi-telephone-fill me-1"></i>9264430230</a></div>
+                            <div>• डॉ. हरि मोहन झा (आयुष, मढ़ौरा): <a href="tel:9162082560" class="font-monospace">9162082560</a></div>
+                            <div>• डॉ. ज्योति कुमारी (आयुष, सदर): <a href="tel:8789653223" class="font-monospace">8789653223</a></div>
+                            <div>• डॉ. सुनील कुमार (आयुष, मांझी): <a href="tel:7261014142" class="font-monospace">7261014142</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong class="text-dark">गंडक पुराना पुल</strong>
+                                <span class="badge bg-dark font-monospace">BR01PS 9775</span>
+                            </div>
+                            <div class="mb-1.5"><a href="tel:9031018088" class="fw-bold font-monospace text-danger text-decoration-none"><i class="bi bi-telephone-fill me-1"></i>9031018088</a></div>
+                            <div>• डॉ. नवीन कुमार सिंह (होम्यो, गरखा): <a href="tel:9708048612" class="font-monospace">9708048612</a></div>
+                            <div>• डॉ. उमेश कुमार (आयुष, परसा): <a href="tel:9931970784" class="font-monospace">9931970784</a></div>
+                            <div>• डॉ. नौशाद आलम (आयुष, गरखा): <a href="tel:9835264894" class="font-monospace">9835264894</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong class="text-dark">पहलेजा घाट (रोस्टर)</strong>
+                                <span class="badge bg-dark font-monospace">BR01PN 9692</span>
+                            </div>
+                            <div class="mb-1.5"><a href="tel:9031687448" class="fw-bold font-monospace text-danger text-decoration-none"><i class="bi bi-telephone-fill me-1"></i>9031687448</a></div>
+                            <div>• डॉ. सुनील कुमार राम (आयुष, अमनौर): <a href="tel:9934729565" class="font-monospace">9934729565</a></div>
+                            <div>• डॉ. पवन कुमार सिंह (आयुष, अमनौर): <a href="tel:8340480072" class="font-monospace">8340480072</a></div>
+                            <div>• डॉ. राजेश्वर पंडित (आयुष, अमनौर): <a href="tel:9006387201" class="font-monospace">9006387201</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong class="text-dark">मेला नियंत्रण कक्ष, नखास</strong>
+                                <span class="badge bg-dark font-monospace">BR01PP 0549</span>
+                            </div>
+                            <div class="mb-1.5"><a href="tel:9264430905" class="fw-bold font-monospace text-danger text-decoration-none"><i class="bi bi-telephone-fill me-1"></i>9264430905</a></div>
+                            <div>• डॉ. कांति कुमारी (चि. पदा., सदर): <a href="tel:7352276299" class="font-monospace">7352276299</a></div>
+                            <div>• डॉ. सुशील कुमार प्रसाद (चि. पदा., एकमा): <a href="tel:7717766891" class="font-monospace">7717766891</a></div>
+                            <div>• डॉ. यशपाल सौरभ (चि. पदा., दिघवारा): <a href="tel:8757053415" class="font-monospace">8757053415</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong class="text-dark">बैल हट्टा, सोनपुर</strong>
+                                <span class="badge bg-dark font-monospace">BR01PN 7428</span>
+                            </div>
+                            <div class="mb-1.5"><a href="tel:9264430263" class="fw-bold font-monospace text-danger text-decoration-none"><i class="bi bi-telephone-fill me-1"></i>9264430263</a></div>
+                            <div>• डॉ. लाल बहादुर (आयुष, जलालपुर): <a href="tel:6201932671" class="font-monospace">6201932671</a></div>
+                            <div>• डॉ. संदीप कुमार (RBSK, सदर): <a href="tel:7278969610" class="font-monospace">7278969610</a></div>
+                            <div>• डॉ. उमाकांत प्रसाद (आयुष, सदर): <a href="tel:9934402715" class="font-monospace">9934402715</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong class="text-dark">डाक बंगला व खलकुद</strong>
+                                <span class="badge bg-dark font-monospace">BR01PN 8290</span>
+                            </div>
+                            <div class="mb-1.5"><a href="tel:9264430217" class="fw-bold font-monospace text-danger text-decoration-none"><i class="bi bi-telephone-fill me-1"></i>9264430217</a></div>
+                            <div>• डॉ. मेघनाथ प्रसाद (आयुष, सदर): <a href="tel:7319890779" class="font-monospace">7319890779</a></div>
+                            <div>• डॉ. गौरव कुमार (आयुष, मढ़ौरा): <a href="tel:9801207650" class="font-monospace">9801207650</a></div>
+                            <div>• डॉ. डी. जवीन (आयुष, सदर): <a href="tel:9801163316" class="font-monospace">9801163316</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong class="text-dark">रेलवे स्टेशन, सोनपुर</strong>
+                                <span class="badge bg-dark font-monospace">BR01PS 1268</span>
+                            </div>
+                            <div class="mb-1.5"><a href="tel:9031072777" class="fw-bold font-monospace text-danger text-decoration-none"><i class="bi bi-telephone-fill me-1"></i>9031072777</a></div>
+                            <div>• डॉ. शशि कुमार (आयुष, गरखा): <a href="tel:7061183788" class="font-monospace">7061183788</a></div>
+                            <div>• डॉ. मनीष कुमार (आयुष, सोनपुर): <a href="tel:9304883743" class="font-monospace">9304883743</a></div>
+                            <div>• डॉ. राजीव कुमार (आयुष, दिघवारा): <a href="tel:8804704910" class="font-monospace">8804704910</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong class="text-dark">सबलपुर घाट</strong>
+                                <span class="badge bg-dark font-monospace">BR01PS 6707</span>
+                            </div>
+                            <div class="mb-1.5"><a href="tel:9031675283" class="fw-bold font-monospace text-danger text-decoration-none"><i class="bi bi-telephone-fill me-1"></i>9031675283</a></div>
+                            <div>• डॉ. शकील अहमद (आयुष, सोनपुर): <a href="tel:9190974236" class="font-monospace">9190974236</a></div>
+                            <div>• डॉ. राकेश अमन (आयुष, सोनपुर): <a href="tel:9631820208" class="font-monospace">9631820208</a></div>
+                            <div>• डॉ. एम. रहमान (आयुष, अमनौर): <a href="tel:8188050616" class="font-monospace">8188050616</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- आधिकारिक पशु चिकित्सा शिविर एवं अस्पताल निर्देशिका (saran.nic.in/veterinary-camp/) -->
     <div id="veterinary-camp" class="pt-4 mb-5">
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
