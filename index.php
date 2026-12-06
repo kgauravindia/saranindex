@@ -148,21 +148,24 @@ if (empty($top_categories)) {
                         <i class="bi bi-geo-alt-fill text-warning me-1"></i> Harihar Kshetra, Sonpur (Saran)
                     </span>
                     <span class="badge bg-success rounded-pill px-3 py-1.5 small fw-semibold">
-                        <i class="bi bi-calendar-event me-1"></i> Annual Kartik Purnima
+                        <i class="bi bi-calendar-event me-1"></i> 22 Nov – 23 Dec 2026 (32 Days)
                     </span>
                 </div>
                 <h2 class="fw-bold font-heading text-white display-6 mb-2">
-                    Experience World-Famous <span class="text-warning">Sonpur Mela</span>
+                    Experience World-Famous <span class="text-warning">Sonpur Mela 2026</span>
                 </h2>
                 <p class="text-white-50 mb-4" style="max-width: 720px; font-size: 1.05rem; line-height: 1.6;">
-                    Discover the sacred confluence of the Ganga and Gandak rivers, holy Baba Harihar Nath Temple rituals, the historic horse & livestock bazaar, nightly cultural concerts by Bihar Tourism, giant amusement rides, and authentic Bihari cuisine.
+                    Discover the sacred confluence of the Ganga and Gandak rivers, holy Baba Harihar Nath Temple rituals (Kartik Purnima: 24 Nov 2026), historic livestock bazaar, 24x7 medical &amp; veterinary camps, 7 designated parking zones, and authentic Bihari cuisine.
                 </p>
                 <div class="d-flex align-items-center gap-2 flex-wrap">
                     <a href="sonpur-mela" class="btn btn-warning text-dark fw-bold px-4 py-2.5 rounded-pill shadow">
-                        <i class="bi bi-compass me-1"></i> Complete Mela Guide & Attractions
+                        <i class="bi bi-compass me-1"></i> Complete Mela Guide 2026
                     </a>
-                    <a href="sonpur-mela#how-to-reach" class="btn btn-light text-primary fw-bold px-4 py-2.5 rounded-pill shadow">
-                        <i class="bi bi-signpost-2 me-1"></i> How to Reach from Patna & Chapra
+                    <a href="sonpur-mela#medical-doctors" class="btn btn-light text-danger fw-bold px-3.5 py-2.5 rounded-pill shadow">
+                        <i class="bi bi-hospital-fill me-1"></i> Doctors &amp; Medical Camps
+                    </a>
+                    <a href="sonpur-mela#parking-and-rules" class="btn btn-outline-light fw-bold px-3.5 py-2.5 rounded-pill">
+                        <i class="bi bi-p-square me-1 text-warning"></i> 7 Parking Zones
                     </a>
                     <a href="sonpur-mela#helpline" class="btn btn-outline-light fw-bold px-3.5 py-2.5 rounded-pill">
                         <i class="bi bi-telephone-fill text-warning me-1"></i> 24x7 Helplines
@@ -172,25 +175,29 @@ if (empty($top_categories)) {
             <div class="col-lg-4">
                 <div class="p-3.5 rounded-4 shadow-lg text-dark" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px);">
                     <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
-                        <div class="fw-bold font-heading small text-uppercase text-muted"><i class="bi bi-stars text-warning me-1"></i>Quick Fair Facts</div>
+                        <div class="fw-bold font-heading small text-uppercase text-muted"><i class="bi bi-stars text-warning me-1"></i>Quick Fair Facts (2026)</div>
                         <span class="badge bg-warning-subtle text-dark rounded-pill">Sonpur Block</span>
                     </div>
                     <div class="d-flex flex-column gap-2 small">
                         <div class="d-flex justify-content-between">
-                            <span class="text-muted"><i class="bi bi-water text-primary me-1"></i>Confluence:</span>
-                            <strong class="text-dark">Ganga & Gandak Sangam</strong>
+                            <span class="text-muted"><i class="bi bi-calendar3 text-primary me-1"></i>2026 Dates:</span>
+                            <strong class="text-dark">22 Nov – 23 Dec (32 Days)</strong>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted"><i class="bi bi-water text-info me-1"></i>Kartik Purnima:</span>
+                            <strong class="text-dark">24 Nov 2026 (Sangam Snan)</strong>
                         </div>
                         <div class="d-flex justify-content-between">
                             <span class="text-muted"><i class="bi bi-building text-danger me-1"></i>Sacred Temple:</span>
                             <strong class="text-dark">Baba Harihar Nath</strong>
                         </div>
                         <div class="d-flex justify-content-between">
-                            <span class="text-muted"><i class="bi bi-car-front text-success me-1"></i>From Patna:</span>
-                            <strong class="text-dark">15 km (JP Setu ~20 mins)</strong>
+                            <span class="text-muted"><i class="bi bi-telephone text-danger me-1"></i>Control Room:</span>
+                            <strong class="text-dark font-monospace">06158-222536 / 112</strong>
                         </div>
                         <div class="d-flex justify-content-between">
-                            <span class="text-muted"><i class="bi bi-telephone text-danger me-1"></i>Control Room:</span>
-                            <strong class="text-dark font-monospace">06158-222201 / 112</strong>
+                            <span class="text-muted"><i class="bi bi-whatsapp text-success me-1"></i>AI Helpdesk:</span>
+                            <a href="https://wa.me/919430022220" target="_blank" rel="noopener" class="fw-bold font-monospace text-success text-decoration-none">+91 94300 22220</a>
                         </div>
                         <div class="d-flex justify-content-between pt-1 border-top">
                             <span class="text-muted"><i class="bi bi-check-circle text-primary me-1"></i>Saran Index:</span>
