@@ -714,9 +714,36 @@ require_once __DIR__ . '/includes/header.php';
                     <div>
                         <strong class="d-block text-dark small">पता एवं पिन कोड</strong>
                         <span class="text-secondary small d-block"><?php echo sanitizeInput($listing['address']); ?><?php echo !empty($listing['pincode']) ? ' - ' . sanitizeInput($listing['pincode']) : ''; ?></span>
-                        <?php if (!empty($listing['map_link'])): ?>
-                            <a href="<?php echo htmlspecialchars($listing['map_link'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary btn-sm rounded-pill mt-2 px-3 fw-semibold" style="font-size: 0.78rem;">
-                                <i class="bi bi-map-fill me-1"></i> गूगल मैप्स पर देखें
+                        <?php
+                        $rawMapLink = !empty($listing['map_link']) ? html_entity_decode(trim($listing['map_link']), ENT_QUOTES, 'UTF-8') : '';
+                        $mapQuery = '';
+                        if (!empty($rawMapLink)) {
+                            if (preg_match('/[?&]query=([^&]+)/', $rawMapLink, $qm)) {
+                                $mapQuery = urldecode($qm[1]);
+                            } elseif (preg_match('/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/', $rawMapLink, $cm)) {
+                                $mapQuery = $cm[1] . ',' . $cm[2];
+                            } elseif (preg_match('/@(-?\d+\.\d+),(-?\d+\.\d+)/', $rawMapLink, $am)) {
+                                $mapQuery = $am[1] . ',' . $am[2];
+                            }
+                        }
+                        if (empty($mapQuery) && !empty($listing['address'])) {
+                            $mapQuery = trim($listing['title'] . ', ' . $listing['address']);
+                        }
+                        $openMapUrl = !empty($rawMapLink) ? $rawMapLink : ('https://www.google.com/maps/search/?api=1&query=' . urlencode($mapQuery));
+                        ?>
+                        <?php if (!empty($mapQuery)): ?>
+                            <div class="mt-2 rounded-3 overflow-hidden border">
+                                <iframe
+                                    src="https://maps.google.com/maps?q=<?php echo urlencode($mapQuery); ?>&z=15&output=embed"
+                                    width="100%"
+                                    height="180"
+                                    style="border:0; display:block;"
+                                    allowfullscreen=""
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                            <a href="<?php echo htmlspecialchars($openMapUrl, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary btn-sm rounded-pill mt-2 px-3 fw-semibold" style="font-size: 0.78rem;">
+                                <i class="bi bi-map-fill me-1"></i> गूगल मैप्स पर देखें <i class="bi bi-box-arrow-up-right ms-1" style="font-size:0.7rem;"></i>
                             </a>
                         <?php endif; ?>
                     </div>
