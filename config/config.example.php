@@ -26,7 +26,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 define('APP_NAME', 'Saran Index');
 define('APP_TAGLINE', 'Connecting Saran Digitally');
-define('APP_VERSION', '1.0.0');
+define('APP_VERSION', '1.4.0');
 define('LAUNCH_DATE', '2026-07-26');
 define('PARENT_COMPANY', 'OfferPlant Technologies Private Limited');
 define('PARENT_COMPANY_EMAIL', 'ask@offerplant.com');
