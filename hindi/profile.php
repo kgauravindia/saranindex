@@ -713,7 +713,12 @@ require_once __DIR__ . '/includes/header.php';
                     <i class="bi bi-geo-alt-fill text-danger fs-5 me-3"></i>
                     <div>
                         <strong class="d-block text-dark small">पता एवं पिन कोड</strong>
-                        <span class="text-secondary small"><?php echo sanitizeInput($listing['address']); ?><?php echo !empty($listing['pincode']) ? ' - ' . sanitizeInput($listing['pincode']) : ''; ?></span>
+                        <span class="text-secondary small d-block"><?php echo sanitizeInput($listing['address']); ?><?php echo !empty($listing['pincode']) ? ' - ' . sanitizeInput($listing['pincode']) : ''; ?></span>
+                        <?php if (!empty($listing['map_link'])): ?>
+                            <a href="<?php echo htmlspecialchars($listing['map_link'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary btn-sm rounded-pill mt-2 px-3 fw-semibold" style="font-size: 0.78rem;">
+                                <i class="bi bi-map-fill me-1"></i> गूगल मैप्स पर देखें
+                            </a>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
