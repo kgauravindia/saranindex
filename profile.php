@@ -615,13 +615,13 @@ require_once __DIR__ . '/includes/header.php';
                     <?php endif; ?>
 
                     <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-                        <?php if (!empty($dataSource['url'])): ?>
+                        <?php if (!empty($dataSource['url']) && stripos($dataSource['url'], 'statedrugs.gov.in') === false): ?>
                             <a href="<?php echo sanitizeInput($dataSource['url']); ?>" target="_blank" rel="noopener" class="text-primary fw-semibold small text-decoration-none hover-underline">
                                 <i class="bi bi-box-arrow-up-right me-1"></i><?php echo sanitizeInput($dataSource['domain'] ?? $dataSource['url']); ?>
                             </a>
                         <?php else: ?>
                             <span class="text-secondary fw-semibold small">
-                                <i class="bi bi-database-check text-primary me-1"></i><?php echo sanitizeInput($listing['source']); ?>
+                                <i class="bi bi-database-check text-primary me-1"></i><?php echo sanitizeInput($dataSource['domain'] ?? $listing['source']); ?>
                             </span>
                         <?php endif; ?>
                         <a href="sources" class="text-muted small text-decoration-none hover-primary">
@@ -806,7 +806,7 @@ require_once __DIR__ . '/includes/header.php';
                             </li>
                         <?php endif; ?>
 
-                        <?php if (!empty($listing['website'])): 
+                        <?php if (!empty($listing['website']) && stripos($listing['website'], 'statedrugs.gov.in') === false): 
                             $webUrl = trim($listing['website']);
                             if (!preg_match('#^https?://#i', $webUrl)) {
                                 $webUrl = 'https://' . $webUrl;
