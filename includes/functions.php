@@ -346,8 +346,10 @@ function getSourceByName($name) {
     $db = getDB();
     if ($db && !empty($name)) {
         try {
-            $stmt = $db->prepare("SELECT * FROM sources WHERE title LIKE :n OR domain LIKE :n OR authority_badge LIKE :n LIMIT 1");
-            $stmt->execute(['n' => '%' . $name . '%']);
+            $clean = trim(preg_replace('#^https?://#i', '', trim($name)), '/');
+            $like = '%' . $clean . '%';
+            $stmt = $db->prepare("SELECT * FROM sources WHERE title LIKE :n1 OR domain LIKE :n2 OR url LIKE :n3 OR authority_badge LIKE :n4 LIMIT 1");
+            $stmt->execute(['n1' => $like, 'n2' => $like, 'n3' => $like, 'n4' => $like]);
             return $stmt->fetch();
         } catch (PDOException $e) {}
     }

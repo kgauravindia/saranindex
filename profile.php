@@ -583,15 +583,15 @@ require_once __DIR__ . '/includes/header.php';
 
             <?php 
             $dataSource = null;
-            if (!empty($listing['source_id'])) {
-                $dataSource = getSourceById($listing['source_id']);
-            }
-            if (!$dataSource && !empty($listing['source'])) {
+            if (!empty($listing['source'])) {
                 $dataSource = getSourceByName($listing['source']);
             }
-            if ($dataSource):
+            if (!$dataSource && !empty($listing['source_id'])) {
+                $dataSource = getSourceById($listing['source_id']);
+            }
+            if ($dataSource || !empty($listing['source'])):
             ?>
-                <!-- Official Data Source & Verification Card -->
+                <!-- Official Data Source & Verification Card (Sidebar - Non-Link) -->
                 <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white p-4 border-start border-4 border-primary" style="background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);">
                     <div class="d-flex align-items-center justify-content-between mb-3">
                         <div class="d-flex align-items-center gap-2">
@@ -601,24 +601,23 @@ require_once __DIR__ . '/includes/header.php';
                             </span>
                         </div>
                         <span class="badge bg-secondary-subtle text-secondary small px-2 py-1 rounded-pill">
-                            <?php echo sanitizeInput($dataSource['authority_badge'] ?? 'Government Data'); ?>
+                            <?php echo sanitizeInput($dataSource['authority_badge'] ?? 'Public Registry'); ?>
                         </span>
                     </div>
 
                     <h6 class="fw-bold text-dark font-heading mb-1">
-                        <?php echo sanitizeInput($dataSource['title']); ?>
+                        <?php echo sanitizeInput($dataSource['title'] ?? $listing['source']); ?>
                     </h6>
-                    <p class="text-muted small mb-3">
-                        <?php echo sanitizeInput($dataSource['subtitle']); ?>
-                    </p>
+                    <?php if (!empty($dataSource['subtitle'])): ?>
+                        <p class="text-muted small mb-3">
+                            <?php echo sanitizeInput($dataSource['subtitle']); ?>
+                        </p>
+                    <?php endif; ?>
 
                     <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-                        <a href="<?php echo sanitizeInput($dataSource['url']); ?>" target="_blank" rel="noopener" class="text-primary fw-semibold small text-decoration-none hover-underline">
-                            <i class="bi bi-box-arrow-up-right me-1"></i><?php echo sanitizeInput($dataSource['domain']); ?>
-                        </a>
-                        <a href="sources" class="text-muted small text-decoration-none hover-primary">
-                            View All Sources <i class="bi bi-arrow-right ms-1"></i>
-                        </a>
+                        <span class="text-secondary fw-semibold small">
+                            <i class="bi bi-database-check text-primary me-1"></i>Source: <?php echo sanitizeInput($dataSource['domain'] ?? $listing['source']); ?>
+                        </span>
                     </div>
                 </div>
             <?php endif; ?>

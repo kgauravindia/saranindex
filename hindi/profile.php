@@ -522,19 +522,19 @@ require_once __DIR__ . '/includes/header.php';
 
             <?php 
             $dataSource = null;
-            if (!empty($listing['source_id'])) {
-                $dataSource = getSourceById($listing['source_id']);
-            }
-            if (!$dataSource && !empty($listing['source'])) {
+            if (!empty($listing['source'])) {
                 $dataSource = getSourceByName($listing['source']);
             }
-            if ($dataSource):
-                $srcTitle = !empty($dataSource['title_hindi']) ? $dataSource['title_hindi'] : $dataSource['title'];
-                $srcSubtitle = !empty($dataSource['subtitle_hindi']) ? $dataSource['subtitle_hindi'] : $dataSource['subtitle'];
-                $srcBadgeText = !empty($dataSource['badge_text_hindi']) ? $dataSource['badge_text_hindi'] : $dataSource['badge_text'];
-                $srcAuthority = !empty($dataSource['authority_badge_hindi']) ? $dataSource['authority_badge_hindi'] : $dataSource['authority_badge'];
+            if (!$dataSource && !empty($listing['source_id'])) {
+                $dataSource = getSourceById($listing['source_id']);
+            }
+            if ($dataSource || !empty($listing['source'])):
+                $srcTitle = !empty($dataSource['title_hindi']) ? $dataSource['title_hindi'] : ($dataSource['title'] ?? $listing['source']);
+                $srcSubtitle = !empty($dataSource['subtitle_hindi']) ? $dataSource['subtitle_hindi'] : ($dataSource['subtitle'] ?? '');
+                $srcBadgeText = !empty($dataSource['badge_text_hindi']) ? $dataSource['badge_text_hindi'] : ($dataSource['badge_text'] ?? 'सत्यापित डेटा स्रोत');
+                $srcAuthority = !empty($dataSource['authority_badge_hindi']) ? $dataSource['authority_badge_hindi'] : ($dataSource['authority_badge'] ?? 'सार्वजनिक रजिस्ट्री');
             ?>
-                <!-- Official Data Source & Verification Card (Hindi) -->
+                <!-- Official Data Source & Verification Card (Hindi - Sidebar Non-Link) -->
                 <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white p-4 border-start border-4 border-primary" style="background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);">
                     <div class="d-flex align-items-center justify-content-between mb-3">
                         <div class="d-flex align-items-center gap-2">
@@ -551,17 +551,16 @@ require_once __DIR__ . '/includes/header.php';
                     <h6 class="fw-bold text-dark font-heading mb-1">
                         <?php echo sanitizeInput($srcTitle); ?>
                     </h6>
-                    <p class="text-muted small mb-3">
-                        <?php echo sanitizeInput($srcSubtitle); ?>
-                    </p>
+                    <?php if (!empty($srcSubtitle)): ?>
+                        <p class="text-muted small mb-3">
+                            <?php echo sanitizeInput($srcSubtitle); ?>
+                        </p>
+                    <?php endif; ?>
 
                     <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-                        <a href="<?php echo sanitizeInput($dataSource['url']); ?>" target="_blank" rel="noopener" class="text-primary fw-semibold small text-decoration-none hover-underline">
-                            <i class="bi bi-box-arrow-up-right me-1"></i><?php echo sanitizeInput($dataSource['domain']); ?>
-                        </a>
-                        <a href="sources" class="text-muted small text-decoration-none hover-primary">
-                            सभी स्रोत देखें <i class="bi bi-arrow-right ms-1"></i>
-                        </a>
+                        <span class="text-secondary fw-semibold small">
+                            <i class="bi bi-database-check text-primary me-1"></i>स्रोत: <?php echo sanitizeInput($dataSource['domain'] ?? $listing['source']); ?>
+                        </span>
                     </div>
                 </div>
             <?php endif; ?>
