@@ -534,7 +534,7 @@ require_once __DIR__ . '/includes/header.php';
                 $srcBadgeText = !empty($dataSource['badge_text_hindi']) ? $dataSource['badge_text_hindi'] : ($dataSource['badge_text'] ?? 'सत्यापित डेटा स्रोत');
                 $srcAuthority = !empty($dataSource['authority_badge_hindi']) ? $dataSource['authority_badge_hindi'] : ($dataSource['authority_badge'] ?? 'सार्वजनिक रजिस्ट्री');
             ?>
-                <!-- Official Data Source & Verification Card (Hindi - Sidebar Non-Link) -->
+                <!-- Official Data Source & Verification Card (Hindi) -->
                 <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white p-4 border-start border-4 border-primary" style="background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);">
                     <div class="d-flex align-items-center justify-content-between mb-3">
                         <div class="d-flex align-items-center gap-2">
@@ -558,9 +558,18 @@ require_once __DIR__ . '/includes/header.php';
                     <?php endif; ?>
 
                     <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-                        <span class="text-secondary fw-semibold small">
-                            <i class="bi bi-database-check text-primary me-1"></i>स्रोत: <?php echo sanitizeInput($dataSource['domain'] ?? $listing['source']); ?>
-                        </span>
+                        <?php if (!empty($dataSource['url'])): ?>
+                            <a href="<?php echo sanitizeInput($dataSource['url']); ?>" target="_blank" rel="noopener" class="text-primary fw-semibold small text-decoration-none hover-underline">
+                                <i class="bi bi-box-arrow-up-right me-1"></i><?php echo sanitizeInput($dataSource['domain'] ?? $dataSource['url']); ?>
+                            </a>
+                        <?php else: ?>
+                            <span class="text-secondary fw-semibold small">
+                                <i class="bi bi-database-check text-primary me-1"></i><?php echo sanitizeInput($listing['source']); ?>
+                            </span>
+                        <?php endif; ?>
+                        <a href="sources" class="text-muted small text-decoration-none hover-primary">
+                            सभी स्रोत देखें <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
                     </div>
                 </div>
             <?php endif; ?>

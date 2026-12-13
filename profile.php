@@ -591,7 +591,7 @@ require_once __DIR__ . '/includes/header.php';
             }
             if ($dataSource || !empty($listing['source'])):
             ?>
-                <!-- Official Data Source & Verification Card (Sidebar - Non-Link) -->
+                <!-- Official Data Source & Verification Card -->
                 <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white p-4 border-start border-4 border-primary" style="background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);">
                     <div class="d-flex align-items-center justify-content-between mb-3">
                         <div class="d-flex align-items-center gap-2">
@@ -601,7 +601,7 @@ require_once __DIR__ . '/includes/header.php';
                             </span>
                         </div>
                         <span class="badge bg-secondary-subtle text-secondary small px-2 py-1 rounded-pill">
-                            <?php echo sanitizeInput($dataSource['authority_badge'] ?? 'Public Registry'); ?>
+                            <?php echo sanitizeInput($dataSource['authority_badge'] ?? 'Government Data'); ?>
                         </span>
                     </div>
 
@@ -615,9 +615,18 @@ require_once __DIR__ . '/includes/header.php';
                     <?php endif; ?>
 
                     <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-                        <span class="text-secondary fw-semibold small">
-                            <i class="bi bi-database-check text-primary me-1"></i>Source: <?php echo sanitizeInput($dataSource['domain'] ?? $listing['source']); ?>
-                        </span>
+                        <?php if (!empty($dataSource['url'])): ?>
+                            <a href="<?php echo sanitizeInput($dataSource['url']); ?>" target="_blank" rel="noopener" class="text-primary fw-semibold small text-decoration-none hover-underline">
+                                <i class="bi bi-box-arrow-up-right me-1"></i><?php echo sanitizeInput($dataSource['domain'] ?? $dataSource['url']); ?>
+                            </a>
+                        <?php else: ?>
+                            <span class="text-secondary fw-semibold small">
+                                <i class="bi bi-database-check text-primary me-1"></i><?php echo sanitizeInput($listing['source']); ?>
+                            </span>
+                        <?php endif; ?>
+                        <a href="sources" class="text-muted small text-decoration-none hover-primary">
+                            View All Sources <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
                     </div>
                 </div>
             <?php endif; ?>
