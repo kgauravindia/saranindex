@@ -84,8 +84,8 @@ $itemListSchema = [
         <div class="d-inline-flex align-items-center bg-white text-primary fw-bold px-3 py-1 rounded-pill mb-2 shadow-sm fs-7">
             <i class="bi <?php echo sanitizeInput($selected_category['icon']); ?> me-1.5"></i><?php echo sanitizeInput($selected_category['section']); ?> VERTICAL
         </div>
-        <h1 class="fw-bolder font-heading text-white display-6 mb-1 text-wrap"><?php echo sanitizeInput($selected_category['name']); ?></h1>
-        <div class="lead text-white-50 fs-6 mb-0">Browse verified <?php echo sanitizeInput($selected_category['name']); ?> listings in Saran District</div>
+        <h1 class="fw-bolder font-heading text-white display-6 mb-1 text-wrap"><?php echo sanitizeInput($selected_subcategory ? $selected_subcategory['name'] : $selected_category['name']); ?></h1>
+        <div class="lead text-white-50 fs-6 mb-0">Browse verified <?php echo sanitizeInput($selected_subcategory ? ($selected_subcategory['name'] . ' (' . $selected_category['name'] . ')') : $selected_category['name']); ?> listings in Saran District</div>
     </div>
 </div>
 

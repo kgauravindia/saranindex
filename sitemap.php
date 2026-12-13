@@ -166,9 +166,12 @@ if ($db) {
             WHERE c.status = 'ACTIVE'
               AND s.slug IS NOT NULL AND s.slug != ''
               AND c.slug IS NOT NULL AND c.slug != ''
+              AND EXISTS (SELECT 1 FROM listings l WHERE l.subcategory_id = s.id AND l.status = 'ACTIVE')
             ORDER BY c.name ASC, s.name ASC
         ");
         while ($row = $stmt->fetch()) {
+            addSitemapUrl($baseUrl . rawurlencode($row['sub_slug']), $today, 'weekly', '0.7');
+            addSitemapUrl($baseUrl . 'hindi/' . rawurlencode($row['sub_slug']), $today, 'weekly', '0.7');
             addSitemapUrl($baseUrl . rawurlencode($row['cat_slug']) . '/' . rawurlencode($row['sub_slug']), $today, 'weekly', '0.7');
             addSitemapUrl($baseUrl . 'hindi/' . rawurlencode($row['cat_slug']) . '/' . rawurlencode($row['sub_slug']), $today, 'weekly', '0.7');
         }

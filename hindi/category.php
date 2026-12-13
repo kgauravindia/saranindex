@@ -86,8 +86,9 @@ $itemListSchema = [
         <div class="d-inline-flex align-items-center bg-white text-primary fw-bold px-3 py-1 rounded-pill mb-2 shadow-sm fs-7">
             <i class="bi <?php echo sanitizeInput($selected_category['icon']); ?> me-1.5"></i><?php echo sanitizeInput($selected_category['section']); ?> मुख्य श्रेणी
         </div>
-        <h1 class="fw-bolder font-heading text-white display-6 mb-1 text-wrap"><?php echo sanitizeInput($catHindiName); ?></h1>
-        <div class="lead text-white-50 fs-6 mb-0">सारण जिला (छपरा) डायरेक्टरी</div>
+        <?php $subHindiName = $selected_subcategory ? (!empty($selected_subcategory['hindi_name']) ? $selected_subcategory['hindi_name'] : $selected_subcategory['name']) : $catHindiName; ?>
+        <h1 class="fw-bolder font-heading text-white display-6 mb-1 text-wrap"><?php echo sanitizeInput($subHindiName); ?></h1>
+        <div class="lead text-white-50 fs-6 mb-0"><?php echo $selected_subcategory ? sanitizeInput($catHindiName) . ' — ' : ''; ?>सारण जिला (छपरा) डायरेक्टरी</div>
     </div>
 </div>
 

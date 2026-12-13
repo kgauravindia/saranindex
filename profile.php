@@ -17,6 +17,15 @@ if (!$listing) {
         }
     }
 
+    // Check if $slug matches a Subcategory (e.g. /pharmacies, /marriage-hall)
+    $subcat = getSubcategoryBySlug($slug);
+    if ($subcat && !empty($subcat['category_slug'])) {
+        $_GET['slug'] = $subcat['category_slug'];
+        $_GET['sub'] = $subcat['slug'];
+        require __DIR__ . '/category.php';
+        exit;
+    }
+
     // Show 404 Page if invalid slug / non-existent URL
     require __DIR__ . '/404.php';
     exit;

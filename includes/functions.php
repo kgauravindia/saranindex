@@ -307,6 +307,26 @@ function getSubcategoriesByCategorySlug($category_slug = '') {
     return [];
 }
 
+function getSubcategoryBySlug($slug, $onlyWithData = true) {
+    $db = getDB();
+    if ($db && !empty($slug)) {
+        try {
+            $sql = "SELECT s.*, c.slug as category_slug, c.name as category_name, c.hindi_name as category_hindi_name
+                    FROM subcategories s
+                    JOIN categories c ON s.category_id = c.id
+                    WHERE s.slug = :slug";
+            if ($onlyWithData) {
+                $sql .= " AND EXISTS (SELECT 1 FROM listings l WHERE l.subcategory_id = s.id AND l.status = 'ACTIVE')";
+            }
+            $sql .= " LIMIT 1";
+            $stmt = $db->prepare($sql);
+            $stmt->execute(['slug' => $slug]);
+            return $stmt->fetch();
+        } catch (PDOException $e) {}
+    }
+    return null;
+}
+
 function getDataSources($status = 'ACTIVE') {
     $db = getDB();
     if ($db) {
