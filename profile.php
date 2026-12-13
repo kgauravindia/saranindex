@@ -183,7 +183,7 @@ require_once __DIR__ . '/includes/header.php';
 </script>
 
 <!-- Profile Hero Header -->
-<div class="bg-dark text-white py-5 position-relative">
+<div class="text-white py-5 position-relative" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);">
     <div class="container">
         <nav aria-label="breadcrumb" class="mb-3">
             <ol class="breadcrumb mb-0 align-items-center">
