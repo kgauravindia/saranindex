@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS `railway_stations` (
 
 INSERT INTO `railway_stations` (`name`, `name_hi`, `code`, `zone`, `division`, `division_hi`, `line_name`, `line_name_hi`, `block_name`, `block_name_hi`, `station_type`, `station_type_hi`, `sort_order`, `status`) VALUES
 ('Sonpur Junction', 'सोनपुर जंक्शन', 'SEE', 'ECR', 'Sonpur Division (HQ)', 'सोनपुर मंडल (मुख्यालय)', 'Sonpur–Chhapra / Hajipur / Patliputra', 'सोनपुर–छपरा / हाजीपुर / पाटलिपुत्र', 'Sonepur', 'सोनपुर', 'Junction (NSG-3)', 'जंक्शन (NSG-3)', 1, 'ACTIVE'),
-('Bharpura Pahlejaghat Jn', 'भरपुरा पहलेजाघाट जं.', 'PHLG', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Patliputra (JP Setu)', 'सोनपुर–पाटलिपुत्र (जेपी सेतु)', 'Sonepur', 'सोनपुर', 'Junction', 'जंक्शन', 2, 'ACTIVE'),
+('Bharpura Pahlejaghat Jn', 'भरपुरा पहलेजाघाट जं.', 'BPGJ', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Patliputra (JP Setu)', 'सोनपुर–पाटलिपुत्र (जेपी सेतु)', 'Sonepur', 'सोनपुर', 'Junction', 'जंक्शन', 2, 'ACTIVE'),
 ('Parmanandpur', 'परमानंदपुर', 'PMU', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Sonepur', 'सोनपुर', 'Station', 'स्टेशन', 3, 'ACTIVE'),
 ('Nayagaon', 'नयागांव', 'NYO', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Sonepur', 'सोनपुर', 'Station', 'स्टेशन', 4, 'ACTIVE'),
 ('Sitalpur', 'सीतलपुर', 'STLR', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Dighwara', 'दिघवारा', 'Station', 'स्टेशन', 5, 'ACTIVE'),
