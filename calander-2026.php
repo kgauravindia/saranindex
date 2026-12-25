@@ -119,33 +119,21 @@ require_once __DIR__ . '/includes/header.php';
 
 <div class="container py-4 py-lg-5">
 
-    <!-- Official ECR 2026 Railway Calendar PDF Card -->
-    <?php
-    $ecrLocalPath = __DIR__ . '/assets/calendars/ecr-calendar-2026.pdf';
-    $ecrPdfUrl = file_exists($ecrLocalPath)
-        ? 'assets/calendars/ecr-calendar-2026.pdf'
-        : 'https://ecr.indianrailways.gov.in/ecr-view/HQ/Head%20Quarter/1767262416408-Calendar%202026%20.pdf';
-    ?>
+    <!-- Official ECR 2026 Railway Calendar PDF Link Card -->
     <section class="mb-5">
         <div class="card border shadow-sm rounded-4 overflow-hidden bg-white">
-            <div class="p-3 p-md-4 bg-light border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="p-3 p-md-4 bg-light d-flex flex-wrap justify-content-between align-items-center gap-3">
                 <div>
                     <span class="badge bg-primary-subtle text-primary fw-bold px-2.5 py-1 rounded-pill extra-small mb-1">
                         <i class="bi bi-train-front-fill me-1"></i> East Central Railway (ECR) HQ
                     </span>
                     <h2 class="h5 fw-bold font-heading text-dark mb-0">Official East Central Railway Calendar 2026 (PDF)</h2>
                 </div>
-                <div class="d-flex flex-wrap gap-2">
-                    <a href="<?php echo htmlspecialchars($ecrPdfUrl); ?>" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
-                        <i class="bi bi-arrows-fullscreen me-1"></i> Open Fullscreen
-                    </a>
-                    <a href="<?php echo htmlspecialchars($ecrPdfUrl); ?>" download="ECR-Calendar-2026.pdf" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
-                        <i class="bi bi-download me-1"></i> Download ECR 2026 PDF
+                <div>
+                    <a href="https://ecr.indianrailways.gov.in/ecr-view/HQ/Head%20Quarter/1767262416408-Calendar%202026%20.pdf" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm rounded-pill px-4 py-2 fw-semibold">
+                        <i class="bi bi-file-earmark-pdf-fill me-1"></i> View / Download ECR 2026 PDF <i class="bi bi-box-arrow-up-right ms-1 small"></i>
                     </a>
                 </div>
-            </div>
-            <div class="bg-light">
-                <iframe src="<?php echo htmlspecialchars($ecrPdfUrl); ?>#view=FitH" width="100%" height="580" style="border:0; display:block;" title="East Central Railway Calendar 2026 PDF"></iframe>
             </div>
         </div>
     </section>
