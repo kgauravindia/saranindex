@@ -7,8 +7,12 @@ $meta_keywords = "सारण रेलवे स्टेशन सूची, 
 $canonical_url = BASE_URL . "hindi/railway-stations";
 
 $stations = getRailwayStations();
-$cprTrains = getCprTrains();
-$ciTrains = getStationTrains('CI');
+$allTimeTable = getAllTrainTimeTable();
+$stationTrainCounts = [];
+foreach ($allTimeTable as $row) {
+    $sc = $row['station_code'];
+    $stationTrainCounts[$sc] = ($stationTrainCounts[$sc] ?? 0) + 1;
+}
 
 $ecrCount = count(array_filter($stations, fn($s) => $s['zone'] === 'ECR'));
 $nerCount = count(array_filter($stations, fn($s) => $s['zone'] === 'NER'));
@@ -73,7 +77,10 @@ require_once __DIR__ . '/includes/header.php';
                     <strong class="fs-4 text-primary font-heading"><?php echo $ecrCount; ?></strong>
                 </div>
                 <div class="fw-bold text-dark small">सोनपुर मंडल (मुख्यालय: सोनपुर जं.)</div>
-                <div class="extra-small text-muted">सोनपुर–छपरा मुख्य लाइन एवं सोनपुर–पाटलिपुत्र (जेपी सेतु) मार्ग।</div>
+                <div class="extra-small text-muted mb-2">सोनपुर–छपरा मुख्य लाइन एवं सोनपुर–पाटलिपुत्र (जेपी सेतु) मार्ग।</div>
+                <a href="https://ecr.indianrailways.gov.in/" target="_blank" rel="noopener nofollow" class="extra-small fw-semibold text-primary text-decoration-none">
+                    ecr.indianrailways.gov.in <i class="bi bi-box-arrow-up-right ms-1"></i>
+                </a>
             </div>
         </div>
         <div class="col-md-4">
@@ -83,7 +90,10 @@ require_once __DIR__ . '/includes/header.php';
                     <strong class="fs-4 text-success font-heading"><?php echo $nerCount; ?></strong>
                 </div>
                 <div class="fw-bold text-dark small">वाराणसी मंडल (मुख्य हब: छपरा जं.)</div>
-                <div class="extra-small text-muted">छपरा–सिवान, छपरा–बलिया एवं छपरा–थावे रेल मार्ग।</div>
+                <div class="extra-small text-muted mb-2">छपरा–सिवान, छपरा–बलिया एवं छपरा–थावे रेल मार्ग।</div>
+                <a href="https://ner.indianrailways.gov.in/" target="_blank" rel="noopener nofollow" class="extra-small fw-semibold text-success text-decoration-none">
+                    ner.indianrailways.gov.in <i class="bi bi-box-arrow-up-right ms-1"></i>
+                </a>
             </div>
         </div>
         <div class="col-md-4">
@@ -149,6 +159,11 @@ require_once __DIR__ . '/includes/header.php';
                             <td class="text-secondary extra-small"><?php echo htmlspecialchars($st['line_name_hi']); ?></td>
                             <td class="fw-semibold text-dark extra-small"><?php echo htmlspecialchars($st['block_name_hi']); ?></td>
                             <td class="text-nowrap">
+                                <?php if (!empty($stationTrainCounts[$st['code']])): ?>
+                                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-2.5 py-0.5 extra-small fw-semibold me-1 view-station-trains-btn" data-station="<?php echo htmlspecialchars($st['code']); ?>">
+                                        <?php echo $stationTrainCounts[$st['code']]; ?> ट्रेनें
+                                    </button>
+                                <?php endif; ?>
                                 <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-0.5 extra-small fw-semibold">
                                     NTES <i class="bi bi-box-arrow-up-right ms-1"></i>
                                 </a>
@@ -160,23 +175,32 @@ require_once __DIR__ . '/includes/header.php';
         </div>
     </div>
 
-    <!-- Chhapra Junction (CPR) 182 Scheduled Trains Table (Hindi) -->
-    <section id="cpr-trains-section" class="mt-5">
+    <!-- Searchable Trains by Station Timetable (Hindi) -->
+    <section id="train-timetable-section" class="mt-5">
         <div class="card border shadow-sm rounded-4 overflow-hidden bg-white">
             <div class="p-3 p-md-4 bg-light border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
                 <div>
                     <span class="badge bg-danger-subtle text-danger fw-bold px-2.5 py-1 rounded-pill extra-small mb-1">
-                        <i class="bi bi-clock-fill me-1"></i> सभी समय छपरा जंक्शन (CPR) के अनुसार
+                        <i class="bi bi-clock-fill me-1"></i> स्टेशन के अनुसार ट्रेन समय-सारणी
                     </span>
                     <h2 class="h5 fw-bold font-heading text-dark mb-0">
-                        छपरा जंक्शन (CPR) की <?php echo count($cprTrains); ?> अनुसूचित ट्रेनों की समय-सारणी
+                        स्टेशन द्वारा ट्रेन खोजें (<span id="visibleTrainCount"><?php echo count($allTimeTable); ?></span> अनुसूचित ठहराव)
                     </h2>
-                    <div class="extra-small text-muted">ट्रेन नंबर, नाम, शहर या चलने के दिन से खोजें।</div>
+                    <div class="extra-small text-muted">स्टेशन (CPR, CI आदि), ट्रेन श्रेणी, ट्रेन नंबर, नाम या शहर से खोजें।</div>
                 </div>
                 <div class="d-flex flex-wrap gap-2 align-items-center">
-                    <input type="text" id="trainSearchInput" class="form-control form-control-sm rounded-pill px-3" style="width: 230px;" placeholder="ट्रेन नंबर, नाम या शहर खोजें...">
+                    <select id="trainStationFilter" class="form-select form-select-sm rounded-pill px-3 fw-semibold" style="width: auto;">
+                        <option value="ALL">सभी स्टेशन (<?php echo count($allTimeTable); ?>)</option>
+                        <?php foreach ($stations as $st):
+                            if (empty($stationTrainCounts[$st['code']])) continue;
+                        ?>
+                            <option value="<?php echo htmlspecialchars($st['code']); ?>">
+                                <?php echo htmlspecialchars($st['name_hi'] . ' (' . $st['code'] . ') – ' . $stationTrainCounts[$st['code']]); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
                     <select id="trainTypeFilter" class="form-select form-select-sm rounded-pill px-3" style="width: auto;">
-                        <option value="ALL">सभी प्रकार (<?php echo count($cprTrains); ?>)</option>
+                        <option value="ALL">सभी प्रकार</option>
                         <option value="Rajdhani">Rajdhani</option>
                         <option value="Superfast">Superfast</option>
                         <option value="Amrit Bharat">Amrit Bharat</option>
@@ -187,6 +211,7 @@ require_once __DIR__ . '/includes/header.php';
                         <option value="Memu">MEMU</option>
                         <option value="Train On Demand">Special / TOD</option>
                     </select>
+                    <input type="text" id="trainSearchInput" class="form-control form-control-sm rounded-pill px-3" style="width: 220px;" placeholder="ट्रेन नंबर, नाम, स्टेशन या शहर...">
                 </div>
             </div>
 
@@ -195,77 +220,24 @@ require_once __DIR__ . '/includes/header.php';
                     <thead class="table-light small">
                         <tr>
                             <th>#</th>
+                            <th>स्टेशन</th>
                             <th>ट्रेन नंबर व नाम</th>
                             <th>मार्ग (कहां से → कहां तक)</th>
                             <th>श्रेणी व प्रकार</th>
-                            <th>आगमन (CPR)</th>
-                            <th>प्रस्थान (CPR)</th>
+                            <th>आगमन</th>
+                            <th>प्रस्थान</th>
                             <th>चलने के दिन</th>
                         </tr>
                     </thead>
                     <tbody class="small">
-                        <?php foreach ($cprTrains as $i => $tr):
-                            $trSearch = strtolower($tr['train_no'] . ' ' . $tr['train_name'] . ' ' . $tr['origin_station'] . ' ' . $tr['dest_station'] . ' ' . $tr['train_type'] . ' ' . $tr['run_days']);
+                        <?php foreach ($allTimeTable as $i => $tr):
+                            $trSearch = strtolower($tr['station_code'] . ' ' . $tr['station_name_hi'] . ' ' . $tr['station_name'] . ' ' . $tr['train_no'] . ' ' . $tr['train_name'] . ' ' . $tr['origin_station'] . ' ' . $tr['dest_station'] . ' ' . $tr['train_type'] . ' ' . $tr['run_days']);
                         ?>
-                            <tr class="cpr-train-row" data-type="<?php echo htmlspecialchars($tr['train_type']); ?>" data-search="<?php echo htmlspecialchars($trSearch); ?>">
+                            <tr class="cpr-train-row" data-station="<?php echo htmlspecialchars($tr['station_code']); ?>" data-type="<?php echo htmlspecialchars($tr['train_type']); ?>" data-search="<?php echo htmlspecialchars($trSearch); ?>">
                                 <td class="text-muted fw-semibold"><?php echo $i + 1; ?></td>
-                                <td>
-                                    <span class="badge bg-dark text-white font-monospace me-1"><?php echo htmlspecialchars($tr['train_no']); ?></span>
-                                    <strong class="text-dark"><?php echo htmlspecialchars($tr['train_name']); ?></strong>
+                                <td class="text-nowrap">
+                                    <span class="badge bg-secondary-subtle text-dark font-monospace fw-bold px-2 py-1"><?php echo htmlspecialchars($tr['station_code']); ?></span>
                                 </td>
-                                <td class="extra-small text-secondary">
-                                    <span class="fw-semibold text-dark"><?php echo htmlspecialchars($tr['origin_station']); ?></span>
-                                    <i class="bi bi-arrow-right mx-1 text-primary"></i>
-                                    <span class="fw-semibold text-dark"><?php echo htmlspecialchars($tr['dest_station']); ?></span>
-                                </td>
-                                <td class="extra-small">
-                                    <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5 fw-semibold"><?php echo htmlspecialchars($tr['train_type']); ?></span>
-                                    <?php if (!empty($tr['classes'])): ?>
-                                        <div class="text-muted mt-0.5" style="font-size:0.7rem;"><?php echo htmlspecialchars($tr['classes']); ?></div>
-                                    <?php endif; ?>
-                                </td>
-                                <td class="fw-bold text-success text-nowrap"><?php echo htmlspecialchars($tr['arr_time']); ?></td>
-                                <td class="fw-bold text-danger text-nowrap"><?php echo htmlspecialchars($tr['dep_time']); ?></td>
-                                <td class="extra-small text-secondary text-nowrap"><?php echo htmlspecialchars($tr['run_days']); ?></td>
-                            </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <!-- Chhapra Kacheri (CI) 20 Scheduled Trains Table (Hindi) -->
-    <section id="ci-trains-section" class="mt-5">
-        <div class="card border shadow-sm rounded-4 overflow-hidden bg-white">
-            <div class="p-3 p-md-4 bg-light border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
-                <div>
-                    <span class="badge bg-info-subtle text-info-emphasis fw-bold px-2.5 py-1 rounded-pill extra-small mb-1">
-                        <i class="bi bi-clock-fill me-1"></i> सभी समय छपरा कचहरी (CI) के अनुसार
-                    </span>
-                    <h2 class="h5 fw-bold font-heading text-dark mb-0">
-                        छपरा कचहरी (CI) की <?php echo count($ciTrains); ?> अनुसूचित ट्रेनों की समय-सारणी
-                    </h2>
-                    <div class="extra-small text-muted">छपरा कचहरी स्टेशन पर रुकने वाली पैसेंजर, डीएमयू, मेमू व एक्सप्रेस ट्रेनें।</div>
-                </div>
-            </div>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light small">
-                        <tr>
-                            <th>#</th>
-                            <th>ट्रेन नंबर व नाम</th>
-                            <th>मार्ग (कहां से → कहां तक)</th>
-                            <th>श्रेणी व प्रकार</th>
-                            <th>आगमन (CI)</th>
-                            <th>प्रस्थान (CI)</th>
-                            <th>चलने के दिन</th>
-                        </tr>
-                    </thead>
-                    <tbody class="small">
-                        <?php foreach ($ciTrains as $i => $tr): ?>
-                            <tr>
-                                <td class="text-muted fw-semibold"><?php echo $i + 1; ?></td>
                                 <td>
                                     <span class="badge bg-dark text-white font-monospace me-1"><?php echo htmlspecialchars($tr['train_no']); ?></span>
                                     <strong class="text-dark"><?php echo htmlspecialchars($tr['train_name']); ?></strong>
@@ -297,23 +269,45 @@ require_once __DIR__ . '/includes/header.php';
 document.addEventListener('DOMContentLoaded', function() {
     const trainSearch = document.getElementById('trainSearchInput');
     const trainType = document.getElementById('trainTypeFilter');
+    const trainStation = document.getElementById('trainStationFilter');
     const trainRows = document.querySelectorAll('.cpr-train-row');
+    const countEl = document.getElementById('visibleTrainCount');
 
     function filterTrains() {
         const q = (trainSearch.value || '').toLowerCase().trim();
         const t = trainType.value;
+        const s = trainStation.value;
+        let visible = 0;
         trainRows.forEach(row => {
+            const rs = row.getAttribute('data-station');
             const rt = row.getAttribute('data-type');
             const txt = row.getAttribute('data-search') || '';
+            const stOk = (s === 'ALL') || (rs === s);
             const typeOk = (t === 'ALL') || (rt === t);
             const searchOk = !q || txt.includes(q);
-            row.style.display = (typeOk && searchOk) ? '' : 'none';
+            const show = stOk && typeOk && searchOk;
+            row.style.display = show ? '' : 'none';
+            if (show) visible++;
         });
+        if (countEl) countEl.textContent = visible;
     }
-    if (trainSearch && trainType) {
+
+    if (trainSearch && trainType && trainStation) {
         trainSearch.addEventListener('input', filterTrains);
         trainType.addEventListener('change', filterTrains);
+        trainStation.addEventListener('change', filterTrains);
     }
+
+    document.querySelectorAll('.view-station-trains-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const stCode = this.getAttribute('data-station');
+            if (trainStation) {
+                trainStation.value = stCode;
+                filterTrains();
+                document.getElementById('train-timetable-section')?.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
 });
 </script>
 

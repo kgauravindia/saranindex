@@ -371,6 +371,27 @@ function getStationTrains($stationCode = 'CI') {
     return [];
 }
 
+function getAllTrainTimeTable() {
+    $db = getDB();
+    if ($db) {
+        try {
+            $stmt = $db->query("
+                SELECT t.train_no, t.train_name, t.origin_station, t.dest_station, t.train_type, t.classes, t.run_days,
+                       tt.station_code, tt.arr_time, tt.dep_time, tt.sort_order,
+                       COALESCE(rs.name, tt.station_code) AS station_name,
+                       COALESCE(rs.name_hi, tt.station_code) AS station_name_hi
+                FROM train_time_table tt
+                JOIN trains t ON t.train_no = tt.train_no
+                LEFT JOIN railway_stations rs ON rs.code = tt.station_code
+                WHERE t.status = 'ACTIVE' AND tt.status = 'ACTIVE'
+                ORDER BY tt.station_code ASC, tt.sort_order ASC, tt.id ASC
+            ");
+            return $stmt->fetchAll();
+        } catch (PDOException $e) {}
+    }
+    return [];
+}
+
 function getDataSources($status = 'ACTIVE') {
     $db = getDB();
     if ($db) {
