@@ -64,6 +64,13 @@ if (empty($allBlocks)) {
 $dayOfYear = (int)date('z');
 $blockOfTheDay = $allBlocks[$dayOfYear % count($allBlocks)];
 
+// Official Holiday & Festival Calendar Data (2026-2027)
+$todayHolidayInfo = getTodayHolidayDetails();
+$upcomingHolidays = getUpcomingBiharHolidays(12, 'ALL');
+$upcomingGovtHolidays = getUpcomingBiharHolidays(8, 'GOVT');
+$upcomingCourtHolidays = getUpcomingBiharHolidays(8, 'COURT');
+$upcomingBankHolidays = getUpcomingBiharHolidays(8, 'BANK');
+
 // Query featured / verified listings from DB
 $featuredListings = [];
 $db = getDB();
@@ -269,6 +276,9 @@ require_once __DIR__ . '/includes/header.php';
         </a>
         <a href="hindi/today#epapers-section" class="btn btn-light rounded-pill border px-3.5 py-2 small fw-bold text-secondary shadow-2xs hover-shadow">
             <i class="bi bi-newspaper text-danger me-1"></i> आज के ई-अखबार
+        </a>
+        <a href="hindi/today#holidays-section" class="btn btn-light rounded-pill border px-3.5 py-2 small fw-bold text-secondary shadow-2xs hover-shadow">
+            <i class="bi bi-calendar2-check-fill text-primary me-1"></i> आगामी त्योहार एवं अवकाश
         </a>
         <a href="hindi/today#today-history" class="btn btn-light rounded-pill border px-3.5 py-2 small fw-bold text-secondary shadow-2xs hover-shadow">
             <i class="bi bi-hourglass-split text-purple me-1"></i> आज का इतिहास
@@ -729,6 +739,214 @@ require_once __DIR__ . '/includes/header.php';
                     <a href="https://epaper.hindustantimes.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm w-100 rounded-pill fw-bold mt-auto">
                         <i class="bi bi-book-half me-1"></i> HT ePaper पढ़ें →
                     </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Upcoming Festivals & Official Holidays (Saran & Bihar) -->
+    <section id="holidays-section" class="mb-5">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden" style="background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); border: 1px solid #e2e8f0 !important;">
+            <div class="p-4 p-lg-5">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                    <div>
+                        <div class="d-inline-flex align-items-center gap-2 mb-2">
+                            <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-1 rounded-pill small">
+                                <i class="bi bi-calendar-check-fill me-1"></i> आधिकारिक कैलेंडर 2026–2027
+                            </span>
+                            <span class="badge bg-light text-secondary border rounded-pill px-2.5 py-0.5 extra-small fw-semibold">
+                                बिहार सरकार एवं पटना उच्च न्यायालय
+                            </span>
+                        </div>
+                        <h2 class="fw-bold font-heading text-dark h3 mb-1">
+                            आगामी त्योहार एवं बिहार सरकार / कोर्ट / बैंक अवकाश
+                        </h2>
+                        <p class="text-muted small mb-0">
+                            सारण समाहरणालय, व्यवहार न्यायालय (छपरा / सोनपुर / मढ़ौरा) और वाणिज्यिक बैंकों की छुट्टियां एवं प्रमुख पर्व-त्योहार।
+                        </p>
+                    </div>
+                    <div>
+                        <a href="hindi/calander-2027" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow-sm">
+                            <i class="bi bi-calendar2-week me-1 text-warning"></i> 2027 कैलेंडर और सभी त्योहार देखें <i class="bi bi-arrow-right small ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Today's Holiday Status Overview Bar -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="p-3.5 rounded-4 bg-white border border-secondary border-opacity-10 h-100 shadow-2xs">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="extra-small fw-bold text-muted"><i class="bi bi-building me-1 text-primary"></i> बिहार सरकार कार्यालय</span>
+                                <span class="badge <?php echo $todayHolidayInfo['is_govt_holiday'] ? 'bg-danger-subtle text-danger' : 'bg-success-subtle text-success'; ?> rounded-pill px-2.5 py-1 extra-small fw-bold">
+                                    <?php echo $todayHolidayInfo['is_govt_holiday'] ? 'अवकाश' : 'कार्य दिवस'; ?>
+                                </span>
+                            </div>
+                            <div class="fw-bold text-dark fs-6 mb-1">
+                                <?php
+                                if (!empty($todayHolidayInfo['holidays'])) {
+                                    echo htmlspecialchars($todayHolidayInfo['holidays'][0]['name_hi']);
+                                } elseif ($todayHolidayInfo['is_sunday']) {
+                                    echo 'रविवार साप्ताहिक अवकाश';
+                                } else {
+                                    echo 'सभी प्रशासनिक कार्यालय खुले हैं';
+                                }
+                                ?>
+                            </div>
+                            <div class="extra-small text-muted">समाहरणालय, अनुमंडल एवं सभी 20 प्रखंड कार्यालय</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="p-3.5 rounded-4 bg-white border border-secondary border-opacity-10 h-100 shadow-2xs">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="extra-small fw-bold text-muted"><i class="bi bi-bank me-1 text-dark"></i> व्यवहार न्यायालय सारण</span>
+                                <span class="badge <?php echo $todayHolidayInfo['is_court_holiday'] ? 'bg-danger-subtle text-danger' : 'bg-success-subtle text-success'; ?> rounded-pill px-2.5 py-1 extra-small fw-bold">
+                                    <?php echo $todayHolidayInfo['is_court_holiday'] ? 'न्यायालय बंद' : 'न्यायालय खुला'; ?>
+                                </span>
+                            </div>
+                            <div class="fw-bold text-dark fs-6 mb-1">
+                                <?php
+                                if (!empty($todayHolidayInfo['holidays'])) {
+                                    echo htmlspecialchars($todayHolidayInfo['holidays'][0]['name_hi']);
+                                } elseif ($todayHolidayInfo['is_sunday']) {
+                                    echo 'रविवार न्यायिक अवकाश';
+                                } else {
+                                    echo 'जिला एवं सत्र न्यायालय कार्यरत';
+                                }
+                                ?>
+                            </div>
+                            <div class="extra-small text-muted">छपरा, सोनपुर एवं मढ़ौरा न्यायालय</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="p-3.5 rounded-4 bg-white border border-secondary border-opacity-10 h-100 shadow-2xs">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="extra-small fw-bold text-muted"><i class="bi bi-cash-coin me-1 text-success"></i> बैंक (NI Act 1881)</span>
+                                <span class="badge <?php echo $todayHolidayInfo['is_bank_holiday'] ? 'bg-danger-subtle text-danger' : 'bg-success-subtle text-success'; ?> rounded-pill px-2.5 py-1 extra-small fw-bold">
+                                    <?php echo $todayHolidayInfo['is_bank_holiday'] ? 'शाखाएं बंद' : 'शाखाएं खुली'; ?>
+                                </span>
+                            </div>
+                            <div class="fw-bold text-dark fs-6 mb-1">
+                                <?php
+                                if ($todayHolidayInfo['is_second_fourth_saturday']) {
+                                    echo 'दूसरा / चौथा शनिवार बैंक अवकाश';
+                                } elseif (!empty($todayHolidayInfo['holidays'])) {
+                                    echo htmlspecialchars($todayHolidayInfo['holidays'][0]['name_hi']);
+                                } elseif ($todayHolidayInfo['is_sunday']) {
+                                    echo 'रविवार बैंक अवकाश';
+                                } else {
+                                    echo 'सभी बैंक शाखाएं कार्यरत हैं';
+                                }
+                                ?>
+                            </div>
+                            <div class="extra-small text-muted">सभी राष्ट्रीयकृत व क्षेत्रीय ग्रामीण बैंक</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Holidays & Festivals -->
+                <div class="border-top border-secondary border-opacity-10 pt-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                        <h4 class="fw-bold text-dark h5 mb-0 font-heading">
+                            <i class="bi bi-calendar3-event text-primary me-1"></i> आगामी त्योहार एवं राजपत्रित अवकाश
+                        </h4>
+                        <div class="nav nav-pills small gap-1" id="holidayPillsHi" role="tablist">
+                            <button class="nav-link active rounded-pill px-3 py-1 extra-small fw-bold" data-bs-toggle="pill" data-bs-target="#pills-all-holidays-hi" type="button" role="tab">सभी आगामी</button>
+                            <button class="nav-link rounded-pill px-3 py-1 extra-small fw-bold" data-bs-toggle="pill" data-bs-target="#pills-govt-holidays-hi" type="button" role="tab">बिहार सरकार</button>
+                            <button class="nav-link rounded-pill px-3 py-1 extra-small fw-bold" data-bs-toggle="pill" data-bs-target="#pills-court-holidays-hi" type="button" role="tab">न्यायालय</button>
+                            <button class="nav-link rounded-pill px-3 py-1 extra-small fw-bold" data-bs-toggle="pill" data-bs-target="#pills-bank-holidays-hi" type="button" role="tab">बैंक (NI Act)</button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="holidayPillsContentHi">
+                        <div class="tab-pane fade show active" id="pills-all-holidays-hi" role="tabpanel">
+                            <div class="row g-3">
+                                <?php foreach ($upcomingHolidays as $h): ?>
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="card border-0 shadow-2xs rounded-4 p-3 bg-white h-100 hover-shadow transition-all">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <span class="badge bg-light text-dark border rounded-pill px-2.5 py-1 extra-small fw-bold">
+                                                <i class="bi bi-calendar-event me-1 text-primary"></i> <?php echo date('d M Y', strtotime($h['date'])); ?>
+                                            </span>
+                                            <?php if ($h['days_left'] == 0): ?>
+                                                <span class="badge bg-danger text-white rounded-pill px-2 py-0.5 extra-small fw-bold">आज</span>
+                                            <?php elseif ($h['days_left'] == 1): ?>
+                                                <span class="badge bg-warning text-dark rounded-pill px-2 py-0.5 extra-small fw-bold">कल</span>
+                                            <?php else: ?>
+                                                <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5 extra-small fw-bold"><?php echo $h['days_left']; ?> दिन बाद</span>
+                                            <?php endif; ?>
+                                        </div>
+                                        <h6 class="fw-bold text-dark mb-1 fs-6 font-heading"><?php echo htmlspecialchars($h['name_hi']); ?></h6>
+                                        <div class="text-secondary extra-small fw-semibold mb-2"><?php echo htmlspecialchars($h['name']); ?></div>
+                                        <p class="text-muted extra-small mb-3"><?php echo htmlspecialchars($h['desc_hi'] ?? $h['desc']); ?></p>
+                                        <div class="mt-auto d-flex flex-wrap gap-1">
+                                            <?php if (in_array('FESTIVAL', $h['type'])): ?><span class="badge border extra-small py-0.5 px-2" style="background:#f3e8ff;color:#6b21a8;">त्योहार</span><?php endif; ?>
+                                            <?php if (in_array('GOVT', $h['type'])): ?><span class="badge bg-success-subtle text-success border border-success-subtle extra-small py-0.5 px-2">सरकारी</span><?php endif; ?>
+                                            <?php if (in_array('COURT', $h['type'])): ?><span class="badge bg-dark-subtle text-dark border border-dark-subtle extra-small py-0.5 px-2">न्यायालय</span><?php endif; ?>
+                                            <?php if (in_array('BANK', $h['type'])): ?><span class="badge bg-info-subtle text-info-emphasis border border-info-subtle extra-small py-0.5 px-2">बैंक</span><?php endif; ?>
+                                        </div>
+                                    </div>
+                                </div>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="pills-govt-holidays-hi" role="tabpanel">
+                            <div class="row g-3">
+                                <?php foreach ($upcomingGovtHolidays as $h): ?>
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="card border-0 shadow-2xs rounded-4 p-3 bg-white h-100">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 extra-small fw-bold"><?php echo date('d M Y', strtotime($h['date'])); ?></span>
+                                            <span class="badge bg-light text-secondary border rounded-pill px-2 py-0.5 extra-small"><?php echo $h['days_left']; ?> दिन</span>
+                                        </div>
+                                        <h6 class="fw-bold text-dark mb-1 fs-6"><?php echo htmlspecialchars($h['name_hi']); ?></h6>
+                                        <div class="text-secondary extra-small fw-semibold mb-2"><?php echo htmlspecialchars($h['name']); ?></div>
+                                        <p class="text-muted extra-small mb-0"><?php echo htmlspecialchars($h['desc_hi'] ?? $h['desc']); ?></p>
+                                    </div>
+                                </div>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="pills-court-holidays-hi" role="tabpanel">
+                            <div class="row g-3">
+                                <?php foreach ($upcomingCourtHolidays as $h): ?>
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="card border-0 shadow-2xs rounded-4 p-3 bg-white h-100">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <span class="badge bg-dark-subtle text-dark rounded-pill px-2.5 py-1 extra-small fw-bold"><?php echo date('d M Y', strtotime($h['date'])); ?></span>
+                                            <span class="badge bg-light text-secondary border rounded-pill px-2 py-0.5 extra-small"><?php echo $h['days_left']; ?> दिन</span>
+                                        </div>
+                                        <h6 class="fw-bold text-dark mb-1 fs-6"><?php echo htmlspecialchars($h['name_hi']); ?></h6>
+                                        <div class="text-secondary extra-small fw-semibold mb-2"><?php echo htmlspecialchars($h['name']); ?></div>
+                                        <p class="text-muted extra-small mb-0"><?php echo htmlspecialchars($h['desc_hi'] ?? $h['desc']); ?></p>
+                                    </div>
+                                </div>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="pills-bank-holidays-hi" role="tabpanel">
+                            <div class="row g-3">
+                                <?php foreach ($upcomingBankHolidays as $h): ?>
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="card border-0 shadow-2xs rounded-4 p-3 bg-white h-100">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <span class="badge bg-info-subtle text-info-emphasis rounded-pill px-2.5 py-1 extra-small fw-bold"><?php echo date('d M Y', strtotime($h['date'])); ?></span>
+                                            <span class="badge bg-light text-secondary border rounded-pill px-2 py-0.5 extra-small"><?php echo $h['days_left']; ?> दिन</span>
+                                        </div>
+                                        <h6 class="fw-bold text-dark mb-1 fs-6"><?php echo htmlspecialchars($h['name_hi']); ?></h6>
+                                        <div class="text-secondary extra-small fw-semibold mb-2"><?php echo htmlspecialchars($h['name']); ?></div>
+                                        <p class="text-muted extra-small mb-0"><?php echo htmlspecialchars($h['desc_hi'] ?? $h['desc']); ?></p>
+                                    </div>
+                                </div>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

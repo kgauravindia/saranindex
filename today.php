@@ -288,7 +288,7 @@ require_once __DIR__ . '/includes/header.php';
             <i class="bi bi-calendar3 text-warning me-1"></i> Vedic Panchang
         </a>
         <a href="#holidays-section" class="btn btn-light rounded-pill border px-3.5 py-2 small fw-bold text-secondary shadow-2xs hover-shadow">
-            <i class="bi bi-calendar2-check-fill text-purple me-1"></i> 2026 Holidays & Court Calendar
+            <i class="bi bi-calendar2-check-fill text-purple me-1"></i> Upcoming Festivals & Holidays
         </a>
         <a href="#fuel-mandi" class="btn btn-light rounded-pill border px-3.5 py-2 small fw-bold text-secondary shadow-2xs hover-shadow">
             <i class="bi bi-fuel-pump text-danger me-1"></i> Fuel & Mandi Rates
@@ -640,22 +640,25 @@ require_once __DIR__ . '/includes/header.php';
                     <div>
                         <div class="d-inline-flex align-items-center gap-2 mb-2">
                             <span class="badge bg-purple-subtle text-purple fw-bold px-3 py-1 rounded-pill small">
-                                <i class="bi bi-calendar-check-fill me-1"></i> Official 2026 Calendar
+                                <i class="bi bi-calendar-check-fill me-1"></i> Official 2026–2027 Calendar
                             </span>
                             <span class="badge bg-light text-secondary border rounded-pill px-2.5 py-0.5 extra-small fw-semibold">
                                 Patna High Court & Bihar Govt Gazette
                             </span>
                         </div>
                         <h2 class="fw-bold font-heading text-dark h3 mb-1">
-                            Bihar Govt, Civil Court Saran & Bank Holidays 2026
+                            Upcoming Festivals & Bihar Govt / Court / Bank Holidays
                         </h2>
                         <p class="text-muted small mb-0">
                             Official holiday calendar for Saran Collectorate, Subordinate Courts (Chapra / Sonepur / Marhaura) and Commercial Banks.
                         </p>
                     </div>
-                    <div>
-                        <a href="https://patnahighcourt.gov.in/PDF/CALENDAR/CIVIL_CAL2026.jpg" target="_blank" rel="noopener noreferrer" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow-sm">
-                            <i class="bi bi-calendar3 me-1 text-warning"></i> View Official 2026 Calendar (Patna High Court) <i class="bi bi-box-arrow-up-right small ms-1"></i>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="calander-2027" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow-sm">
+                            <i class="bi bi-calendar2-week me-1 text-warning"></i> Full 2027 Calendar & Festivals <i class="bi bi-arrow-right small ms-1"></i>
+                        </a>
+                        <a href="https://patnahighcourt.gov.in/PDF/CALENDAR/CIVIL_CAL2026.jpg" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary rounded-pill px-3.5 py-2.5 fw-semibold">
+                            <i class="bi bi-file-earmark-image me-1"></i> PHC 2026
                         </a>
                     </div>
                 </div>
@@ -738,7 +741,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="border-top border-secondary border-opacity-10 pt-4">
                     <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
                         <h4 class="fw-bold text-dark h5 mb-0 font-heading">
-                            <i class="bi bi-calendar3-event text-primary me-1"></i> Upcoming Gazetted Holidays & Vacations (2026)
+                            <i class="bi bi-calendar3-event text-primary me-1"></i> Upcoming Festivals & Gazetted Holidays
                         </h4>
                         <div class="nav nav-pills small gap-1" id="holidayPills" role="tablist">
                             <button class="nav-link active rounded-pill px-3 py-1 extra-small fw-bold" id="tab-all-holidays" data-bs-toggle="pill" data-bs-target="#pills-all-holidays" type="button" role="tab">All Upcoming</button>
