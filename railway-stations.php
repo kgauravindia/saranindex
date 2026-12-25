@@ -164,7 +164,7 @@ require_once __DIR__ . '/includes/header.php';
                             <td class="fw-semibold text-dark extra-small"><?php echo htmlspecialchars($st['block_name']); ?></td>
                             <td class="text-nowrap">
                                 <?php if (!empty($stationTrainCounts[$st['code']])): ?>
-                                    <a href="trains?station=<?php echo urlencode($st['code']); ?>" class="btn btn-primary btn-sm rounded-pill px-2.5 py-0.5 extra-small fw-semibold me-1">
+                                    <a href="<?php echo htmlspecialchars(getRailwayStationUrl($st)); ?>" class="btn btn-primary btn-sm rounded-pill px-2.5 py-0.5 extra-small fw-semibold me-1">
                                         <?php echo $stationTrainCounts[$st['code']]; ?> Trains
                                     </a>
                                 <?php endif; ?>
