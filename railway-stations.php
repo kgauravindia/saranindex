@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once __DIR__ . '/includes/functions.php';
 
 $page_title = "All Railway Stations in Saran District (NER & ECR) â€“ Station Codes & Lines | Saran Index";
