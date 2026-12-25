@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/functions.php';
 
-$page_title = "All Railway Stations in Saran District (NER & ECR) â€“ Station Codes & Lines | Saran Index";
+$page_title = "All Railway Stations in Saran District (NER & ECR) – Station Codes & Lines | Saran Index";
 $meta_description = "Complete list of all 30+ Railway Stations and Halts in Saran District (Chapra, Bihar) across both North Eastern Railway (NER Varanasi Division) and East Central Railway (ECR Sonpur Division) with station codes, lines, and blocks.";
 $meta_keywords = "Railway Stations in Saran District, Chhapra Junction CPR, Sonpur Junction SEE, NER Stations Saran, ECR Stations Saran, Dighwara, Marhaura, Ekma, Mashrakh Station Code";
 $canonical_url = BASE_URL . "railway-stations";
@@ -36,17 +36,17 @@ require_once __DIR__ . '/includes/header.php';
             <div>
                 <div class="d-inline-flex align-items-center gap-2 mb-2">
                     <span class="badge bg-warning text-dark fw-bold px-3 py-1 rounded-pill small">
-                        <i class="bi bi-train-front-fill me-1"></i> Indian Railways â€“ Saran District
+                        <i class="bi bi-train-front-fill me-1"></i> Indian Railways – Saran District
                     </span>
                     <a href="hindi/railway-stations" class="badge bg-white bg-opacity-10 text-white text-decoration-none px-3 py-1 rounded-pill small border border-white border-opacity-25">
-                        <i class="bi bi-translate me-1"></i> à¤¹à¤¿à¤‚à¤¦à¥€ à¤®à¥‡à¤‚ à¤¦à¥‡à¤–à¥‡à¤‚
+                        <i class="bi bi-translate me-1"></i> हिंदी में देखें
                     </a>
                 </div>
                 <h1 class="fw-bolder font-heading text-white display-6 mb-2">
                     All Railway Stations in Saran District (NER & ECR)
                 </h1>
                 <p class="text-white-50 mb-0" style="max-width: 740px;">
-                    Complete directory of all <?php echo count($stations); ?> railway stations and halts across Saran District under both <strong>East Central Railway (ECR â€“ Sonpur Division)</strong> and <strong>North Eastern Railway (NER â€“ Varanasi Division)</strong>.
+                    Complete directory of all <?php echo count($stations); ?> railway stations and halts across Saran District under both <strong>East Central Railway (ECR – Sonpur Division)</strong> and <strong>North Eastern Railway (NER – Varanasi Division)</strong>.
                 </p>
             </div>
             <div class="d-flex flex-wrap gap-2">
@@ -81,7 +81,7 @@ require_once __DIR__ . '/includes/header.php';
                     <strong class="fs-4 text-primary font-heading"><?php echo $ecrCount; ?></strong>
                 </div>
                 <div class="fw-bold text-dark small">Sonpur Division (HQ: Sonpur Jn)</div>
-                <div class="extra-small text-muted mb-2">Covers Sonpurâ€“Chhapra Mainline & Sonpurâ€“Patliputra (JP Setu) route.</div>
+                <div class="extra-small text-muted mb-2">Covers Sonpur–Chhapra Mainline & Sonpur–Patliputra (JP Setu) route.</div>
                 <a href="https://ecr.indianrailways.gov.in/" target="_blank" rel="noopener nofollow" class="extra-small fw-semibold text-primary text-decoration-none">
                     ecr.indianrailways.gov.in <i class="bi bi-box-arrow-up-right ms-1"></i>
                 </a>
@@ -94,7 +94,7 @@ require_once __DIR__ . '/includes/header.php';
                     <strong class="fs-4 text-success font-heading"><?php echo $nerCount; ?></strong>
                 </div>
                 <div class="fw-bold text-dark small">Varanasi Division (Hub: Chhapra Jn)</div>
-                <div class="extra-small text-muted mb-2">Covers Chhapraâ€“Siwan, Chhapraâ€“Ballia & Chhapraâ€“Thawe routes.</div>
+                <div class="extra-small text-muted mb-2">Covers Chhapra–Siwan, Chhapra–Ballia & Chhapra–Thawe routes.</div>
                 <a href="https://ner.indianrailways.gov.in/" target="_blank" rel="noopener nofollow" class="extra-small fw-semibold text-success text-decoration-none">
                     ner.indianrailways.gov.in <i class="bi bi-box-arrow-up-right ms-1"></i>
                 </a>
@@ -151,7 +151,7 @@ require_once __DIR__ . '/includes/header.php';
                             <td class="text-muted fw-semibold"><?php echo $idx + 1; ?></td>
                             <td>
                                 <div class="fw-bold text-dark"><?php echo htmlspecialchars($st['name']); ?></div>
-                                <div class="text-muted extra-small"><?php echo htmlspecialchars($st['name_hi']); ?> â€¢ <?php echo htmlspecialchars($st['station_type']); ?></div>
+                                <div class="text-muted extra-small"><?php echo htmlspecialchars($st['name_hi']); ?> • <?php echo htmlspecialchars($st['station_type']); ?></div>
                             </td>
                             <td><span class="badge bg-dark text-white font-monospace px-2.5 py-1"><?php echo htmlspecialchars($st['code']); ?></span></td>
                             <td>
@@ -168,7 +168,10 @@ require_once __DIR__ . '/includes/header.php';
                                         <?php echo $stationTrainCounts[$st['code']]; ?> Trains
                                     </a>
                                 <?php endif; ?>
-                                <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-0.5 extra-small fw-semibold">
+                                <a href="trains" class="btn btn-warning text-dark rounded-pill px-4 py-2 fw-bold shadow-sm">
+                    <i class="bi bi-train-front-fill me-1"></i> All <?php echo count($allTrains); ?> Trains &amp; Timetable
+                </a>
+                <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-0.5 extra-small fw-semibold">
                                     NTES <i class="bi bi-box-arrow-up-right ms-1"></i>
                                 </a>
                             </td>
@@ -178,6 +181,9 @@ require_once __DIR__ . '/includes/header.php';
             </table>
         </div>
     </div>
+
+</div>
+
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const searchInput = document.getElementById('stationSearchInput');
