@@ -421,7 +421,11 @@ function getTrainScheduleByNo($trainNo) {
                 FROM train_time_table tt
                 LEFT JOIN railway_stations rs ON rs.code = tt.station_code
                 WHERE tt.train_no = :no AND tt.status = 'ACTIVE'
-                ORDER BY tt.arr_time ASC, tt.dep_time ASC, tt.id ASC
+                ORDER BY
+                    CASE WHEN tt.arr_time = 'SRC' THEN 0 WHEN tt.dep_time = 'DSTN' THEN 2 ELSE 1 END ASC,
+                    CASE WHEN tt.arr_time = 'SRC' THEN tt.dep_time ELSE tt.arr_time END ASC,
+                    tt.dep_time ASC,
+                    tt.id ASC
             ");
             $stmt->execute(['no' => trim($trainNo)]);
             return $stmt->fetchAll();
