@@ -36,7 +36,7 @@ INSERT INTO `railway_stations` (`name`, `name_hi`, `code`, `zone`, `division`, `
 ('Chhapra Gramin', 'छपरा ग्रामीण', 'CHPG', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Goldinganj / Bypass (Opp. JP University)', 'छपरा–गोल्डिनगंज / बाईपास (जेपीयू के सामने)', 'Chapra Sadar', 'छपरा सदर', 'Junction', 'जंक्शन', 14, 'ACTIVE'),
 ('Revelganj Ghat', 'रिविलगंज घाट', 'RVG', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Ballia Line', 'छपरा–बलिया रेल लाइन', 'Revelganj', 'रिविलगंज', 'Station', 'स्टेशन', 15, 'ACTIVE'),
 ('Gautamsthan', 'गौतमस्थान', 'GTST', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Ballia Line', 'छपरा–बलिया रेल लाइन', 'Revelganj', 'रिविलगंज', 'Station', 'स्टेशन', 16, 'ACTIVE'),
-('Manjhi', 'मांझी', 'MHT', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Ballia Line', 'छपरा–बलिया रेल लाइन', 'Manjhi', 'मांझी', 'Station', 'स्टेशन', 17, 'ACTIVE'),
+('Manjhi F', 'मांझी एफ', 'MHT', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Ballia Line', 'छपरा–बलिया रेल लाइन', 'Manjhi', 'मांझी', 'Flag Station', 'फ्लैग स्टेशन', 17, 'ACTIVE'),
 ('Kopa Samhota', 'कोपा सम्होता', 'KPS', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Siwan Line', 'छपरा–सिवान रेल लाइन', 'Jalalpur / Chapra', 'जलालपुर / छपरा', 'Station', 'स्टेशन', 18, 'ACTIVE'),
 ('Daudpur', 'दाउदपुर', 'DDP', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Siwan Line', 'छपरा–सिवान रेल लाइन', 'Manjhi', 'मांझी', 'Station', 'स्टेशन', 19, 'ACTIVE'),
 ('Ekma', 'एकमा', 'EKMA', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Siwan Line', 'छपरा–सिवान रेल लाइन', 'Ekma', 'एकमा', 'Station', 'स्टेशन', 20, 'ACTIVE'),
