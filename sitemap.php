@@ -82,6 +82,8 @@ $staticPages = [
     'hindi/business/'   => ['freq' => 'weekly',  'prio' => '0.8'],
     'hindi/blog/'       => ['freq' => 'weekly',  'prio' => '0.8'],
     'hindi/sources'     => ['freq' => 'monthly', 'prio' => '0.6'],
+    'calander-2026'     => ['freq' => 'monthly', 'prio' => '0.7'],
+    'hindi/calander-2026' => ['freq' => 'monthly', 'prio' => '0.7'],
     'calander-2027'     => ['freq' => 'weekly', 'prio' => '0.8'],
     'hindi/calander-2027' => ['freq' => 'weekly', 'prio' => '0.8'],
     'map'               => ['freq' => 'monthly', 'prio' => '0.8'],

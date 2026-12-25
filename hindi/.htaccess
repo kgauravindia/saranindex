@@ -53,6 +53,8 @@
     RewriteRule ^jpu-chapra/?$ university.php [L,QSA]
     RewriteRule ^(map|map-of-district|district-map|saran-map)/?$ map.php [L,QSA]
     RewriteRule ^today/?$ today.php [L,QSA]
+    RewriteRule ^calander-2026/?$ calander-2026.php [L,QSA]
+    RewriteRule ^calendar-2026/?$ calander-2026.php [L,QSA]
     RewriteRule ^calander-2027/?$ calander-2027.php [L,QSA]
     RewriteRule ^calendar-2027/?$ calander-2027.php [L,QSA]
     RewriteRule ^(holidays|festivals|upcoming-holidays)/?$ calander-2027.php [L,QSA]
