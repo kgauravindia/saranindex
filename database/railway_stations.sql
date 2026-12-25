@@ -46,7 +46,7 @@ INSERT INTO `railway_stations` (`name`, `name_hi`, `code`, `zone`, `division`, `
 ('Paterhi', 'पटेढ़ी', 'PEE', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Marhaura', 'मढ़ौरा', 'Station', 'स्टेशन', 24, 'ACTIVE'),
 ('Shilhauri Halt', 'सिल्हौरी हॉल्ट', 'SLHI', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Marhaura', 'मढ़ौरा', 'Halt', 'हॉल्ट', 25, 'ACTIVE'),
 ('Marhaura', 'मढ़ौरा', 'MEW', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Marhaura', 'मढ़ौरा', 'Station', 'स्टेशन', 26, 'ACTIVE'),
-('Agauthar Halt', 'अगोथर हॉल्ट', 'AGTR', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Marhaura / Ishuapur', 'मढ़ौरा / इसुआपुर', 'Halt', 'हॉल्ट', 27, 'ACTIVE'),
+('Agthori', 'अगथोरी', 'AGTR', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Marhaura / Ishuapur', 'मढ़ौरा / इसुआपुर', 'Halt', 'हॉल्ट', 27, 'ACTIVE'),
 ('Sham Kauria', 'शाम कौरिया', 'SMKR', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Mashrakh', 'मशरख', 'Station', 'स्टेशन', 28, 'ACTIVE'),
 ('Masrakh', 'मशरख', 'MHC', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe / Maharajganj', 'छपरा–थावे / महाराजगंज', 'Mashrakh', 'मशरख', 'Junction', 'जंक्शन', 29, 'ACTIVE'),
 ('Rajapatti', 'राजापट्टी', 'RPV', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Mashrakh / Baikunthpur', 'मशरख / बैकुंठपुर', 'Station', 'स्टेशन', 30, 'ACTIVE'),
