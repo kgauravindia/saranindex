@@ -53,7 +53,8 @@ INSERT INTO `railway_stations` (`name`, `name_hi`, `code`, `zone`, `division`, `
 ('New Manjhi', 'न्यू मांझी', 'NMHI', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Ballia Line', 'छपरा–बलिया रेल लाइन', 'Manjhi', 'मांझी', 'Halt', 'हॉल्ट', 17, 'ACTIVE'),
 ('Dumri Juara', 'डुमरी जुआरा', 'DRI', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Chapra Sadar', 'छपरा सदर', 'Halt', 'हॉल्ट', 10, 'ACTIVE'),
 ('Bahuara Halt', 'बहुआरा हॉल्ट', 'BURA', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Nagra / Marhaura', 'नगरा / मढ़ौरा', 'Halt', 'हॉल्ट', 23, 'ACTIVE'),
-('Tejpurwa Halt', 'तेजपुरवा हॉल्ट', 'TJW', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Marhaura', 'मढ़ौरा', 'Halt', 'हॉल्ट', 24, 'ACTIVE')
+('Tejpurwa Halt', 'तेजपुरवा हॉल्ट', 'TJW', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Marhaura', 'मढ़ौरा', 'Halt', 'हॉल्ट', 24, 'ACTIVE'),
+('Terha Halt', 'तेरहा हॉल्ट', 'TERH', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Marhaura', 'मढ़ौरा', 'Halt', 'हॉल्ट', 26, 'ACTIVE')
 ON DUPLICATE KEY UPDATE
     `name_hi` = VALUES(`name_hi`),
     `zone` = VALUES(`zone`),
