@@ -152,6 +152,14 @@ require_once __DIR__ . '/includes/header.php';
 
         </div>
     </section>
+
+    <!-- Disclaimer -->
+    <div class="alert alert-warning border-warning-subtle rounded-4 shadow-2xs d-flex align-items-start gap-3 mt-4 mb-0" role="alert">
+        <i class="bi bi-exclamation-triangle-fill fs-5 text-warning-emphasis mt-0.5 flex-shrink-0"></i>
+        <div class="small text-dark">
+            <strong>अस्वीकरण (Disclaimer):</strong> ट्रेनों की समय-सारणी, आगमन/प्रस्थान समय, ट्रेन रद्द होने या मार्ग परिवर्तन में भारतीय रेल द्वारा कभी भी बदलाव किया जा सकता है। यात्रा से पहले सटीक और लाइव पुष्टि के लिए कृपया आधिकारिक <strong>NTES</strong> (<a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener nofollow" class="fw-semibold text-decoration-underline">enquiry.indianrail.gov.in</a>) या भारतीय रेल की आधिकारिक वेबसाइट/ऐप पर जांच अवश्य करें।
+        </div>
+    </div>
 </div>
 
 <script>

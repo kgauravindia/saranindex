@@ -177,6 +177,14 @@ require_once __DIR__ . '/includes/header.php';
             </table>
         </div>
     </div>
+
+    <!-- Disclaimer -->
+    <div class="alert alert-warning border-warning-subtle rounded-4 shadow-2xs d-flex align-items-start gap-3 mb-0" role="alert">
+        <i class="bi bi-exclamation-triangle-fill fs-5 text-warning-emphasis mt-0.5 flex-shrink-0"></i>
+        <div class="small text-dark">
+            <strong>Disclaimer:</strong> Train schedules, arrival/departure timings, cancellations, and route changes are subject to Indian Railways updates. Please confirm live running status on the official <strong>NTES</strong> (<a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener nofollow" class="fw-semibold text-decoration-underline">enquiry.indianrail.gov.in</a>) or official Indian Railways website/apps before your journey.
+        </div>
+    </div>
 </div>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
