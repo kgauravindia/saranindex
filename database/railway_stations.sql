@@ -25,7 +25,7 @@ INSERT INTO `railway_stations` (`name`, `name_hi`, `code`, `zone`, `division`, `
 ('Parmanandpur', 'परमानंदपुर', 'PMU', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Sonepur', 'सोनपुर', 'Station', 'स्टेशन', 3, 'ACTIVE'),
 ('Nayagaon', 'नयागांव', 'NYO', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Sonepur', 'सोनपुर', 'Station', 'स्टेशन', 4, 'ACTIVE'),
 ('Sitalpur', 'सीतलपुर', 'STLR', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Dighwara', 'दिघवारा', 'Station', 'स्टेशन', 5, 'ACTIVE'),
-('Maa Ambika Bhawani Halt (Ami)', 'माँ अंबिका भवानी हॉल्ट (आमी)', 'AABH', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Dighwara', 'दिघवारा', 'Halt', 'हॉल्ट', 6, 'ACTIVE'),
+('Ambika Bhawani Halt', 'अंबिका भवानी हॉल्ट', 'AABH', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Dighwara', 'दिघवारा', 'Halt', 'हॉल्ट', 6, 'ACTIVE'),
 ('Dighwara', 'दिघवारा', 'DGA', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Dighwara', 'दिघवारा', 'Station', 'स्टेशन', 7, 'ACTIVE'),
 ('Awatarnagar', 'अवतारनगर', 'ATNR', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Dariapur / Dighwara', 'दरियापुर / दिघवारा', 'Station', 'स्टेशन', 8, 'ACTIVE'),
 ('Panchpatia Deoria Halt', 'पंचपटिया देवरिया हॉल्ट', 'PPDA', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Dariapur', 'दरियापुर', 'Halt', 'हॉल्ट', 9, 'ACTIVE'),

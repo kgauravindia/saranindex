@@ -1,5 +1,7 @@
 -- Saran Index: Ambika Bhawani Halt (AABH) 4 Scheduled Trains
 
+UPDATE `railway_stations` SET `name` = 'Ambika Bhawani Halt', `name_hi` = 'अंबिका भवानी हॉल्ट' WHERE `code` = 'AABH';
+
 INSERT INTO `trains` (`train_no`, `train_name`, `origin_station`, `dest_station`, `train_type`, `classes`, `run_days`, `status`) VALUES
 ('75267', 'SEE-CPR DMU', 'Sonpur (SEE)', 'Chhapra (CPR)', 'Dmu', '', 'Daily', 'ACTIVE'),
 ('15080', 'GKP PPTA EXP', 'Gorakhpur Jn (GKP)', 'Patliputra (PPTA)', 'Mail Express', 'CC,GEN,PWD', 'Daily', 'ACTIVE'),
