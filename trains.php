@@ -270,7 +270,10 @@ document.addEventListener('DOMContentLoaded', function() {
         mRows.forEach(r => {
             const ok = ((t === 'ALL') || (r.getAttribute('data-type') === t)) && (!q || (r.getAttribute('data-search') || '').includes(q));
             r.style.display = ok ? '' : 'none';
-            if (ok) vis++;
+            if (ok) {
+                vis++;
+                if (r.cells[0]) r.cells[0].textContent = vis;
+            }
         });
         if (mCount) mCount.textContent = vis;
     }
@@ -299,7 +302,10 @@ document.addEventListener('DOMContentLoaded', function() {
             const searchOk = !q || txt.includes(q);
             const show = stOk && typeOk && searchOk;
             row.style.display = show ? '' : 'none';
-            if (show) visible++;
+            if (show) {
+                visible++;
+                if (row.cells[0]) row.cells[0].textContent = visible;
+            }
         });
         if (countEl) countEl.textContent = visible;
     }
