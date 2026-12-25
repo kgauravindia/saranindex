@@ -90,6 +90,8 @@ $staticPages = [
     'hindi/map'         => ['freq' => 'monthly', 'prio' => '0.8'],
     'railway-stations'  => ['freq' => 'monthly', 'prio' => '0.8'],
     'hindi/railway-stations' => ['freq' => 'monthly', 'prio' => '0.8'],
+    'trains'            => ['freq' => 'weekly',  'prio' => '0.9'],
+    'hindi/trains'      => ['freq' => 'weekly',  'prio' => '0.9'],
     'site-map'          => ['freq' => 'weekly',  'prio' => '0.7'],
     'hindi/site-map'    => ['freq' => 'weekly',  'prio' => '0.7'],
     'hindi/about'       => ['freq' => 'monthly', 'prio' => '0.5'],

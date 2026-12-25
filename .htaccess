@@ -22,11 +22,11 @@ ErrorDocument 500 /404.php
 
     # 3. Canonical Clean URLs for Core Pages (/about.php -> /about) - GET requests only
     RewriteCond %{REQUEST_METHOD} =GET
-    RewriteCond %{THE_REQUEST} ^GET\ /(about|contact|terms|privacy-policy|refund-policy|pricing|sources|emergency|health|history|river|nahar|electricity|university|today|calander-2026|calander-2027|map|railway-stations|site-map|categories|add-contact|add-listing|login|register|forgot-password|dashboard|my-listings|pay|search|search-names|names|bus|ifsc|sonpur-mela|sonepur-mela|whos-who|who-is-who|whoswho)\.php[?\s] [NC]
+    RewriteCond %{THE_REQUEST} ^GET\ /(about|contact|terms|privacy-policy|refund-policy|pricing|sources|emergency|health|history|river|nahar|electricity|university|today|calander-2026|calander-2027|map|railway-stations|trains|site-map|categories|add-contact|add-listing|login|register|forgot-password|dashboard|my-listings|pay|search|search-names|names|bus|ifsc|sonpur-mela|sonepur-mela|whos-who|who-is-who|whoswho)\.php[?\s] [NC]
     RewriteRule ^([a-zA-Z0-9_-]+)\.php$ $1 [R=301,L]
 
     RewriteCond %{REQUEST_METHOD} =GET
-    RewriteCond %{THE_REQUEST} ^GET\ /hindi/(about|contact|terms|privacy-policy|refund-policy|pricing|sources|emergency|health|history|river|nahar|electricity|university|today|calander-2026|calander-2027|map|railway-stations|site-map|categories|add-contact|add-listing|login|register|dashboard|search|search-names|names|bus|ifsc|sonpur-mela|sonepur-mela|whos-who|who-is-who|whoswho)\.php[?\s] [NC]
+    RewriteCond %{THE_REQUEST} ^GET\ /hindi/(about|contact|terms|privacy-policy|refund-policy|pricing|sources|emergency|health|history|river|nahar|electricity|university|today|calander-2026|calander-2027|map|railway-stations|trains|site-map|categories|add-contact|add-listing|login|register|dashboard|search|search-names|names|bus|ifsc|sonpur-mela|sonepur-mela|whos-who|who-is-who|whoswho)\.php[?\s] [NC]
     RewriteRule ^hindi/([a-zA-Z0-9_-]+)\.php$ hindi/$1 [R=301,L]
 
     # Friendly Bus Directory Rewrites
@@ -86,8 +86,10 @@ ErrorDocument 500 /404.php
     RewriteRule ^hindi/(site-map|sitemap)/?$ hindi/site-map.php [L,QSA]
     RewriteRule ^train-([0-9]+)(?:-([^/]+))?/?$ train.php?no=$1 [L,QSA]
     RewriteRule ^hindi/train-([0-9]+)(?:-([^/]+))?/?$ hindi/train.php?no=$1 [L,QSA]
-    RewriteRule ^(railway-stations|railways?|trains|stations)/?$ railway-stations.php [L,QSA]
-    RewriteRule ^hindi/(railway-stations|railways?|trains|stations)/?$ hindi/railway-stations.php [L,QSA]
+    RewriteRule ^(railway-stations|railways?|stations)/?$ railway-stations.php [L,QSA]
+    RewriteRule ^trains/?$ trains.php [L,QSA]
+    RewriteRule ^hindi/(railway-stations|railways?|stations)/?$ hindi/railway-stations.php [L,QSA]
+    RewriteRule ^hindi/trains/?$ hindi/trains.php [L,QSA]
     RewriteRule ^(map|map-of-district|district-map|saran-map)/?$ map.php [L,QSA]
     RewriteRule ^hindi/(map|map-of-district|district-map|saran-map)/?$ hindi/map.php [L,QSA]
     RewriteRule ^today/?$ today.php [L,QSA]

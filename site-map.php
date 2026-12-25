@@ -91,7 +91,8 @@ require_once __DIR__ . '/includes/header.php';
                     <a href="./"><i class="bi bi-house-door text-primary"></i> Home Page</a>
                     <a href="today"><i class="bi bi-sun text-warning"></i> Today in Saran (Weather, Panchang, Rates)</a>
                     <a href="map"><i class="bi bi-map text-success"></i> Map of Saran District (Physical & Block)</a>
-                    <a href="railway-stations"><i class="bi bi-train-front text-danger"></i> Railway Stations & Trains (CPR / SEE / CI)</a>
+                    <a href="railway-stations"><i class="bi bi-signpost-split text-danger"></i> All Railway Stations in Saran (NER &amp; ECR)</a>
+                    <a href="trains"><i class="bi bi-train-front text-primary"></i> All Trains &amp; Station Timetable (CPR / SEE / CI)</a>
                     <a href="calander-2027"><i class="bi bi-calendar2-week text-primary"></i> Bihar Calendar 2027 & Holidays</a>
                     <a href="calander-2026"><i class="bi bi-calendar3 text-secondary"></i> Bihar & ECR Calendar 2026</a>
                     <a href="bus"><i class="bi bi-bus-front text-info"></i> Bus Routes & Timetable</a>
