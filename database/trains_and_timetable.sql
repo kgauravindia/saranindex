@@ -6,6 +6,8 @@ CREATE TABLE IF NOT EXISTS `trains` (
     `train_name` VARCHAR(150) NOT NULL,
     `origin_station` VARCHAR(150) NOT NULL,
     `dest_station` VARCHAR(150) NOT NULL,
+    `start_time` VARCHAR(20) NOT NULL DEFAULT '',
+    `dstn_time` VARCHAR(20) NOT NULL DEFAULT '',
     `train_type` VARCHAR(60) NOT NULL,
     `classes` VARCHAR(100) DEFAULT '',
     `run_days` VARCHAR(60) NOT NULL,

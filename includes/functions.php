@@ -371,6 +371,25 @@ function getStationTrains($stationCode = 'CI') {
     return [];
 }
 
+function getAllTrains() {
+    $db = getDB();
+    if ($db) {
+        try {
+            $stmt = $db->query("
+                SELECT t.*,
+                       GROUP_CONCAT(DISTINCT tt.station_code ORDER BY tt.station_code ASC SEPARATOR ', ') AS saran_stations
+                FROM trains t
+                LEFT JOIN train_time_table tt ON t.train_no = tt.train_no AND tt.status = 'ACTIVE'
+                WHERE t.status = 'ACTIVE'
+                GROUP BY t.id
+                ORDER BY t.train_no ASC
+            ");
+            return $stmt->fetchAll();
+        } catch (PDOException $e) {}
+    }
+    return [];
+}
+
 function getAllTrainTimeTable() {
     $db = getDB();
     if ($db) {
