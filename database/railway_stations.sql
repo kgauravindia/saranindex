@@ -42,7 +42,7 @@ INSERT INTO `railway_stations` (`name`, `name_hi`, `code`, `zone`, `division`, `
 ('Ekma', 'एकमा', 'EKMA', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Siwan Line', 'छपरा–सिवान रेल लाइन', 'Ekma', 'एकमा', 'Station', 'स्टेशन', 20, 'ACTIVE'),
 ('Chainwa', 'चैनवा', 'CW', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Siwan Line', 'छपरा–सिवान रेल लाइन', 'Ekma', 'एकमा', 'Station', 'स्टेशन', 21, 'ACTIVE'),
 ('Khairah', 'खैरा', 'KYH', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Nagra', 'नगरा', 'Station', 'स्टेशन', 22, 'ACTIVE'),
-('Banni Mahammanpatti Halt', 'बन्नी महम्मनपट्टी हॉल्ट', 'BMPT', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Nagra', 'नगरा', 'Halt', 'हॉल्ट', 23, 'ACTIVE'),
+('Banni Mahamman Patti', 'बन्नी महम्मन पट्टी', 'BMPT', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Nagra', 'नगरा', 'Halt', 'हॉल्ट', 23, 'ACTIVE'),
 ('Paterhi', 'पटेढ़ी', 'PEE', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Marhaura', 'मढ़ौरा', 'Station', 'स्टेशन', 24, 'ACTIVE'),
 ('Shilhauri Halt', 'सिल्हौरी हॉल्ट', 'SLHI', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Marhaura', 'मढ़ौरा', 'Halt', 'हॉल्ट', 25, 'ACTIVE'),
 ('Marhaura', 'मढ़ौरा', 'MEW', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Marhaura', 'मढ़ौरा', 'Station', 'स्टेशन', 26, 'ACTIVE'),
