@@ -50,7 +50,8 @@ INSERT INTO `railway_stations` (`name`, `name_hi`, `code`, `zone`, `division`, `
 ('Sham Kauria', 'शाम कौरिया', 'SMKR', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Mashrakh', 'मशरख', 'Station', 'स्टेशन', 28, 'ACTIVE'),
 ('Masrakh', 'मशरख', 'MHC', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe / Maharajganj', 'छपरा–थावे / महाराजगंज', 'Mashrakh', 'मशरख', 'Junction', 'जंक्शन', 29, 'ACTIVE'),
 ('Rajapatti', 'राजापट्टी', 'RPV', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Mashrakh / Baikunthpur', 'मशरख / बैकुंठपुर', 'Station', 'स्टेशन', 30, 'ACTIVE'),
-('New Manjhi', 'न्यू मांझी', 'NMHI', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Ballia Line', 'छपरा–बलिया रेल लाइन', 'Manjhi', 'मांझी', 'Halt', 'हॉल्ट', 17, 'ACTIVE')
+('New Manjhi', 'न्यू मांझी', 'NMHI', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Ballia Line', 'छपरा–बलिया रेल लाइन', 'Manjhi', 'मांझी', 'Halt', 'हॉल्ट', 17, 'ACTIVE'),
+('Dumri Juara', 'डुमरी जुआरा', 'DRI', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Chapra Sadar', 'छपरा सदर', 'Halt', 'हॉल्ट', 10, 'ACTIVE')
 ON DUPLICATE KEY UPDATE
     `name_hi` = VALUES(`name_hi`),
     `zone` = VALUES(`zone`),
