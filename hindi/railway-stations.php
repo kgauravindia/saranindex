@@ -43,6 +43,9 @@ require_once __DIR__ . '/includes/header.php';
                 </p>
             </div>
             <div class="d-flex flex-wrap gap-2">
+                <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener nofollow" class="btn btn-success rounded-pill px-4 py-2 fw-bold shadow-sm">
+                    <i class="bi bi-broadcast me-1"></i> लाइव ट्रेन पूछताछ (NTES) <i class="bi bi-box-arrow-up-right ms-1 small"></i>
+                </a>
                 <a href="map" class="btn btn-warning text-dark rounded-pill px-4 py-2 fw-bold shadow-sm">
                     <i class="bi bi-map-fill me-1"></i> सारण रेल एवं भौतिक मानचित्र
                 </a>
@@ -118,6 +121,7 @@ require_once __DIR__ . '/includes/header.php';
                         <th>मंडल (Division)</th>
                         <th>रेल लाइन / मार्ग</th>
                         <th>प्रखंड / क्षेत्र</th>
+                        <th>लाइव स्थिति</th>
                     </tr>
                 </thead>
                 <tbody class="small">
@@ -139,6 +143,11 @@ require_once __DIR__ . '/includes/header.php';
                             <td class="text-secondary extra-small"><?php echo htmlspecialchars($st['division_hi']); ?></td>
                             <td class="text-secondary extra-small"><?php echo htmlspecialchars($st['line_name_hi']); ?></td>
                             <td class="fw-semibold text-dark extra-small"><?php echo htmlspecialchars($st['block_name_hi']); ?></td>
+                            <td class="text-nowrap">
+                                <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-0.5 extra-small fw-semibold">
+                                    NTES <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                </a>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
