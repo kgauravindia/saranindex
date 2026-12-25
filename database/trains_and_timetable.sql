@@ -989,5 +989,11 @@ INSERT INTO `train_time_table` (`train_no`, `station_code`, `arr_time`, `dep_tim
 ('63334', 'STLR', '16:19', '16:20', '', 13, 'ACTIVE'),
 ('75203', 'STLR', '17:18', '17:19', '', 14, 'ACTIVE'),
 ('75270', 'STLR', '18:59', '19:00', '', 15, 'ACTIVE'),
-('55121', 'STLR', '19:58', '20:00', '', 16, 'ACTIVE')
+('55121', 'STLR', '19:58', '20:00', '', 16, 'ACTIVE'),
+('55105', 'TJW', '05:47', '05:48', '', 1, 'ACTIVE'),
+('55110', 'TJW', '06:42', '06:43', '', 1, 'ACTIVE'),
+('55104', 'TJW', '13:17', '13:18', '', 1, 'ACTIVE'),
+('55109', 'TJW', '14:20', '14:21', '', 1, 'ACTIVE'),
+('55103', 'TJW', '19:39', '19:40', '', 1, 'ACTIVE'),
+('55106', 'TJW', '20:54', '20:55', '', 1, 'ACTIVE')
 ON DUPLICATE KEY UPDATE `arr_time`=VALUES(`arr_time`), `dep_time`=VALUES(`dep_time`), `platform`=VALUES(`platform`), `sort_order`=VALUES(`sort_order`), `status`=VALUES(`status`);
