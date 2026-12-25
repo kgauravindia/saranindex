@@ -84,6 +84,8 @@ ErrorDocument 500 /404.php
     RewriteRule ^data-sources/?$ sources.php [L,QSA]
     RewriteRule ^(site-map|sitemap)/?$ site-map.php [L,QSA]
     RewriteRule ^hindi/(site-map|sitemap)/?$ hindi/site-map.php [L,QSA]
+    RewriteRule ^train-([0-9]+)(?:-([^/]+))?/?$ train.php?no=$1 [L,QSA]
+    RewriteRule ^hindi/train-([0-9]+)(?:-([^/]+))?/?$ hindi/train.php?no=$1 [L,QSA]
     RewriteRule ^(railway-stations|railways?|trains|stations)/?$ railway-stations.php [L,QSA]
     RewriteRule ^hindi/(railway-stations|railways?|trains|stations)/?$ hindi/railway-stations.php [L,QSA]
     RewriteRule ^(map|map-of-district|district-map|saran-map)/?$ map.php [L,QSA]

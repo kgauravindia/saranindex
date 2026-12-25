@@ -241,8 +241,10 @@ require_once __DIR__ . '/includes/header.php';
                                     <tr class="master-train-row" data-type="<?php echo htmlspecialchars($tr['train_type']); ?>" data-search="<?php echo htmlspecialchars($mSearch); ?>">
                                         <td class="text-muted fw-semibold"><?php echo $i + 1; ?></td>
                                         <td>
-                                            <span class="badge bg-dark text-white font-monospace me-1"><?php echo htmlspecialchars($tr['train_no']); ?></span>
-                                            <strong class="text-dark"><?php echo htmlspecialchars($tr['train_name']); ?></strong>
+                                            <a href="<?php echo htmlspecialchars(getTrainUrl($tr)); ?>" class="text-decoration-none">
+                                                <span class="badge bg-dark text-white font-monospace me-1"><?php echo htmlspecialchars($tr['train_no']); ?></span>
+                                                <strong class="text-primary"><?php echo htmlspecialchars($tr['train_name']); ?></strong>
+                                            </a>
                                         </td>
                                         <td class="extra-small fw-semibold text-dark"><?php echo htmlspecialchars($tr['origin_station']); ?></td>
                                         <td class="extra-small fw-semibold text-dark"><?php echo htmlspecialchars($tr['dest_station']); ?></td>
@@ -336,8 +338,10 @@ require_once __DIR__ . '/includes/header.php';
                                             <span class="badge bg-secondary-subtle text-dark font-monospace fw-bold px-2 py-1"><?php echo htmlspecialchars($tr['station_code']); ?></span>
                                         </td>
                                         <td>
-                                            <span class="badge bg-dark text-white font-monospace me-1"><?php echo htmlspecialchars($tr['train_no']); ?></span>
-                                            <strong class="text-dark"><?php echo htmlspecialchars($tr['train_name']); ?></strong>
+                                            <a href="<?php echo htmlspecialchars(getTrainUrl($tr)); ?>" class="text-decoration-none">
+                                                <span class="badge bg-dark text-white font-monospace me-1"><?php echo htmlspecialchars($tr['train_no']); ?></span>
+                                                <strong class="text-primary"><?php echo htmlspecialchars($tr['train_name']); ?></strong>
+                                            </a>
                                         </td>
                                         <td class="extra-small text-secondary">
                                             <span class="fw-semibold text-dark"><?php echo htmlspecialchars($tr['origin_station']); ?></span>

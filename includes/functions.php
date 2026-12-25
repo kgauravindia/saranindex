@@ -390,6 +390,46 @@ function getAllTrains() {
     return [];
 }
 
+function getTrainUrl($train) {
+    $no = trim($train['train_no'] ?? '');
+    $raw = trim(($train['train_name'] ?? '') . ' ' . ($train['origin_station'] ?? '') . ' ' . ($train['dest_station'] ?? ''));
+    $slug = preg_replace('/[^a-zA-Z0-9()]+/', '-', $raw);
+    $slug = trim($slug, '-');
+    return 'train-' . rawurlencode($no) . ($slug ? '-' . $slug : '');
+}
+
+function getTrainByNo($trainNo) {
+    $db = getDB();
+    if ($db && !empty($trainNo)) {
+        try {
+            $stmt = $db->prepare("SELECT * FROM trains WHERE train_no = :no AND status = 'ACTIVE' LIMIT 1");
+            $stmt->execute(['no' => trim($trainNo)]);
+            return $stmt->fetch();
+        } catch (PDOException $e) {}
+    }
+    return null;
+}
+
+function getTrainScheduleByNo($trainNo) {
+    $db = getDB();
+    if ($db && !empty($trainNo)) {
+        try {
+            $stmt = $db->prepare("
+                SELECT tt.*, COALESCE(rs.name, tt.station_code) AS station_name,
+                       COALESCE(rs.name_hi, tt.station_code) AS station_name_hi,
+                       rs.zone, rs.division, rs.division_hi, rs.block_name, rs.block_name_hi
+                FROM train_time_table tt
+                LEFT JOIN railway_stations rs ON rs.code = tt.station_code
+                WHERE tt.train_no = :no AND tt.status = 'ACTIVE'
+                ORDER BY tt.arr_time ASC, tt.dep_time ASC, tt.id ASC
+            ");
+            $stmt->execute(['no' => trim($trainNo)]);
+            return $stmt->fetchAll();
+        } catch (PDOException $e) {}
+    }
+    return [];
+}
+
 function getAllTrainTimeTable() {
     $db = getDB();
     if ($db) {
