@@ -22,11 +22,11 @@ ErrorDocument 500 /404.php
 
     # 3. Canonical Clean URLs for Core Pages (/about.php -> /about) - GET requests only
     RewriteCond %{REQUEST_METHOD} =GET
-    RewriteCond %{THE_REQUEST} ^GET\ /(about|contact|terms|privacy-policy|refund-policy|pricing|sources|emergency|health|history|river|nahar|electricity|university|today|calander-2027|categories|add-contact|add-listing|login|register|forgot-password|dashboard|my-listings|pay|search|search-names|names|bus|ifsc|sonpur-mela|sonepur-mela|whos-who|who-is-who|whoswho)\.php[?\s] [NC]
+    RewriteCond %{THE_REQUEST} ^GET\ /(about|contact|terms|privacy-policy|refund-policy|pricing|sources|emergency|health|history|river|nahar|electricity|university|today|calander-2027|map|categories|add-contact|add-listing|login|register|forgot-password|dashboard|my-listings|pay|search|search-names|names|bus|ifsc|sonpur-mela|sonepur-mela|whos-who|who-is-who|whoswho)\.php[?\s] [NC]
     RewriteRule ^([a-zA-Z0-9_-]+)\.php$ $1 [R=301,L]
 
     RewriteCond %{REQUEST_METHOD} =GET
-    RewriteCond %{THE_REQUEST} ^GET\ /hindi/(about|contact|terms|privacy-policy|refund-policy|pricing|sources|emergency|health|history|river|nahar|electricity|university|today|calander-2027|categories|add-contact|add-listing|login|register|dashboard|search|search-names|names|bus|ifsc|sonpur-mela|sonepur-mela|whos-who|who-is-who|whoswho)\.php[?\s] [NC]
+    RewriteCond %{THE_REQUEST} ^GET\ /hindi/(about|contact|terms|privacy-policy|refund-policy|pricing|sources|emergency|health|history|river|nahar|electricity|university|today|calander-2027|map|categories|add-contact|add-listing|login|register|dashboard|search|search-names|names|bus|ifsc|sonpur-mela|sonepur-mela|whos-who|who-is-who|whoswho)\.php[?\s] [NC]
     RewriteRule ^hindi/([a-zA-Z0-9_-]+)\.php$ hindi/$1 [R=301,L]
 
     # Friendly Bus Directory Rewrites
@@ -82,6 +82,8 @@ ErrorDocument 500 /404.php
     RewriteRule ^jpu-chapra/?$ university.php [L,QSA]
     RewriteRule ^sources/?$ sources.php [L,QSA]
     RewriteRule ^data-sources/?$ sources.php [L,QSA]
+    RewriteRule ^(map|map-of-district|district-map|saran-map)/?$ map.php [L,QSA]
+    RewriteRule ^hindi/(map|map-of-district|district-map|saran-map)/?$ hindi/map.php [L,QSA]
     RewriteRule ^today/?$ today.php [L,QSA]
     RewriteRule ^hindi/today/?$ hindi/today.php [L,QSA]
     RewriteRule ^calander-2027/?$ calander-2027.php [L,QSA]
