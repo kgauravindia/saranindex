@@ -65,11 +65,8 @@ require_once __DIR__ . '/includes/header.php';
                 <a href="railway-stations" class="btn btn-outline-light rounded-pill px-4 py-2 fw-bold">
                     <i class="bi bi-arrow-left me-1"></i> All Stations
                 </a>
-                <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener nofollow" class="btn btn-success rounded-pill px-4 py-2 fw-bold shadow-sm">
-                    <i class="bi bi-broadcast me-1"></i> Live Status (NTES) <i class="bi bi-box-arrow-up-right ms-1 small"></i>
-                </a>
-                <a href="https://indianrail.gov.in/enquiry/PNR/PnrEnquiry.jsp" target="_blank" rel="noopener nofollow" class="btn btn-info text-dark rounded-pill px-4 py-2 fw-bold shadow-sm">
-                    <i class="bi bi-ticket-perforated-fill me-1"></i> PNR Status <i class="bi bi-box-arrow-up-right ms-1 small"></i>
+                <a href="trains" class="btn btn-warning text-dark rounded-pill px-4 py-2 fw-bold shadow-sm">
+                    <i class="bi bi-train-front-fill me-1"></i> All Trains
                 </a>
             </div>
         </div>
@@ -181,9 +178,17 @@ require_once __DIR__ . '/includes/header.php';
         <?php else: ?>
             <div class="p-4 text-center text-muted">
                 No scheduled train timetable records found yet for <?php echo htmlspecialchars($station['name'] . ' (' . $station['code'] . ')'); ?>.
-                Check <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener nofollow">NTES Live Enquiry</a> or <a href="trains">browse all trains</a>.
+                <a href="trains">Browse all trains</a>.
             </div>
         <?php endif; ?>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="alert alert-warning border-warning-subtle rounded-4 shadow-2xs d-flex align-items-start gap-3 mb-4" role="alert">
+        <i class="bi bi-exclamation-triangle-fill fs-5 text-warning-emphasis mt-0.5 flex-shrink-0"></i>
+        <div class="small text-dark">
+            <strong>Disclaimer:</strong> Train schedules, arrival/departure timings, platform numbers, cancellations, and diversions are subject to change by Indian Railways without prior notice. Please confirm live running status and latest timings on the official <strong>NTES</strong> (<a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener nofollow" class="fw-semibold text-decoration-underline">enquiry.indianrail.gov.in</a>) or official Indian Railways website/apps before your journey.
+        </div>
     </div>
 
     <!-- Other Stations in Same Zone -->
