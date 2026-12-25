@@ -277,7 +277,7 @@ require_once __DIR__ . '/includes/header.php';
         <a href="hindi/today#epapers-section" class="btn btn-light rounded-pill border px-3.5 py-2 small fw-bold text-secondary shadow-2xs hover-shadow">
             <i class="bi bi-newspaper text-danger me-1"></i> आज के ई-अखबार
         </a>
-        <a href="hindi/today#holidays-section" class="btn btn-light rounded-pill border px-3.5 py-2 small fw-bold text-secondary shadow-2xs hover-shadow">
+        <a href="today#holidays-section" class="btn btn-light rounded-pill border px-3.5 py-2 small fw-bold text-secondary shadow-2xs hover-shadow">
             <i class="bi bi-calendar2-check-fill text-primary me-1"></i> आगामी त्योहार एवं अवकाश
         </a>
         <a href="hindi/today#today-history" class="btn btn-light rounded-pill border px-3.5 py-2 small fw-bold text-secondary shadow-2xs hover-shadow">
@@ -766,7 +766,7 @@ require_once __DIR__ . '/includes/header.php';
                         </p>
                     </div>
                     <div>
-                        <a href="hindi/calander-2027" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow-sm">
+                        <a href="calander-2027" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow-sm">
                             <i class="bi bi-calendar2-week me-1 text-warning"></i> 2027 कैलेंडर और सभी त्योहार देखें <i class="bi bi-arrow-right small ms-1"></i>
                         </a>
                     </div>

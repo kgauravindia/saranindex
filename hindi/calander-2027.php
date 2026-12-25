@@ -92,7 +92,7 @@ require_once __DIR__ . '/includes/header.php';
                     <span class="badge bg-warning text-dark fw-bold px-3 py-1 rounded-pill small">
                         <i class="bi bi-calendar2-week-fill me-1"></i> आधिकारिक कैलेंडर 2027 एवं त्योहार
                     </span>
-                    <a href="calander-2027" class="badge bg-white bg-opacity-10 text-white text-decoration-none px-3 py-1 rounded-pill small border border-white border-opacity-25">
+                    <a href="../calander-2027" class="badge bg-white bg-opacity-10 text-white text-decoration-none px-3 py-1 rounded-pill small border border-white border-opacity-25">
                         <i class="bi bi-translate me-1"></i> View in English
                     </a>
                 </div>
@@ -104,7 +104,7 @@ require_once __DIR__ . '/includes/header.php';
                 </p>
             </div>
             <div class="d-flex flex-wrap gap-2">
-                <a href="hindi/today" class="btn btn-light rounded-pill px-4 py-2 fw-bold shadow-sm">
+                <a href="today" class="btn btn-light rounded-pill px-4 py-2 fw-bold shadow-sm">
                     <i class="bi bi-sun-fill text-warning me-1"></i> आज सारण में
                 </a>
                 <a href="#full-calendar-2027" class="btn btn-outline-light rounded-pill px-4 py-2 fw-bold">

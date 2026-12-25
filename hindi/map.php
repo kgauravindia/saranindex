@@ -40,7 +40,7 @@ require_once __DIR__ . '/includes/header.php';
                     <span class="badge bg-warning text-dark fw-bold px-3 py-1 rounded-pill small">
                         <i class="bi bi-map-fill me-1"></i> सारण जिला भूगोल एवं मानचित्र
                     </span>
-                    <a href="map" class="badge bg-white bg-opacity-10 text-white text-decoration-none px-3 py-1 rounded-pill small border border-white border-opacity-25">
+                    <a href="../map" class="badge bg-white bg-opacity-10 text-white text-decoration-none px-3 py-1 rounded-pill small border border-white border-opacity-25">
                         <i class="bi bi-translate me-1"></i> View in English
                     </a>
                 </div>
@@ -52,10 +52,10 @@ require_once __DIR__ . '/includes/header.php';
                 </p>
             </div>
             <div class="d-flex flex-wrap gap-2">
-                <a href="assets/maps/saran-district-physical-map.pdf" download="Saran-District-Physical-Map.pdf" class="btn btn-warning text-dark rounded-pill px-4 py-2 fw-bold shadow-sm">
+                <a href="../assets/maps/saran-district-physical-map.pdf" download="Saran-District-Physical-Map.pdf" class="btn btn-warning text-dark rounded-pill px-4 py-2 fw-bold shadow-sm">
                     <i class="bi bi-file-earmark-pdf-fill me-1"></i> भौतिक मानचित्र PDF डाउनलोड करें
                 </a>
-                <a href="hindi/blocks" class="btn btn-outline-light rounded-pill px-4 py-2 fw-bold">
+                <a href="blocks" class="btn btn-outline-light rounded-pill px-4 py-2 fw-bold">
                     <i class="bi bi-geo-alt-fill me-1"></i> सभी 20 प्रखंड
                 </a>
             </div>
@@ -131,16 +131,16 @@ require_once __DIR__ . '/includes/header.php';
                         <div class="extra-small text-muted">प्रखंड मुख्यालय, रेलवे स्टेशन, राष्ट्रीय/राज्य राजमार्ग, ग्रामीण सड़कें, तटबंध, नदियां एवं अनुमंडल सीमा।</div>
                     </div>
                     <div class="d-flex gap-2">
-                        <a href="assets/maps/saran-district-physical-map.pdf" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
+                        <a href="../assets/maps/saran-district-physical-map.pdf" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
                             <i class="bi bi-arrows-fullscreen me-1"></i> फुलस्क्रीन में खोलें
                         </a>
-                        <a href="assets/maps/saran-district-physical-map.pdf" download="Saran-District-Physical-Map.pdf" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
+                        <a href="../assets/maps/saran-district-physical-map.pdf" download="Saran-District-Physical-Map.pdf" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
                             <i class="bi bi-download me-1"></i> PDF डाउनलोड करें
                         </a>
                     </div>
                 </div>
                 <div class="map-frame-box">
-                    <iframe src="assets/maps/saran-district-physical-map.pdf#view=FitH" width="100%" height="720" style="border:0; display:block;" title="सारण जिला भौतिक मानचित्र PDF"></iframe>
+                    <iframe src="../assets/maps/saran-district-physical-map.pdf#view=FitH" width="100%" height="720" style="border:0; display:block;" title="सारण जिला भौतिक मानचित्र PDF"></iframe>
                 </div>
             </div>
 
@@ -152,17 +152,17 @@ require_once __DIR__ . '/includes/header.php';
                         <div class="extra-small text-muted">बड़े आकार में देखने के लिए मानचित्र पर क्लिक करें।</div>
                     </div>
                     <div class="d-flex gap-2">
-                        <a href="assets/maps/saran-district-map.jpg" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
+                        <a href="../assets/maps/saran-district-map.jpg" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
                             <i class="bi bi-zoom-in me-1"></i> पूर्ण रिज़ॉल्यूशन
                         </a>
-                        <a href="assets/maps/saran-district-map.jpg" download="Saran-District-Map.jpg" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
+                        <a href="../assets/maps/saran-district-map.jpg" download="Saran-District-Map.jpg" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
                             <i class="bi bi-download me-1"></i> छवि डाउनलोड करें
                         </a>
                     </div>
                 </div>
                 <div class="map-frame-box text-center p-2">
-                    <a href="assets/maps/saran-district-map.jpg" target="_blank">
-                        <img src="assets/maps/saran-district-map.jpg" alt="सारण जिला प्रशासनिक मानचित्र, बिहार" class="map-img-preview rounded-3">
+                    <a href="../assets/maps/saran-district-map.jpg" target="_blank">
+                        <img src="../assets/maps/saran-district-map.jpg" alt="सारण जिला प्रशासनिक मानचित्र, बिहार" class="map-img-preview rounded-3">
                     </a>
                 </div>
             </div>
@@ -202,11 +202,11 @@ require_once __DIR__ . '/includes/header.php';
             <div class="card border shadow-2xs rounded-4 p-4 bg-white h-100">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h3 class="h5 fw-bold font-heading text-dark mb-0"><i class="bi bi-grid-3x3-gap-fill text-success me-1"></i> सारण के सभी 20 प्रखंड</h3>
-                    <a href="hindi/blocks" class="small fw-semibold text-decoration-none">प्रखंड डायरेक्टरी <i class="bi bi-arrow-right"></i></a>
+                    <a href="blocks" class="small fw-semibold text-decoration-none">प्रखंड डायरेक्टरी <i class="bi bi-arrow-right"></i></a>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
                     <?php foreach ($blocks as $b): ?>
-                        <a href="<?php echo 'hindi/' . getBlockUrl($b['slug']); ?>" class="badge bg-light text-dark border rounded-pill px-3 py-2 text-decoration-none fw-semibold">
+                        <a href="<?php echo getBlockUrl($b['slug']); ?>" class="badge bg-light text-dark border rounded-pill px-3 py-2 text-decoration-none fw-semibold">
                             <?php echo sanitizeInput(!empty($b['hindi_name']) ? $b['hindi_name'] : $b['block_name']); ?>
                         </a>
                     <?php endforeach; ?>
