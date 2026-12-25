@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS `railway_stations` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `railway_stations` (`name`, `name_hi`, `code`, `zone`, `division`, `division_hi`, `line_name`, `line_name_hi`, `block_name`, `block_name_hi`, `station_type`, `station_type_hi`, `sort_order`, `status`) VALUES
-('Sonpur Junction', 'सोनपुर जंक्शन', 'SEE', 'ECR', 'Sonpur Division (HQ)', 'सोनपुर मंडल (मुख्यालय)', 'Sonpur–Chhapra / Hajipur / Patliputra', 'सोनपुर–छपरा / हाजीपुर / पाटलिपुत्र', 'Sonepur', 'सोनपुर', 'Junction (NSG-3)', 'जंक्शन (NSG-3)', 1, 'ACTIVE'),
+('Sonpur', 'सोनपुर', 'SEE', 'ECR', 'Sonpur Division (HQ)', 'सोनपुर मंडल (मुख्यालय)', 'Sonpur–Chhapra / Hajipur / Patliputra', 'सोनपुर–छपरा / हाजीपुर / पाटलिपुत्र', 'Sonepur', 'सोनपुर', 'Junction (NSG-3)', 'जंक्शन (NSG-3)', 1, 'ACTIVE'),
 ('Bharpura Pahlejaghat Jn', 'भरपुरा पहलेजाघाट जं.', 'BPGJ', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Patliputra (JP Setu)', 'सोनपुर–पाटलिपुत्र (जेपी सेतु)', 'Sonepur', 'सोनपुर', 'Junction', 'जंक्शन', 2, 'ACTIVE'),
 ('Parmanandpur', 'परमानंदपुर', 'PMU', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Sonepur', 'सोनपुर', 'Station', 'स्टेशन', 3, 'ACTIVE'),
 ('Nayagaon', 'नयागांव', 'NYO', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Sonepur', 'सोनपुर', 'Station', 'स्टेशन', 4, 'ACTIVE'),
@@ -29,13 +29,13 @@ INSERT INTO `railway_stations` (`name`, `name_hi`, `code`, `zone`, `division`, `
 ('Dighwara', 'दिघवारा', 'DGA', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Dighwara', 'दिघवारा', 'Station', 'स्टेशन', 7, 'ACTIVE'),
 ('Awatarnagar', 'अवतारनगर', 'ATNR', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Dariapur / Dighwara', 'दरियापुर / दिघवारा', 'Station', 'स्टेशन', 8, 'ACTIVE'),
 ('Panchpatia Deoria Halt', 'पंचपटिया देवरिया हॉल्ट', 'PPDA', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Dariapur', 'दरियापुर', 'Halt', 'हॉल्ट', 9, 'ACTIVE'),
-('Baragopal', 'बड़ागोपाल', 'BAGL', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Chapra Sadar', 'छपरा सदर', 'Station', 'स्टेशन', 10, 'ACTIVE'),
+('Bara Gopal', 'बड़ागोपाल', 'BAGL', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Chapra Sadar', 'छपरा सदर', 'Station', 'स्टेशन', 10, 'ACTIVE'),
 ('Goldinganj', 'गोल्डिनगंज', 'GJH', 'ECR', 'Sonpur Division', 'सोनपुर मंडल', 'Sonpur–Chhapra Mainline', 'सोनपुर–छपरा मुख्य लाइन', 'Chapra Sadar', 'छपरा सदर', 'Station', 'स्टेशन', 11, 'ACTIVE'),
-('Chhapra Junction', 'छपरा जंक्शन', 'CPR', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Siwan / Ballia / Sonpur / Thawe', 'छपरा–सिवान / बलिया / सोनपुर / थावे', 'Chapra Sadar', 'छपरा सदर', 'Major Junction (NSG-2)', 'प्रमुख जंक्शन (NSG-2)', 12, 'ACTIVE'),
+('Chhapra', 'छपरा', 'CPR', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Siwan / Ballia / Sonpur / Thawe', 'छपरा–सिवान / बलिया / सोनपुर / थावे', 'Chapra Sadar', 'छपरा सदर', 'Major Junction (NSG-2)', 'प्रमुख जंक्शन (NSG-2)', 12, 'ACTIVE'),
 ('Chhapra Kacheri', 'छपरा कचहरी', 'CI', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe & Chhapra–Siwan', 'छपरा–थावे व छपरा–सिवान', 'Chapra Sadar', 'छपरा सदर', 'Station', 'स्टेशन', 13, 'ACTIVE'),
-('Chhapra Gramin Junction', 'छपरा ग्रामीण जंक्शन', 'CHPG', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Goldinganj / Bypass (Opp. JP University)', 'छपरा–गोल्डिनगंज / बाईपास (जेपीयू के सामने)', 'Chapra Sadar', 'छपरा सदर', 'Junction', 'जंक्शन', 14, 'ACTIVE'),
-('Revelganj', 'रिविलगंज', 'RVL', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Ballia Line', 'छपरा–बलिया रेल लाइन', 'Revelganj', 'रिविलगंज', 'Station', 'स्टेशन', 15, 'ACTIVE'),
-('Gautamsthan', 'गौतमस्थान', 'GTST', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Ballia Line', 'छपरा–बलिया रेल लाइन', 'Revelganj', 'रिविलगंज', 'Station', 'स्टेशन', 16, 'ACTIVE'),
+('Chhapra Gramin', 'छपरा ग्रामीण', 'CHPG', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Goldinganj / Bypass (Opp. JP University)', 'छपरा–गोल्डिनगंज / बाईपास (जेपीयू के सामने)', 'Chapra Sadar', 'छपरा सदर', 'Junction', 'जंक्शन', 14, 'ACTIVE'),
+('Revelganj Ghat', 'रिविलगंज घाट', 'RVG', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Ballia Line', 'छपरा–बलिया रेल लाइन', 'Revelganj', 'रिविलगंज', 'Station', 'स्टेशन', 15, 'ACTIVE'),
+('Gautam Sthan', 'गौतम स्थान', 'GTST', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Ballia Line', 'छपरा–बलिया रेल लाइन', 'Revelganj', 'रिविलगंज', 'Station', 'स्टेशन', 16, 'ACTIVE'),
 ('Manjhi', 'मांझी', 'MHT', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Ballia Line', 'छपरा–बलिया रेल लाइन', 'Manjhi', 'मांझी', 'Station', 'स्टेशन', 17, 'ACTIVE'),
 ('Kopa Samhota', 'कोपा सम्होता', 'KPS', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Siwan Line', 'छपरा–सिवान रेल लाइन', 'Jalalpur / Chapra', 'जलालपुर / छपरा', 'Station', 'स्टेशन', 18, 'ACTIVE'),
 ('Daudpur', 'दाउदपुर', 'DDP', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Siwan Line', 'छपरा–सिवान रेल लाइन', 'Manjhi', 'मांझी', 'Station', 'स्टेशन', 19, 'ACTIVE'),
@@ -47,8 +47,8 @@ INSERT INTO `railway_stations` (`name`, `name_hi`, `code`, `zone`, `division`, `
 ('Shilhauri Halt', 'सिल्हौरी हॉल्ट', 'SLHI', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Marhaura', 'मढ़ौरा', 'Halt', 'हॉल्ट', 25, 'ACTIVE'),
 ('Marhaura', 'मढ़ौरा', 'MEW', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Marhaura', 'मढ़ौरा', 'Station', 'स्टेशन', 26, 'ACTIVE'),
 ('Agauthar Halt', 'अगोथर हॉल्ट', 'AGTR', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Marhaura / Ishuapur', 'मढ़ौरा / इसुआपुर', 'Halt', 'हॉल्ट', 27, 'ACTIVE'),
-('Shamkauria', 'शामकौरिया', 'SMKR', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Mashrakh', 'मशरख', 'Station', 'स्टेशन', 28, 'ACTIVE'),
-('Mashrakh Junction', 'मशरख जंक्शन', 'MHC', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe / Maharajganj', 'छपरा–थावे / महाराजगंज', 'Mashrakh', 'मशरख', 'Junction', 'जंक्शन', 29, 'ACTIVE'),
+('Sham Kauria', 'शाम कौरिया', 'SMKR', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Mashrakh', 'मशरख', 'Station', 'स्टेशन', 28, 'ACTIVE'),
+('Masrakh', 'मशरख', 'MHC', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe / Maharajganj', 'छपरा–थावे / महाराजगंज', 'Mashrakh', 'मशरख', 'Junction', 'जंक्शन', 29, 'ACTIVE'),
 ('Rajapatti', 'राजापट्टी', 'RPV', 'NER', 'Varanasi Division', 'वाराणसी मंडल', 'Chhapra–Thawe Line', 'छपरा–थावे रेल लाइन', 'Mashrakh / Baikunthpur', 'मशरख / बैकुंठपुर', 'Station', 'स्टेशन', 30, 'ACTIVE')
 ON DUPLICATE KEY UPDATE
     `name_hi` = VALUES(`name_hi`),
