@@ -327,6 +327,27 @@ function getSubcategoryBySlug($slug, $onlyWithData = true) {
     return null;
 }
 
+function getRailwayStations($zone = 'ALL') {
+    $db = getDB();
+    if ($db) {
+        try {
+            $sql = "SELECT * FROM railway_stations WHERE status = 'ACTIVE'";
+            if ($zone === 'ECR' || $zone === 'NER') {
+                $sql .= " AND zone = :zone";
+            }
+            $sql .= " ORDER BY sort_order ASC, id ASC";
+            $stmt = $db->prepare($sql);
+            if ($zone === 'ECR' || $zone === 'NER') {
+                $stmt->execute(['zone' => $zone]);
+            } else {
+                $stmt->execute();
+            }
+            return $stmt->fetchAll();
+        } catch (PDOException $e) {}
+    }
+    return [];
+}
+
 function getDataSources($status = 'ACTIVE') {
     $db = getDB();
     if ($db) {

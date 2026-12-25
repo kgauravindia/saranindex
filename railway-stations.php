@@ -6,41 +6,7 @@ $meta_description = "Complete list of all 30+ Railway Stations and Halts in Sara
 $meta_keywords = "Railway Stations in Saran District, Chhapra Junction CPR, Sonpur Junction SEE, NER Stations Saran, ECR Stations Saran, Dighwara, Marhaura, Ekma, Mashrakh Station Code";
 $canonical_url = BASE_URL . "railway-stations";
 
-$stations = [
-    // East Central Railway (ECR) - Sonpur Division
-    ['name' => 'Sonpur Junction', 'name_hi' => 'सोनपुर जंक्शन', 'code' => 'SEE', 'zone' => 'ECR', 'division' => 'Sonpur Division (HQ)', 'line' => 'Sonpur–Chhapra / Hajipur / Patliputra', 'block' => 'Sonepur', 'type' => 'Junction (NSG-3)'],
-    ['name' => 'Bharpura Pahlejaghat Jn', 'name_hi' => 'भरपुरा पहलेजाघाट जं.', 'code' => 'PHLG', 'zone' => 'ECR', 'division' => 'Sonpur Division', 'line' => 'Sonpur–Patliputra (JP Setu)', 'block' => 'Sonepur', 'type' => 'Junction'],
-    ['name' => 'Parmanandpur', 'name_hi' => 'परमानंदपुर', 'code' => 'PMU', 'zone' => 'ECR', 'division' => 'Sonpur Division', 'line' => 'Sonpur–Chhapra Mainline', 'block' => 'Sonepur', 'type' => 'Station'],
-    ['name' => 'Nayagaon', 'name_hi' => 'नयागांव', 'code' => 'NYO', 'zone' => 'ECR', 'division' => 'Sonpur Division', 'line' => 'Sonpur–Chhapra Mainline', 'block' => 'Sonepur', 'type' => 'Station'],
-    ['name' => 'Sitalpur', 'name_hi' => 'सीतलपुर', 'code' => 'STLR', 'zone' => 'ECR', 'division' => 'Sonpur Division', 'line' => 'Sonpur–Chhapra Mainline', 'block' => 'Dighwara', 'type' => 'Station'],
-    ['name' => 'Maa Ambika Bhawani Halt (Ami)', 'name_hi' => 'माँ अंबिका भवानी हॉल्ट (आमी)', 'code' => 'AABH', 'zone' => 'ECR', 'division' => 'Sonpur Division', 'line' => 'Sonpur–Chhapra Mainline', 'block' => 'Dighwara', 'type' => 'Halt'],
-    ['name' => 'Dighwara', 'name_hi' => 'दिघवारा', 'code' => 'DGA', 'zone' => 'ECR', 'division' => 'Sonpur Division', 'line' => 'Sonpur–Chhapra Mainline', 'block' => 'Dighwara', 'type' => 'Station'],
-    ['name' => 'Awatarnagar', 'name_hi' => 'अवतारनगर', 'code' => 'ATNR', 'zone' => 'ECR', 'division' => 'Sonpur Division', 'line' => 'Sonpur–Chhapra Mainline', 'block' => 'Dariapur / Dighwara', 'type' => 'Station'],
-    ['name' => 'Panchpatia Deoria Halt', 'name_hi' => 'पंचपटिया देवरिया हॉल्ट', 'code' => 'PPDA', 'zone' => 'ECR', 'division' => 'Sonpur Division', 'line' => 'Sonpur–Chhapra Mainline', 'block' => 'Dariapur', 'type' => 'Halt'],
-    ['name' => 'Baragopal', 'name_hi' => 'बड़ागोपाल', 'code' => 'BAGL', 'zone' => 'ECR', 'division' => 'Sonpur Division', 'line' => 'Sonpur–Chhapra Mainline', 'block' => 'Chapra Sadar', 'type' => 'Station'],
-    ['name' => 'Goldinganj', 'name_hi' => 'गोल्डिनगंज', 'code' => 'GJH', 'zone' => 'ECR', 'division' => 'Sonpur Division', 'line' => 'Sonpur–Chhapra Mainline', 'block' => 'Chapra Sadar', 'type' => 'Station'],
-
-    // North Eastern Railway (NER) - Varanasi Division
-    ['name' => 'Chhapra Junction', 'name_hi' => 'छपरा जंक्शन', 'code' => 'CPR', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Siwan / Ballia / Sonpur / Thawe', 'block' => 'Chapra Sadar', 'type' => 'Major Junction (NSG-2)'],
-    ['name' => 'Chhapra Kacheri', 'name_hi' => 'छपरा कचहरी', 'code' => 'CI', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Thawe & Chhapra–Siwan', 'block' => 'Chapra Sadar', 'type' => 'Station'],
-    ['name' => 'Jaiprakash University Halt', 'name_hi' => 'जयप्रकाश विश्वविद्यालय हॉल्ट', 'code' => 'JPUH', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Goldinganj Section', 'block' => 'Chapra Sadar', 'type' => 'Halt'],
-    ['name' => 'Revelganj', 'name_hi' => 'रिविलगंज', 'code' => 'RVL', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Ballia Line', 'block' => 'Revelganj', 'type' => 'Station'],
-    ['name' => 'Gautamsthan', 'name_hi' => 'गौतमस्थान', 'code' => 'GTST', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Ballia Line', 'block' => 'Revelganj', 'type' => 'Station'],
-    ['name' => 'Manjhi', 'name_hi' => 'मांझी', 'code' => 'MHT', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Ballia Line', 'block' => 'Manjhi', 'type' => 'Station'],
-    ['name' => 'Kopa Samhota', 'name_hi' => 'कोपा सम्होता', 'code' => 'KPS', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Siwan Line', 'block' => 'Jalalpur / Chapra', 'type' => 'Station'],
-    ['name' => 'Daudpur', 'name_hi' => 'दाउदपुर', 'code' => 'DDP', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Siwan Line', 'block' => 'Manjhi', 'type' => 'Station'],
-    ['name' => 'Ekma', 'name_hi' => 'एकमा', 'code' => 'EKMA', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Siwan Line', 'block' => 'Ekma', 'type' => 'Station'],
-    ['name' => 'Chainwa', 'name_hi' => 'चैनवा', 'code' => 'CW', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Siwan Line', 'block' => 'Ekma', 'type' => 'Station'],
-    ['name' => 'Khairah', 'name_hi' => 'खैरा', 'code' => 'KYH', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Thawe Line', 'block' => 'Nagra', 'type' => 'Station'],
-    ['name' => 'Banni Mahammanpatti Halt', 'name_hi' => 'बन्नी महम्मनपट्टी हॉल्ट', 'code' => 'BMPT', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Thawe Line', 'block' => 'Nagra', 'type' => 'Halt'],
-    ['name' => 'Paterhi', 'name_hi' => 'पटेढ़ी', 'code' => 'PEE', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Thawe Line', 'block' => 'Marhaura', 'type' => 'Station'],
-    ['name' => 'Shilhauri Halt', 'name_hi' => 'सिल्हौरी हॉल्ट', 'code' => 'SLHI', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Thawe Line', 'block' => 'Marhaura', 'type' => 'Halt'],
-    ['name' => 'Marhaura', 'name_hi' => 'मढ़ौरा', 'code' => 'MEW', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Thawe Line', 'block' => 'Marhaura', 'type' => 'Station'],
-    ['name' => 'Agauthar Halt', 'name_hi' => 'अगोथर हॉल्ट', 'code' => 'AGTR', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Thawe Line', 'block' => 'Marhaura / Ishuapur', 'type' => 'Halt'],
-    ['name' => 'Shamkauria', 'name_hi' => 'शामकौरिया', 'code' => 'SMKR', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Thawe Line', 'block' => 'Mashrakh', 'type' => 'Station'],
-    ['name' => 'Mashrakh Junction', 'name_hi' => 'मशरख जंक्शन', 'code' => 'MHC', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Thawe / Maharajganj', 'block' => 'Mashrakh', 'type' => 'Junction'],
-    ['name' => 'Rajapatti', 'name_hi' => 'राजापट्टी', 'code' => 'RPV', 'zone' => 'NER', 'division' => 'Varanasi Division', 'line' => 'Chhapra–Thawe Line', 'block' => 'Mashrakh / Baikunthpur', 'type' => 'Station'],
-];
+$stations = getRailwayStations();
 
 $ecrCount = count(array_filter($stations, fn($s) => $s['zone'] === 'ECR'));
 $nerCount = count(array_filter($stations, fn($s) => $s['zone'] === 'NER'));
@@ -156,13 +122,13 @@ require_once __DIR__ . '/includes/header.php';
                 </thead>
                 <tbody class="small">
                     <?php foreach ($stations as $idx => $st):
-                        $searchStr = strtolower($st['name'] . ' ' . $st['name_hi'] . ' ' . $st['code'] . ' ' . $st['zone'] . ' ' . $st['division'] . ' ' . $st['line'] . ' ' . $st['block']);
+                        $searchStr = strtolower($st['name'] . ' ' . $st['name_hi'] . ' ' . $st['code'] . ' ' . $st['zone'] . ' ' . $st['division'] . ' ' . $st['line_name'] . ' ' . $st['block_name']);
                     ?>
                         <tr class="station-row" data-zone="<?php echo $st['zone']; ?>" data-search="<?php echo htmlspecialchars($searchStr); ?>">
                             <td class="text-muted fw-semibold"><?php echo $idx + 1; ?></td>
                             <td>
                                 <div class="fw-bold text-dark"><?php echo htmlspecialchars($st['name']); ?></div>
-                                <div class="text-muted extra-small"><?php echo htmlspecialchars($st['name_hi']); ?> • <?php echo htmlspecialchars($st['type']); ?></div>
+                                <div class="text-muted extra-small"><?php echo htmlspecialchars($st['name_hi']); ?> • <?php echo htmlspecialchars($st['station_type']); ?></div>
                             </td>
                             <td><span class="badge bg-dark text-white font-monospace px-2.5 py-1"><?php echo htmlspecialchars($st['code']); ?></span></td>
                             <td>
@@ -171,8 +137,8 @@ require_once __DIR__ . '/includes/header.php';
                                 </span>
                             </td>
                             <td class="text-secondary extra-small"><?php echo htmlspecialchars($st['division']); ?></td>
-                            <td class="text-secondary extra-small"><?php echo htmlspecialchars($st['line']); ?></td>
-                            <td class="fw-semibold text-dark extra-small"><?php echo htmlspecialchars($st['block']); ?></td>
+                            <td class="text-secondary extra-small"><?php echo htmlspecialchars($st['line_name']); ?></td>
+                            <td class="fw-semibold text-dark extra-small"><?php echo htmlspecialchars($st['block_name']); ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
