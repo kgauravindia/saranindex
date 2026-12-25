@@ -218,3 +218,113 @@ function getUpcomingBiharHolidays($limit = 8, $typeFilter = 'ALL') {
 
     return $upcoming;
 }
+
+/**
+ * Compute Indian National Calendar (Saka Samvat) & Hindu Lunar Panchang for a date (IST)
+ */
+function getTodayHinduPanchang($dateStr = null) {
+    if (!$dateStr) {
+        $dateStr = date('Y-m-d');
+    }
+    $ts = strtotime($dateStr . ' 06:30:00 Asia/Kolkata');
+    $year = (int)date('Y', $ts);
+    $isLeap = (($year % 4 === 0 && $year % 100 !== 0) || ($year % 400 === 0));
+
+    // 1. Saka Samvat (Indian National Calendar)
+    $chaitraStartDay = $isLeap ? 21 : 22;
+    $chaitraStartTs = strtotime("$year-03-" . sprintf('%02d', $chaitraStartDay) . ' 00:00:00 Asia/Kolkata');
+
+    if ($ts >= $chaitraStartTs) {
+        $sakaYear = $year - 78;
+        $daysSinceChaitra = (int)floor((strtotime($dateStr) - strtotime("$year-03-" . sprintf('%02d', $chaitraStartDay))) / 86400);
+        $chaitraDays = $isLeap ? 31 : 30;
+    } else {
+        $prevYear = $year - 1;
+        $prevLeap = (($prevYear % 4 === 0 && $prevYear % 100 !== 0) || ($prevYear % 400 === 0));
+        $prevChaitraStartDay = $prevLeap ? 21 : 22;
+        $sakaYear = $year - 79;
+        $daysSinceChaitra = (int)floor((strtotime($dateStr) - strtotime("$prevYear-03-" . sprintf('%02d', $prevChaitraStartDay))) / 86400);
+        $chaitraDays = $prevLeap ? 31 : 30;
+    }
+
+    $sakaMonths = [
+        ['en' => 'Chaitra',     'hi' => 'चैत्र',      'days' => $chaitraDays],
+        ['en' => 'Vaishakha',   'hi' => 'वैशाख',     'days' => 31],
+        ['en' => 'Jyeshtha',    'hi' => 'ज्येष्ठ',    'days' => 31],
+        ['en' => 'Ashadha',     'hi' => 'आषाढ़',     'days' => 31],
+        ['en' => 'Shravana',    'hi' => 'श्रावण',     'days' => 31],
+        ['en' => 'Bhadra',      'hi' => 'भाद्रपद',    'days' => 31],
+        ['en' => 'Ashwin',      'hi' => 'आश्विन',     'days' => 30],
+        ['en' => 'Kartika',     'hi' => 'कार्तिक',    'days' => 30],
+        ['en' => 'Agrahayana',  'hi' => 'अग्रहायण',   'days' => 30],
+        ['en' => 'Pausha',      'hi' => 'पौष',       'days' => 30],
+        ['en' => 'Magha',       'hi' => 'माघ',       'days' => 30],
+        ['en' => 'Phalguna',    'hi' => 'फाल्गुन',    'days' => 30],
+    ];
+
+    $rem = $daysSinceChaitra;
+    $sakaMonthEn = 'Chaitra';
+    $sakaMonthHi = 'चैत्र';
+    $sakaDay = 1;
+    foreach ($sakaMonths as $sm) {
+        if ($rem < $sm['days']) {
+            $sakaMonthEn = $sm['en'];
+            $sakaMonthHi = $sm['hi'];
+            $sakaDay = $rem + 1;
+            break;
+        }
+        $rem -= $sm['days'];
+    }
+
+    // 2. Hindu Lunar Tithi & Paksha (calibrated to 2026-12-25 = Pausha Krishna Dwitiya)
+    $synodicMonth = 29.530588853;
+    $epochNewMoon = strtotime('2026-12-08 18:30:00 Asia/Kolkata');
+    $diffDays = ($ts - $epochNewMoon) / 86400.0;
+    $lunarAge = fmod($diffDays, $synodicMonth);
+    if ($lunarAge < 0) $lunarAge += $synodicMonth;
+
+    $tithiNum = (int)floor(($lunarAge / $synodicMonth) * 30) + 1; // 1..30
+    if ($tithiNum > 30) $tithiNum = 30;
+
+    $isShukla = ($tithiNum <= 15);
+    $pakshaEn = $isShukla ? 'Shukla Paksha' : 'Krishna Paksha';
+    $pakshaHi = $isShukla ? 'शुक्ल पक्ष' : 'कृष्ण पक्ष';
+
+    $tithiNames = [
+        1  => ['en' => 'Pratipada',  'hi' => 'प्रतिपदा'],
+        2  => ['en' => 'Dwitiya',    'hi' => 'द्वितीया'],
+        3  => ['en' => 'Tritiya',    'hi' => 'तृतीया'],
+        4  => ['en' => 'Chaturthi',  'hi' => 'चतुर्थी'],
+        5  => ['en' => 'Panchami',   'hi' => 'पंचमी'],
+        6  => ['en' => 'Shashthi',   'hi' => 'षष्ठी'],
+        7  => ['en' => 'Saptami',    'hi' => 'सप्तमी'],
+        8  => ['en' => 'Ashtami',    'hi' => 'अष्टमी'],
+        9  => ['en' => 'Navami',     'hi' => 'नवमी'],
+        10 => ['en' => 'Dashami',    'hi' => 'दशमी'],
+        11 => ['en' => 'Ekadashi',   'hi' => 'एकादशी'],
+        12 => ['en' => 'Dwadashi',   'hi' => 'द्वादशी'],
+        13 => ['en' => 'Trayodashi', 'hi' => 'त्रयोदशी'],
+        14 => ['en' => 'Chaturdashi','hi' => 'चतुर्दशी'],
+        15 => ['en' => 'Purnima',    'hi' => 'पूर्णिमा'],
+        30 => ['en' => 'Amavasya',   'hi' => 'अमावस्या'],
+    ];
+    $tithiIdx = ($tithiNum === 30) ? 30 : (($tithiNum > 15) ? ($tithiNum - 15) : $tithiNum);
+    $tithiEn = $tithiNames[$tithiIdx]['en'];
+    $tithiHi = $tithiNames[$tithiIdx]['hi'];
+
+    // Vikram Samvat changes at Chaitra Shukla Pratipada (approx Saka 1 Chaitra)
+    $vikramSamvat = ($ts >= $chaitraStartTs) ? ($year + 57) : ($year + 56);
+
+    return [
+        'saka_year'     => $sakaYear,
+        'saka_day'      => $sakaDay,
+        'saka_month_en' => $sakaMonthEn,
+        'saka_month_hi' => $sakaMonthHi,
+        'vikram_samvat' => $vikramSamvat,
+        'paksha_en'     => $pakshaEn,
+        'paksha_hi'     => $pakshaHi,
+        'tithi_en'      => $tithiEn,
+        'tithi_hi'      => $tithiHi,
+        'tithi_num'     => $tithiNum,
+    ];
+}

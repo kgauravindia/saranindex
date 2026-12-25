@@ -29,9 +29,10 @@ $currentHour = (int)date('G');
 $currentMinute = (int)date('i');
 $currentTimeDecimal = $currentHour + ($currentMinute / 60);
 
-// Vikram & Saka Samvat estimations
-$vikramSamvat = $yearNum + 57;
-$sakaSamvat = $yearNum - 78;
+// Vikram & Saka Samvat + Daily Hindu Panchang
+$panchang = getTodayHinduPanchang();
+$vikramSamvat = $panchang['vikram_samvat'];
+$sakaSamvat = $panchang['saka_year'];
 
 // All 20 Blocks of Saran
 $allBlocks = getBlocks();
@@ -451,13 +452,35 @@ require_once __DIR__ . '/includes/header.php';
             </div>
 
             <div class="col-md-3 col-6">
+                <div class="card border-0 shadow-2xs rounded-4 p-3.5 h-100 bg-white border-start border-4 border-info position-relative overflow-hidden hover-shadow transition-all">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-info-subtle text-info-emphasis rounded-pill px-2.5 py-0.5 extra-small fw-bold">माह / Saka Date</span>
+                        <i class="bi bi-calendar2-date-fill text-info fs-5"></i>
+                    </div>
+                    <h4 class="fw-bold text-dark font-heading mb-0"><?php echo $panchang['saka_day'] . ' ' . $panchang['saka_month_hi']; ?></h4>
+                    <span class="text-muted extra-small fw-semibold"><?php echo $panchang['saka_day'] . ' ' . $panchang['saka_month_en'] . ' ' . $panchang['saka_year']; ?></span>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
                 <div class="card border-0 shadow-2xs rounded-4 p-3.5 h-100 bg-white border-start border-4 border-primary position-relative overflow-hidden hover-shadow transition-all">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <span class="badge bg-primary-subtle text-primary-emphasis rounded-pill px-2.5 py-0.5 extra-small fw-bold">पक्ष / Paksha</span>
                         <i class="bi bi-moon-stars-fill text-primary fs-5"></i>
                     </div>
-                    <h4 class="fw-bold text-primary font-heading mb-0">शुक्ल / कृष्ण पक्ष</h4>
-                    <span class="text-muted extra-small fw-semibold">Lunar Fortnight Phase</span>
+                    <h4 class="fw-bold text-primary font-heading mb-0"><?php echo $panchang['paksha_hi']; ?></h4>
+                    <span class="text-muted extra-small fw-semibold"><?php echo $panchang['paksha_en']; ?></span>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="card border-0 shadow-2xs rounded-4 p-3.5 h-100 bg-white border-start border-4 border-success position-relative overflow-hidden hover-shadow transition-all">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-0.5 extra-small fw-bold">तिथि / Tithi</span>
+                        <i class="bi bi-stars text-success fs-5"></i>
+                    </div>
+                    <h4 class="fw-bold text-success font-heading mb-0"><?php echo $panchang['tithi_hi']; ?></h4>
+                    <span class="text-muted extra-small fw-semibold"><?php echo $panchang['tithi_en']; ?> (Vikram <?php echo $vikramSamvat; ?>)</span>
                 </div>
             </div>
         </div>

@@ -22,6 +22,12 @@ $monthNamesHi = [
     5 => 'मई', 6 => 'जून', 7 => 'जुलाई', 8 => 'अगस्त',
     9 => 'सितंबर', 10 => 'अक्टूबर', 11 => 'नवंबर', 12 => 'दिसंबर'
 ];
+$sakaMonthHeadersHi = [
+    1 => 'पौष–माघ (1948)', 2 => 'माघ–फाल्गुन (1948)', 3 => 'फाल्गुन–चैत्र (1948–49)',
+    4 => 'चैत्र–वैशाख (1949)', 5 => 'वैशाख–ज्येष्ठ (1949)', 6 => 'ज्येष्ठ–आषाढ़ (1949)',
+    7 => 'आषाढ़–श्रावण (1949)', 8 => 'श्रावण–भाद्रपद (1949)', 9 => 'भाद्रपद–आश्विन (1949)',
+    10 => 'आश्विन–कार्तिक (1949)', 11 => 'कार्तिक–अग्रहायण (1949)', 12 => 'अग्रहायण–पौष (1949)'
+];
 
 $dayNamesHi = [
     'Monday' => 'सोमवार', 'Tuesday' => 'मंगलवार', 'Wednesday' => 'बुधवार',
@@ -265,7 +271,10 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="col-md-6 col-lg-4">
                     <div class="cal-month-card h-100 d-flex flex-column">
                         <div class="px-3 py-2.5 bg-light border-bottom d-flex justify-content-between align-items-center">
-                            <strong class="font-heading text-dark"><?php echo $monthNamesHi[$m]; ?> 2027</strong>
+                            <div>
+                                <strong class="font-heading text-dark d-block"><?php echo $monthNamesHi[$m]; ?> 2027</strong>
+                                <span class="text-muted" style="font-size:0.68rem;"><?php echo $sakaMonthHeadersHi[$m]; ?></span>
+                            </div>
                             <span class="extra-small text-muted fw-semibold"><?php echo $daysInMonth; ?> दिन</span>
                         </div>
                         <div class="p-2.5">
@@ -323,7 +332,10 @@ require_once __DIR__ . '/includes/header.php';
                                             $classes[] = 'cal-today';
                                         }
 
-                                        echo '<td><span class="' . implode(' ', $classes) . '"' . ($titleAttr ? ' title="' . htmlspecialchars($titleAttr) . '"' : '') . '>' . $d . '</span></td>';
+                                        $panchangDay = getTodayHinduPanchang($dateStr);
+                                        $sakaNote = $panchangDay['saka_day'] . ' ' . $panchangDay['saka_month_hi'] . ' ' . $panchangDay['saka_year'];
+                                        $fullTitle = $titleAttr ? ($titleAttr . ' | शक: ' . $sakaNote) : ('शक: ' . $sakaNote);
+                                        echo '<td><span class="' . implode(' ', $classes) . '" title="' . htmlspecialchars($fullTitle) . '">' . $d . '</span><div class="text-muted" style="font-size:0.62rem;line-height:1;">' . $panchangDay['saka_day'] . '</div></td>';
                                         $col++;
                                     }
                                     while ($col > 0 && $col < 7) {

@@ -23,6 +23,12 @@ $monthNames = [
     5 => 'May', 6 => 'June', 7 => 'July', 8 => 'August',
     9 => 'September', 10 => 'October', 11 => 'November', 12 => 'December'
 ];
+$sakaMonthHeaders = [
+    1 => 'Pausha–Magh (1948)', 2 => 'Magh–Phalgun (1948)', 3 => 'Phalgun–Chaitra (1948–49)',
+    4 => 'Chaitra–Vaishakh (1949)', 5 => 'Vaishakh–Jyestha (1949)', 6 => 'Jyestha–Asadh (1949)',
+    7 => 'Asadh–Shravan (1949)', 8 => 'Shravan–Bhadra (1949)', 9 => 'Bhadra–Ashwin (1949)',
+    10 => 'Ashwin–Kartika (1949)', 11 => 'Kartika–Agrahan (1949)', 12 => 'Agrahan–Paush (1949)'
+];
 
 require_once __DIR__ . '/includes/header.php';
 ?>
@@ -262,7 +268,10 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="col-md-6 col-lg-4">
                     <div class="cal-month-card h-100 d-flex flex-column">
                         <div class="px-3 py-2.5 bg-light border-bottom d-flex justify-content-between align-items-center">
-                            <strong class="font-heading text-dark"><?php echo $monthNames[$m]; ?> 2027</strong>
+                            <div>
+                                <strong class="font-heading text-dark d-block"><?php echo $monthNames[$m]; ?> 2027</strong>
+                                <span class="text-muted" style="font-size:0.68rem;"><?php echo $sakaMonthHeaders[$m]; ?></span>
+                            </div>
                             <span class="extra-small text-muted fw-semibold"><?php echo $daysInMonth; ?> Days</span>
                         </div>
                         <div class="p-2.5">
@@ -320,7 +329,10 @@ require_once __DIR__ . '/includes/header.php';
                                             $classes[] = 'cal-today';
                                         }
 
-                                        echo '<td><span class="' . implode(' ', $classes) . '"' . ($titleAttr ? ' title="' . htmlspecialchars($titleAttr) . '"' : '') . '>' . $d . '</span></td>';
+                                        $panchangDay = getTodayHinduPanchang($dateStr);
+                                        $sakaNote = $panchangDay['saka_day'] . ' ' . $panchangDay['saka_month_en'] . ' ' . $panchangDay['saka_year'];
+                                        $fullTitle = $titleAttr ? ($titleAttr . ' | Saka: ' . $sakaNote) : ('Saka: ' . $sakaNote);
+                                        echo '<td><span class="' . implode(' ', $classes) . '" title="' . htmlspecialchars($fullTitle) . '">' . $d . '</span><div class="text-muted" style="font-size:0.62rem;line-height:1;">' . $panchangDay['saka_day'] . '</div></td>';
                                         $col++;
                                     }
                                     while ($col > 0 && $col < 7) {
