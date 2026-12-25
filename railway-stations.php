@@ -168,17 +168,22 @@ require_once __DIR__ . '/includes/header.php';
                                         <?php echo $stationTrainCounts[$st['code']]; ?> Trains
                                     </a>
                                 <?php endif; ?>
-                                <a href="trains" class="btn btn-warning text-dark rounded-pill px-4 py-2 fw-bold shadow-sm">
-                    <i class="bi bi-train-front-fill me-1"></i> All <?php echo count($allTrains); ?> Trains &amp; Timetable
-                </a>
-                <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-0.5 extra-small fw-semibold">
-                                    NTES <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                <a href="<?php echo htmlspecialchars(getRailwayStationUrl($st)); ?>" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-0.5 extra-small fw-semibold">
+                                    Details <i class="bi bi-arrow-right ms-1"></i>
                                 </a>
                             </td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
             </table>
+        </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="alert alert-warning border-warning-subtle rounded-4 shadow-2xs d-flex align-items-start gap-3 mt-4" role="alert">
+        <i class="bi bi-exclamation-triangle-fill fs-5 text-warning-emphasis mt-0.5 flex-shrink-0"></i>
+        <div class="small text-dark">
+            <strong>Disclaimer:</strong> Train schedules, arrival/departure timings, cancellations, and route changes are subject to Indian Railways updates. Please confirm live running status on the official <strong>NTES</strong> (<a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener nofollow" class="fw-semibold text-decoration-underline">enquiry.indianrail.gov.in</a>) or official Indian Railways website/apps before your journey.
         </div>
     </div>
 
