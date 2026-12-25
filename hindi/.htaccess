@@ -53,6 +53,7 @@
     RewriteRule ^jpu-chapra/?$ university.php [L,QSA]
     RewriteRule ^(site-map|sitemap)/?$ site-map.php [L,QSA]
     RewriteRule ^train-([0-9]+)(?:-([^/]+))?/?$ train.php?no=$1 [L,QSA]
+    RewriteRule ^railway-stations/([^/]+)/?$ railway-station.php?station=$1 [L,QSA]
     RewriteRule ^(railway-stations|railways?|stations)/?$ railway-stations.php [L,QSA]
     RewriteRule ^trains/?$ trains.php [L,QSA]
     RewriteRule ^(map|map-of-district|district-map|saran-map)/?$ map.php [L,QSA]

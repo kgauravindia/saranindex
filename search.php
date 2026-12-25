@@ -191,7 +191,7 @@ if (!empty($q)) {
                                     <span class="badge bg-dark text-white font-monospace"><?php echo htmlspecialchars($st['code']); ?></span>
                                     <span class="badge <?php echo $st['zone'] === 'ECR' ? 'bg-primary-subtle text-primary' : 'bg-success-subtle text-success'; ?> rounded-pill small"><?php echo htmlspecialchars($st['zone']); ?></span>
                                 </div>
-                                <div class="fw-bold text-dark text-truncate"><?php echo htmlspecialchars($st['name']); ?></div>
+                                <a href="<?php echo htmlspecialchars(getRailwayStationUrl($st)); ?>" class="fw-bold text-primary text-decoration-none d-block text-truncate"><?php echo htmlspecialchars($st['name']); ?></a>
                                 <div class="text-muted small text-truncate"><?php echo htmlspecialchars($st['name_hi']); ?> • <?php echo htmlspecialchars($st['block_name']); ?></div>
                             </div>
                             <a href="trains?station=<?php echo urlencode($st['code']); ?>" class="btn btn-sm btn-primary rounded-pill px-3 flex-shrink-0 fw-semibold">

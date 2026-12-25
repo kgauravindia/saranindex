@@ -150,7 +150,7 @@ require_once __DIR__ . '/includes/header.php';
                         <tr class="station-row" data-zone="<?php echo $st['zone']; ?>" data-search="<?php echo htmlspecialchars($searchStr); ?>">
                             <td class="text-muted fw-semibold"><?php echo $idx + 1; ?></td>
                             <td>
-                                <div class="fw-bold text-dark"><?php echo htmlspecialchars($st['name']); ?></div>
+                                <a href="<?php echo htmlspecialchars(getRailwayStationUrl($st)); ?>" class="fw-bold text-primary text-decoration-none"><?php echo htmlspecialchars($st['name']); ?></a>
                                 <div class="text-muted extra-small"><?php echo htmlspecialchars($st['name_hi']); ?> • <?php echo htmlspecialchars($st['station_type']); ?></div>
                             </td>
                             <td><span class="badge bg-dark text-white font-monospace px-2.5 py-1"><?php echo htmlspecialchars($st['code']); ?></span></td>

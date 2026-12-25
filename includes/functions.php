@@ -499,6 +499,50 @@ function searchTrains($q, $limit = 12) {
     return [];
 }
 
+function getRailwayStationSlug($station) {
+    $name = is_array($station) ? ($station['name'] ?? '') : (string)$station;
+    $slug = trim(preg_replace('/[^a-zA-Z0-9]+/', '-', trim($name)), '-');
+    return $slug !== '' ? $slug : (is_array($station) ? ($station['code'] ?? '') : '');
+}
+
+function getRailwayStationUrl($station) {
+    return 'railway-stations/' . rawurlencode(getRailwayStationSlug($station));
+}
+
+function getRailwayStationBySlugOrCode($slugOrCode) {
+    $q = trim((string)$slugOrCode);
+    if ($q === '') return null;
+    $stations = getRailwayStations('ALL');
+    $qLower = strtolower($q);
+    $qNorm = strtolower(trim(preg_replace('/[^a-zA-Z0-9]+/', '-', $q), '-'));
+    foreach ($stations as $st) {
+        if (strtolower($st['code']) === $qLower) return $st;
+        if (strtolower($st['name']) === $qLower) return $st;
+        if (strtolower(getRailwayStationSlug($st)) === $qNorm) return $st;
+    }
+    return null;
+}
+
+function getTrainsByStationCode($code) {
+    $db = getDB();
+    $code = strtoupper(trim((string)$code));
+    if (!$db || $code === '') return [];
+    try {
+        $stmt = $db->prepare("
+            SELECT t.train_no, t.train_name, t.origin_station, t.dest_station, t.start_time, t.dstn_time,
+                   t.train_type, t.zone, t.classes, t.run_days,
+                   tt.station_code, tt.arr_time, tt.dep_time, tt.platform, tt.sort_order
+            FROM train_time_table tt
+            JOIN trains t ON t.train_no = tt.train_no
+            WHERE tt.station_code = :code AND tt.status = 'ACTIVE' AND t.status = 'ACTIVE'
+            ORDER BY CASE WHEN tt.arr_time = 'SRC' THEN tt.dep_time ELSE tt.arr_time END ASC, tt.id ASC
+        ");
+        $stmt->execute([':code' => $code]);
+        return $stmt->fetchAll();
+    } catch (PDOException $e) {}
+    return [];
+}
+
 function getDataSources($status = 'ACTIVE') {
     $db = getDB();
     if ($db) {

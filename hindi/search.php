@@ -144,7 +144,7 @@ if (!empty($q)) {
                                     <span class="badge bg-dark text-white font-monospace"><?php echo htmlspecialchars($st['code']); ?></span>
                                     <span class="badge <?php echo $st['zone'] === 'ECR' ? 'bg-primary-subtle text-primary' : 'bg-success-subtle text-success'; ?> rounded-pill small"><?php echo htmlspecialchars($st['zone']); ?></span>
                                 </div>
-                                <h6 class="fw-bold text-dark mb-0 font-heading text-truncate"><?php echo htmlspecialchars($st['name_hi']); ?></h6>
+                                <h6 class="fw-bold mb-0 font-heading text-truncate"><a href="<?php echo htmlspecialchars(getRailwayStationUrl($st)); ?>" class="text-primary text-decoration-none"><?php echo htmlspecialchars($st['name_hi']); ?></a></h6>
                                 <span class="text-muted small d-block text-truncate"><?php echo htmlspecialchars($st['name']); ?> • <?php echo htmlspecialchars($st['block_name_hi']); ?></span>
                             </div>
                             <a href="trains?station=<?php echo urlencode($st['code']); ?>" class="btn btn-sm btn-primary rounded-pill px-3 flex-shrink-0 fw-semibold">ट्रेनें</a>
