@@ -19,9 +19,11 @@ $allSubcategories = getAllSubcategories();
 $listings = getListings($q, $category_slug, $block_slug, 50, 0, $sub_slug);
 $censusVillages = !empty($q) ? getCensusVillages($block_slug, $q, 6, 0) : [];
 $userResults = !empty($q) ? searchUsersByHandleOrName($q, 6) : [];
+$stationResults = !empty($q) ? searchRailwayStations($q, 6) : [];
+$trainResults = !empty($q) ? searchTrains($q, 12) : [];
 
 if (!empty($q)) {
-    $totalResultsFound = count($listings) + count($censusVillages) + count($userResults);
+    $totalResultsFound = count($listings) + count($censusVillages) + count($userResults) + count($stationResults) + count($trainResults);
     logSearchQuery($q, $totalResultsFound, 'web', $block_slug, $category_slug);
 }
 ?>
@@ -162,6 +164,77 @@ if (!empty($q)) {
                             <a href="<?php echo htmlspecialchars($uProfileUrl); ?>" class="btn btn-sm btn-outline-primary rounded-pill px-3 flex-shrink-0 fw-semibold">
                                 View Profile
                             </a>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <!-- Matching Railway Stations -->
+    <?php if (!empty($stationResults)): ?>
+        <div class="mb-4 p-4 bg-white rounded-4 border shadow-sm">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h5 class="fw-bold text-dark mb-0 font-heading">
+                    <i class="bi bi-signpost-split-fill text-danger me-2"></i> Matching Railway Stations (<?php echo count($stationResults); ?>)
+                </h5>
+                <a href="railway-stations" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                    All Railway Stations <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+            <div class="row g-3">
+                <?php foreach ($stationResults as $st): ?>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 bg-light rounded-3 border d-flex align-items-center justify-content-between gap-2 h-100">
+                            <div class="overflow-hidden">
+                                <div class="d-flex align-items-center gap-2 mb-1">
+                                    <span class="badge bg-dark text-white font-monospace"><?php echo htmlspecialchars($st['code']); ?></span>
+                                    <span class="badge <?php echo $st['zone'] === 'ECR' ? 'bg-primary-subtle text-primary' : 'bg-success-subtle text-success'; ?> rounded-pill small"><?php echo htmlspecialchars($st['zone']); ?></span>
+                                </div>
+                                <div class="fw-bold text-dark text-truncate"><?php echo htmlspecialchars($st['name']); ?></div>
+                                <div class="text-muted small text-truncate"><?php echo htmlspecialchars($st['name_hi']); ?> • <?php echo htmlspecialchars($st['block_name']); ?></div>
+                            </div>
+                            <a href="trains?station=<?php echo urlencode($st['code']); ?>" class="btn btn-sm btn-primary rounded-pill px-3 flex-shrink-0 fw-semibold">
+                                Trains
+                            </a>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <!-- Matching Trains -->
+    <?php if (!empty($trainResults)): ?>
+        <div class="mb-4 p-4 bg-white rounded-4 border shadow-sm">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h5 class="fw-bold text-dark mb-0 font-heading">
+                    <i class="bi bi-train-front-fill text-primary me-2"></i> Matching Trains (<?php echo count($trainResults); ?>)
+                </h5>
+                <a href="trains" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                    All Trains &amp; Timetable <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+            <div class="row g-3">
+                <?php foreach ($trainResults as $tr): ?>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 bg-light rounded-3 border h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                                    <a href="<?php echo htmlspecialchars(getTrainUrl($tr)); ?>" class="text-decoration-none fw-bold">
+                                        <span class="badge bg-dark text-white font-monospace me-1"><?php echo htmlspecialchars($tr['train_no']); ?></span>
+                                        <span class="text-primary"><?php echo htmlspecialchars($tr['train_name']); ?></span>
+                                    </a>
+                                    <span class="badge bg-primary-subtle text-primary rounded-pill small"><?php echo htmlspecialchars($tr['train_type']); ?></span>
+                                </div>
+                                <div class="small text-secondary mb-1">
+                                    <?php echo htmlspecialchars($tr['origin_station']); ?> <i class="bi bi-arrow-right text-primary"></i> <?php echo htmlspecialchars($tr['dest_station']); ?>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between pt-2 border-top mt-2 small">
+                                <span class="text-muted text-truncate">Stops: <strong><?php echo htmlspecialchars($tr['saran_stations'] ?: 'Saran'); ?></strong></span>
+                                <a href="<?php echo htmlspecialchars(getTrainUrl($tr)); ?>" class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-0.5 fw-semibold flex-shrink-0">Details</a>
+                            </div>
                         </div>
                     </div>
                 <?php endforeach; ?>

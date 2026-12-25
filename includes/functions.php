@@ -451,6 +451,54 @@ function getAllTrainTimeTable() {
     return [];
 }
 
+function searchRailwayStations($q, $limit = 6) {
+    $db = getDB();
+    $q = trim((string)$q);
+    if (!$db || $q === '') return [];
+    try {
+        $like = '%' . $q . '%';
+        $stmt = $db->prepare("
+            SELECT id, name, name_hi, code, zone, division, division_hi, line_name, line_name_hi, block_name, block_name_hi, station_type, station_type_hi
+            FROM railway_stations
+            WHERE status = 'ACTIVE'
+              AND (name LIKE :q1 OR name_hi LIKE :q2 OR code LIKE :q3 OR block_name LIKE :q4 OR line_name LIKE :q5)
+            ORDER BY CASE WHEN UPPER(code) = UPPER(:exact) THEN 0 ELSE 1 END, sort_order ASC, id ASC
+            LIMIT " . (int)$limit
+        );
+        $stmt->execute([
+            ':q1' => $like, ':q2' => $like, ':q3' => $like, ':q4' => $like, ':q5' => $like,
+            ':exact' => $q
+        ]);
+        return $stmt->fetchAll();
+    } catch (PDOException $e) {}
+    return [];
+}
+
+function searchTrains($q, $limit = 12) {
+    $db = getDB();
+    $q = trim((string)$q);
+    if (!$db || $q === '') return [];
+    try {
+        $like = '%' . $q . '%';
+        $stmt = $db->prepare("
+            SELECT t.*, GROUP_CONCAT(DISTINCT tt.station_code ORDER BY tt.station_code SEPARATOR ', ') AS saran_stations
+            FROM trains t
+            LEFT JOIN train_time_table tt ON tt.train_no = t.train_no AND tt.status = 'ACTIVE'
+            WHERE t.status = 'ACTIVE'
+              AND (t.train_no LIKE :q1 OR t.train_name LIKE :q2 OR t.origin_station LIKE :q3 OR t.dest_station LIKE :q4)
+            GROUP BY t.id
+            ORDER BY CASE WHEN t.train_no = :exact THEN 0 ELSE 1 END, t.train_no ASC
+            LIMIT " . (int)$limit
+        );
+        $stmt->execute([
+            ':q1' => $like, ':q2' => $like, ':q3' => $like, ':q4' => $like,
+            ':exact' => $q
+        ]);
+        return $stmt->fetchAll();
+    } catch (PDOException $e) {}
+    return [];
+}
+
 function getDataSources($status = 'ACTIVE') {
     $db = getDB();
     if ($db) {

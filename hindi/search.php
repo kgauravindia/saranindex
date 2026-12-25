@@ -18,9 +18,11 @@ $categories = getCategories();
 $allSubcategories = getAllSubcategories();
 $listings = getListings($q, $category_slug, $block_slug, 50, 0, $sub_slug);
 $censusVillages = !empty($q) ? getCensusVillages($block_slug, $q, 6, 0) : [];
+$stationResults = !empty($q) ? searchRailwayStations($q, 6) : [];
+$trainResults = !empty($q) ? searchTrains($q, 12) : [];
 
 if (!empty($q)) {
-    $totalResultsFound = count($listings) + count($censusVillages);
+    $totalResultsFound = count($listings) + count($censusVillages) + count($stationResults) + count($trainResults);
     logSearchQuery($q, $totalResultsFound, 'hindi_web', $block_slug, $category_slug);
 }
 ?>
@@ -123,6 +125,71 @@ if (!empty($q)) {
     </script>
         </form>
     </div>
+
+    <!-- Matching Railway Stations (Hindi) -->
+    <?php if (!empty($stationResults)): ?>
+        <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white border">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h5 class="fw-bold text-dark font-heading mb-0">
+                    <i class="bi bi-signpost-split-fill text-danger me-2"></i>मिलते-जुलते रेलवे स्टेशन (<?php echo count($stationResults); ?>)
+                </h5>
+                <a href="railway-stations" class="btn btn-sm btn-outline-danger rounded-pill">सभी रेलवे स्टेशन</a>
+            </div>
+            <div class="row g-3">
+                <?php foreach ($stationResults as $st): ?>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded-3 border h-100 d-flex align-items-center justify-content-between gap-2">
+                            <div class="overflow-hidden">
+                                <div class="d-flex align-items-center gap-2 mb-1">
+                                    <span class="badge bg-dark text-white font-monospace"><?php echo htmlspecialchars($st['code']); ?></span>
+                                    <span class="badge <?php echo $st['zone'] === 'ECR' ? 'bg-primary-subtle text-primary' : 'bg-success-subtle text-success'; ?> rounded-pill small"><?php echo htmlspecialchars($st['zone']); ?></span>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-0 font-heading text-truncate"><?php echo htmlspecialchars($st['name_hi']); ?></h6>
+                                <span class="text-muted small d-block text-truncate"><?php echo htmlspecialchars($st['name']); ?> • <?php echo htmlspecialchars($st['block_name_hi']); ?></span>
+                            </div>
+                            <a href="trains?station=<?php echo urlencode($st['code']); ?>" class="btn btn-sm btn-primary rounded-pill px-3 flex-shrink-0 fw-semibold">ट्रेनें</a>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <!-- Matching Trains (Hindi) -->
+    <?php if (!empty($trainResults)): ?>
+        <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white border">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h5 class="fw-bold text-dark font-heading mb-0">
+                    <i class="bi bi-train-front-fill text-primary me-2"></i>मिलती-जुलती ट्रेनें (<?php echo count($trainResults); ?>)
+                </h5>
+                <a href="trains" class="btn btn-sm btn-outline-primary rounded-pill">सभी ट्रेनें देखें</a>
+            </div>
+            <div class="row g-3">
+                <?php foreach ($trainResults as $tr): ?>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 bg-light rounded-3 border h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                                    <a href="<?php echo htmlspecialchars(getTrainUrl($tr)); ?>" class="text-decoration-none fw-bold">
+                                        <span class="badge bg-dark text-white font-monospace me-1"><?php echo htmlspecialchars($tr['train_no']); ?></span>
+                                        <span class="text-primary"><?php echo htmlspecialchars($tr['train_name']); ?></span>
+                                    </a>
+                                    <span class="badge bg-primary-subtle text-primary rounded-pill small"><?php echo htmlspecialchars($tr['train_type']); ?></span>
+                                </div>
+                                <div class="small text-secondary mb-1">
+                                    <?php echo htmlspecialchars($tr['origin_station']); ?> <i class="bi bi-arrow-right text-primary"></i> <?php echo htmlspecialchars($tr['dest_station']); ?>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between pt-2 border-top mt-2 small">
+                                <span class="text-muted text-truncate">ठहराव: <strong><?php echo htmlspecialchars($tr['saran_stations'] ?: 'सारण'); ?></strong></span>
+                                <a href="<?php echo htmlspecialchars(getTrainUrl($tr)); ?>" class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-0.5 fw-semibold flex-shrink-0">विवरण</a>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    <?php endif; ?>
 
     <!-- Census Villages Matching Results Section -->
     <?php if (!empty($censusVillages)): ?>
