@@ -69,25 +69,12 @@ require_once __DIR__ . '/includes/header.php';
         <div class="card border shadow-sm rounded-4 overflow-hidden bg-white">
             <div class="p-3 p-md-4 bg-light border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
                 <div>
-                    <ul class="nav nav-pills gap-2 mb-2" id="trainViewTabs" role="tablist">
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link <?php echo $requestedStation ? '' : 'active'; ?> rounded-pill px-3.5 py-1.5 fw-bold small" id="tab-all-trains" data-bs-toggle="pill" data-bs-target="#pane-all-trains" type="button" role="tab">
-                                <i class="bi bi-train-front-fill me-1"></i> All Unique Trains (<?php echo count($allTrains); ?>)
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link <?php echo $requestedStation ? 'active' : ''; ?> rounded-pill px-3.5 py-1.5 fw-bold small" id="tab-station-timetable" data-bs-toggle="pill" data-bs-target="#pane-station-timetable" type="button" role="tab">
-                                <i class="bi bi-clock-fill me-1"></i> Station-Wise Time Table (<?php echo count($allTimeTable); ?> Stops)
-                            </button>
-                        </li>
-                    </ul>
-                    <div class="extra-small text-muted">View all <?php echo count($allTrains); ?> unique trains in one table or search station-wise In/Out timings.</div>
+                    <h2 class="h5 fw-bold font-heading text-dark mb-0">
+                        <i class="bi bi-train-front-fill text-primary me-1"></i> All Unique Trains (<?php echo count($allTrains); ?>)
+                    </h2>
+                    <div class="extra-small text-muted">Search by train number, train name, origin, destination, or Saran station code.</div>
                 </div>
             </div>
-
-            <div class="tab-content">
-                <!-- TAB 1: All Unique Trains Master Table -->
-                <div class="tab-pane fade <?php echo $requestedStation ? '' : 'show active'; ?>" id="pane-all-trains" role="tabpanel">
                     <div class="p-3 bg-white border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
                         <div class="small fw-bold text-dark">
                             Showing <span id="visibleMasterCount"><?php echo count($allTrains); ?></span> of <?php echo count($allTrains); ?> Unique Trains
@@ -117,7 +104,6 @@ require_once __DIR__ . '/includes/header.php';
                                     <th>From (Start Station)</th>
                                     <th>To (DSTN Station)</th>
                                     <th>Start / DSTN Time</th>
-                                    <th>Saran Stops</th>
                                     <th>Type & Classes</th>
                                     <th>Day of Running</th>
                                 </tr>
@@ -147,11 +133,6 @@ require_once __DIR__ . '/includes/header.php';
                                                 <span class="text-muted">Pass-through</span>
                                             <?php endif; ?>
                                         </td>
-                                        <td class="text-nowrap">
-                                            <?php foreach (array_filter(array_map('trim', explode(',', $tr['saran_stations'] ?? ''))) as $sc): ?>
-                                                <span class="badge bg-secondary-subtle text-dark font-monospace me-1"><?php echo htmlspecialchars($sc); ?></span>
-                                            <?php endforeach; ?>
-                                        </td>
                                         <td class="extra-small">
                                             <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5 fw-semibold"><?php echo htmlspecialchars($tr['train_type']); ?></span>
                                             <?php if (!empty($tr['zone'])): ?>
@@ -169,90 +150,6 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
                 </div>
 
-                <!-- TAB 2: Station-Wise Time Table (In Time / Out Time) -->
-                <div class="tab-pane fade <?php echo $requestedStation ? 'show active' : ''; ?>" id="pane-station-timetable" role="tabpanel">
-                    <div class="p-3 bg-white border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
-                        <div class="small fw-bold text-dark">
-                            Showing <span id="visibleTrainCount"><?php echo count($allTimeTable); ?></span> Station Timings
-                        </div>
-                        <div class="d-flex flex-wrap gap-2 align-items-center">
-                            <select id="trainStationFilter" class="form-select form-select-sm rounded-pill px-3 fw-semibold" style="width: auto;">
-                                <option value="ALL">All Stations (<?php echo count($allTimeTable); ?>)</option>
-                                <?php foreach ($stations as $st):
-                                    if (empty($stationTrainCounts[$st['code']])) continue;
-                                ?>
-                                    <option value="<?php echo htmlspecialchars($st['code']); ?>" <?php echo ($requestedStation === $st['code']) ? 'selected' : ''; ?>>
-                                        <?php echo htmlspecialchars($st['name'] . ' (' . $st['code'] . ') – ' . $stationTrainCounts[$st['code']]); ?>
-                                    </option>
-                                <?php endforeach; ?>
-                            </select>
-                            <select id="trainTypeFilter" class="form-select form-select-sm rounded-pill px-3" style="width: auto;">
-                                <option value="ALL">All Types</option>
-                                <option value="Rajdhani">Rajdhani</option>
-                                <option value="Superfast">Superfast</option>
-                                <option value="Amrit Bharat">Amrit Bharat</option>
-                                <option value="Garib Rath">Garib Rath</option>
-                                <option value="Mail Express">Mail Express</option>
-                                <option value="Passenger">Passenger</option>
-                                <option value="Dmu">DMU</option>
-                                <option value="Memu">MEMU</option>
-                                <option value="Train On Demand">Special / TOD</option>
-                            </select>
-                            <input type="text" id="trainSearchInput" class="form-control form-control-sm rounded-pill px-3" style="width: 220px;" placeholder="Train no, name, station, city...">
-                        </div>
-                    </div>
-
-                    <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0" id="cprTrainsTable">
-                            <thead class="table-light small">
-                                <tr>
-                                    <th>#</th>
-                                    <th>Station Code</th>
-                                    <th>Train No. & Name</th>
-                                    <th>Route (From → To)</th>
-                                    <th>PF</th>
-                                    <th>In Time (Arr.)</th>
-                                    <th>Out Time (Dep.)</th>
-                                    <th>Runs On</th>
-                                </tr>
-                            </thead>
-                            <tbody class="small">
-                                <?php foreach ($allTimeTable as $i => $tr):
-                                    $trSearch = strtolower($tr['station_code'] . ' ' . $tr['station_name'] . ' ' . $tr['train_no'] . ' ' . $tr['train_name'] . ' ' . $tr['origin_station'] . ' ' . $tr['dest_station'] . ' ' . $tr['train_type'] . ' ' . $tr['run_days']);
-                                ?>
-                                    <tr class="cpr-train-row" data-station="<?php echo htmlspecialchars($tr['station_code']); ?>" data-type="<?php echo htmlspecialchars($tr['train_type']); ?>" data-search="<?php echo htmlspecialchars($trSearch); ?>">
-                                        <td class="text-muted fw-semibold"><?php echo $i + 1; ?></td>
-                                        <td class="text-nowrap">
-                                            <span class="badge bg-secondary-subtle text-dark font-monospace fw-bold px-2 py-1"><?php echo htmlspecialchars($tr['station_code']); ?></span>
-                                        </td>
-                                        <td>
-                                            <a href="<?php echo htmlspecialchars(getTrainUrl($tr)); ?>" class="text-decoration-none">
-                                                <span class="badge bg-dark text-white font-monospace me-1"><?php echo htmlspecialchars($tr['train_no']); ?></span>
-                                                <strong class="text-primary"><?php echo htmlspecialchars($tr['train_name']); ?></strong>
-                                            </a>
-                                        </td>
-                                        <td class="extra-small text-secondary">
-                                            <span class="fw-semibold text-dark"><?php echo htmlspecialchars($tr['origin_station']); ?></span>
-                                            <i class="bi bi-arrow-right mx-1 text-primary"></i>
-                                            <span class="fw-semibold text-dark"><?php echo htmlspecialchars($tr['dest_station']); ?></span>
-                                        </td>
-                                        <td class="extra-small text-nowrap">
-                                            <?php if (!empty($tr['platform'])): ?>
-                                                <span class="badge bg-warning-subtle text-dark border border-warning-subtle font-monospace">PF <?php echo htmlspecialchars($tr['platform']); ?></span>
-                                            <?php else: ?>
-                                                <span class="text-muted">—</span>
-                                            <?php endif; ?>
-                                        </td>
-                                        <td class="fw-bold text-success text-nowrap"><?php echo htmlspecialchars($tr['arr_time']); ?></td>
-                                        <td class="fw-bold text-danger text-nowrap"><?php echo htmlspecialchars($tr['dep_time']); ?></td>
-                                        <td class="extra-small text-secondary text-nowrap"><?php echo htmlspecialchars($tr['run_days']); ?></td>
-                                    </tr>
-                                <?php endforeach; ?>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 </div>
@@ -282,40 +179,6 @@ document.addEventListener('DOMContentLoaded', function() {
         mType.addEventListener('change', filterMaster);
     }
 
-    const trainSearch = document.getElementById('trainSearchInput');
-    const trainType = document.getElementById('trainTypeFilter');
-    const trainStation = document.getElementById('trainStationFilter');
-    const trainRows = document.querySelectorAll('.cpr-train-row');
-    const countEl = document.getElementById('visibleTrainCount');
-
-    function filterTrains() {
-        const q = (trainSearch.value || '').toLowerCase().trim();
-        const t = trainType.value;
-        const s = trainStation.value;
-        let visible = 0;
-        trainRows.forEach(row => {
-            const rs = row.getAttribute('data-station');
-            const rt = row.getAttribute('data-type');
-            const txt = row.getAttribute('data-search') || '';
-            const stOk = (s === 'ALL') || (rs === s);
-            const typeOk = (t === 'ALL') || (rt === t);
-            const searchOk = !q || txt.includes(q);
-            const show = stOk && typeOk && searchOk;
-            row.style.display = show ? '' : 'none';
-            if (show) {
-                visible++;
-                if (row.cells[0]) row.cells[0].textContent = visible;
-            }
-        });
-        if (countEl) countEl.textContent = visible;
-    }
-
-    if (trainSearch && trainType && trainStation) {
-        trainSearch.addEventListener('input', filterTrains);
-        trainType.addEventListener('change', filterTrains);
-        trainStation.addEventListener('change', filterTrains);
-        filterTrains();
-    }
 });
 </script>
 
