@@ -242,7 +242,7 @@ if (!empty($q)) {
                     <?php echo renderListingCard($item, ['lang' => 'hi']); ?>
                 </div>
             <?php endforeach; ?>
-        <?php else: ?>
+        <?php elseif (empty($stationResults) && empty($trainResults) && empty($censusVillages)): ?>
             <div class="col-12">
                 <div class="text-center py-5 bg-white rounded-4 border">
                     <i class="bi bi-search text-muted display-4 mb-3 d-block"></i>

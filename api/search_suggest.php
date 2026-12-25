@@ -6,7 +6,33 @@ $query = isset($_GET['q']) ? sanitizeInput($_GET['q']) : '';
 $results = [];
 
 if (!empty($query)) {
-    $listings = getListings($query, '', '', 10, 0);
+    $stations = searchRailwayStations($query, 4);
+    foreach ($stations as $st) {
+        $results[] = [
+            'id' => 'st_' . $st['id'],
+            'title' => $st['name'] . ' (' . $st['code'] . ')',
+            'hindi_title' => $st['name_hi'] ?? '',
+            'contact_person' => $st['line_name'] ?? '',
+            'category_name' => 'Railway Station (' . $st['zone'] . ')',
+            'block_name' => $st['block_name'] ?? 'Saran',
+            'url' => getRailwayStationUrl($st)
+        ];
+    }
+
+    $trains = searchTrains($query, 5);
+    foreach ($trains as $tr) {
+        $results[] = [
+            'id' => 'tr_' . $tr['train_no'],
+            'title' => $tr['train_no'] . ' - ' . $tr['train_name'],
+            'hindi_title' => '',
+            'contact_person' => $tr['origin_station'] . ' → ' . $tr['dest_station'],
+            'category_name' => 'Train (' . $tr['train_type'] . ')',
+            'block_name' => $tr['saran_stations'] ?: 'Saran',
+            'url' => getTrainUrl($tr)
+        ];
+    }
+
+    $listings = getListings($query, '', '', 8, 0);
     foreach ($listings as $item) {
         $results[] = [
             'id' => $item['id'],
