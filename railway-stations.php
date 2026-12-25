@@ -7,6 +7,7 @@ $meta_keywords = "Railway Stations in Saran District, Chhapra Junction CPR, Sonp
 $canonical_url = BASE_URL . "railway-stations";
 
 $stations = getRailwayStations();
+$cprTrains = getCprTrains();
 
 $ecrCount = count(array_filter($stations, fn($s) => $s['zone'] === 'ECR'));
 $nerCount = count(array_filter($stations, fn($s) => $s['zone'] === 'NER'));
@@ -154,7 +155,106 @@ require_once __DIR__ . '/includes/header.php';
             </table>
         </div>
     </div>
+
+    <!-- Chhapra Junction (CPR) 182 Scheduled Trains Table -->
+    <section id="cpr-trains-section" class="mt-5">
+        <div class="card border shadow-sm rounded-4 overflow-hidden bg-white">
+            <div class="p-3 p-md-4 bg-light border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <span class="badge bg-danger-subtle text-danger fw-bold px-2.5 py-1 rounded-pill extra-small mb-1">
+                        <i class="bi bi-clock-fill me-1"></i> All Timings at CPR (Chhapra Jn)
+                    </span>
+                    <h2 class="h5 fw-bold font-heading text-dark mb-0">
+                        <?php echo count($cprTrains); ?> Trains Scheduled at Chhapra Junction (CPR)
+                    </h2>
+                    <div class="extra-small text-muted">Search by train number, train name, origin/destination, or running day.</div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                    <input type="text" id="trainSearchInput" class="form-control form-control-sm rounded-pill px-3" style="width: 230px;" placeholder="Search train no, name, city...">
+                    <select id="trainTypeFilter" class="form-select form-select-sm rounded-pill px-3" style="width: auto;">
+                        <option value="ALL">All Types (<?php echo count($cprTrains); ?>)</option>
+                        <option value="Rajdhani">Rajdhani</option>
+                        <option value="Superfast">Superfast</option>
+                        <option value="Amrit Bharat">Amrit Bharat</option>
+                        <option value="Garib Rath">Garib Rath</option>
+                        <option value="Mail Express">Mail Express</option>
+                        <option value="Passenger">Passenger</option>
+                        <option value="Dmu">DMU</option>
+                        <option value="Memu">MEMU</option>
+                        <option value="Train On Demand">Special / TOD</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="cprTrainsTable">
+                    <thead class="table-light small">
+                        <tr>
+                            <th>#</th>
+                            <th>Train No. & Name</th>
+                            <th>Route (Origin → Destination)</th>
+                            <th>Type & Classes</th>
+                            <th>Arr. (CPR)</th>
+                            <th>Dep. (CPR)</th>
+                            <th>Runs On</th>
+                        </tr>
+                    </thead>
+                    <tbody class="small">
+                        <?php foreach ($cprTrains as $i => $tr):
+                            $trSearch = strtolower($tr['train_no'] . ' ' . $tr['train_name'] . ' ' . $tr['origin_station'] . ' ' . $tr['dest_station'] . ' ' . $tr['train_type'] . ' ' . $tr['run_days']);
+                        ?>
+                            <tr class="cpr-train-row" data-type="<?php echo htmlspecialchars($tr['train_type']); ?>" data-search="<?php echo htmlspecialchars($trSearch); ?>">
+                                <td class="text-muted fw-semibold"><?php echo $i + 1; ?></td>
+                                <td>
+                                    <span class="badge bg-dark text-white font-monospace me-1"><?php echo htmlspecialchars($tr['train_no']); ?></span>
+                                    <strong class="text-dark"><?php echo htmlspecialchars($tr['train_name']); ?></strong>
+                                </td>
+                                <td class="extra-small text-secondary">
+                                    <span class="fw-semibold text-dark"><?php echo htmlspecialchars($tr['origin_station']); ?></span>
+                                    <i class="bi bi-arrow-right mx-1 text-primary"></i>
+                                    <span class="fw-semibold text-dark"><?php echo htmlspecialchars($tr['dest_station']); ?></span>
+                                </td>
+                                <td class="extra-small">
+                                    <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5 fw-semibold"><?php echo htmlspecialchars($tr['train_type']); ?></span>
+                                    <?php if (!empty($tr['classes'])): ?>
+                                        <div class="text-muted mt-0.5" style="font-size:0.7rem;"><?php echo htmlspecialchars($tr['classes']); ?></div>
+                                    <?php endif; ?>
+                                </td>
+                                <td class="fw-bold text-success text-nowrap"><?php echo htmlspecialchars($tr['arr_time']); ?></td>
+                                <td class="fw-bold text-danger text-nowrap"><?php echo htmlspecialchars($tr['dep_time']); ?></td>
+                                <td class="extra-small text-secondary text-nowrap"><?php echo htmlspecialchars($tr['run_days']); ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const trainSearch = document.getElementById('trainSearchInput');
+    const trainType = document.getElementById('trainTypeFilter');
+    const trainRows = document.querySelectorAll('.cpr-train-row');
+
+    function filterTrains() {
+        const q = (trainSearch.value || '').toLowerCase().trim();
+        const t = trainType.value;
+        trainRows.forEach(row => {
+            const rt = row.getAttribute('data-type');
+            const txt = row.getAttribute('data-search') || '';
+            const typeOk = (t === 'ALL') || (rt === t);
+            const searchOk = !q || txt.includes(q);
+            row.style.display = (typeOk && searchOk) ? '' : 'none';
+        });
+    }
+    if (trainSearch && trainType) {
+        trainSearch.addEventListener('input', filterTrains);
+        trainType.addEventListener('change', filterTrains);
+    }
+});
+</script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {

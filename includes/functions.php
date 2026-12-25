@@ -348,6 +348,17 @@ function getRailwayStations($zone = 'ALL') {
     return [];
 }
 
+function getCprTrains() {
+    $db = getDB();
+    if ($db) {
+        try {
+            $stmt = $db->query("SELECT * FROM cpr_trains WHERE status = 'ACTIVE' ORDER BY sort_order ASC, id ASC");
+            return $stmt->fetchAll();
+        } catch (PDOException $e) {}
+    }
+    return [];
+}
+
 function getDataSources($status = 'ACTIVE') {
     $db = getDB();
     if ($db) {
