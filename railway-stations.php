@@ -8,6 +8,7 @@ $canonical_url = BASE_URL . "railway-stations";
 
 $stations = getRailwayStations();
 $cprTrains = getCprTrains();
+$ciTrains = getStationTrains('CI');
 
 $ecrCount = count(array_filter($stations, fn($s) => $s['zone'] === 'ECR'));
 $nerCount = count(array_filter($stations, fn($s) => $s['zone'] === 'NER'));
@@ -207,6 +208,63 @@ require_once __DIR__ . '/includes/header.php';
                             $trSearch = strtolower($tr['train_no'] . ' ' . $tr['train_name'] . ' ' . $tr['origin_station'] . ' ' . $tr['dest_station'] . ' ' . $tr['train_type'] . ' ' . $tr['run_days']);
                         ?>
                             <tr class="cpr-train-row" data-type="<?php echo htmlspecialchars($tr['train_type']); ?>" data-search="<?php echo htmlspecialchars($trSearch); ?>">
+                                <td class="text-muted fw-semibold"><?php echo $i + 1; ?></td>
+                                <td>
+                                    <span class="badge bg-dark text-white font-monospace me-1"><?php echo htmlspecialchars($tr['train_no']); ?></span>
+                                    <strong class="text-dark"><?php echo htmlspecialchars($tr['train_name']); ?></strong>
+                                </td>
+                                <td class="extra-small text-secondary">
+                                    <span class="fw-semibold text-dark"><?php echo htmlspecialchars($tr['origin_station']); ?></span>
+                                    <i class="bi bi-arrow-right mx-1 text-primary"></i>
+                                    <span class="fw-semibold text-dark"><?php echo htmlspecialchars($tr['dest_station']); ?></span>
+                                </td>
+                                <td class="extra-small">
+                                    <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5 fw-semibold"><?php echo htmlspecialchars($tr['train_type']); ?></span>
+                                    <?php if (!empty($tr['classes'])): ?>
+                                        <div class="text-muted mt-0.5" style="font-size:0.7rem;"><?php echo htmlspecialchars($tr['classes']); ?></div>
+                                    <?php endif; ?>
+                                </td>
+                                <td class="fw-bold text-success text-nowrap"><?php echo htmlspecialchars($tr['arr_time']); ?></td>
+                                <td class="fw-bold text-danger text-nowrap"><?php echo htmlspecialchars($tr['dep_time']); ?></td>
+                                <td class="extra-small text-secondary text-nowrap"><?php echo htmlspecialchars($tr['run_days']); ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    <!-- Chhapra Kacheri (CI) 20 Scheduled Trains Table -->
+    <section id="ci-trains-section" class="mt-5">
+        <div class="card border shadow-sm rounded-4 overflow-hidden bg-white">
+            <div class="p-3 p-md-4 bg-light border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <span class="badge bg-info-subtle text-info-emphasis fw-bold px-2.5 py-1 rounded-pill extra-small mb-1">
+                        <i class="bi bi-clock-fill me-1"></i> All Timings at CI (Chhapra Kacheri)
+                    </span>
+                    <h2 class="h5 fw-bold font-heading text-dark mb-0">
+                        <?php echo count($ciTrains); ?> Trains Scheduled at Chhapra Kacheri (CI)
+                    </h2>
+                    <div class="extra-small text-muted">Passenger, DMU, MEMU & Express trains stopping at Chhapra Kacheri.</div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light small">
+                        <tr>
+                            <th>#</th>
+                            <th>Train No. & Name</th>
+                            <th>Route (Origin → Destination)</th>
+                            <th>Type & Classes</th>
+                            <th>Arr. (CI)</th>
+                            <th>Dep. (CI)</th>
+                            <th>Runs On</th>
+                        </tr>
+                    </thead>
+                    <tbody class="small">
+                        <?php foreach ($ciTrains as $i => $tr): ?>
+                            <tr>
                                 <td class="text-muted fw-semibold"><?php echo $i + 1; ?></td>
                                 <td>
                                     <span class="badge bg-dark text-white font-monospace me-1"><?php echo htmlspecialchars($tr['train_no']); ?></span>

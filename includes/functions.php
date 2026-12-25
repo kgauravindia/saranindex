@@ -359,6 +359,18 @@ function getCprTrains() {
     return [];
 }
 
+function getStationTrains($stationCode = 'CI') {
+    $db = getDB();
+    if ($db && !empty($stationCode)) {
+        try {
+            $stmt = $db->prepare("SELECT * FROM station_trains WHERE station_code = :code AND status = 'ACTIVE' ORDER BY sort_order ASC, id ASC");
+            $stmt->execute(['code' => strtoupper(trim($stationCode))]);
+            return $stmt->fetchAll();
+        } catch (PDOException $e) {}
+    }
+    return [];
+}
+
 function getDataSources($status = 'ACTIVE') {
     $db = getDB();
     if ($db) {
