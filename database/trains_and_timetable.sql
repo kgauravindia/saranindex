@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS `trains` (
     `start_time` VARCHAR(20) NOT NULL DEFAULT '',
     `dstn_time` VARCHAR(20) NOT NULL DEFAULT '',
     `train_type` VARCHAR(60) NOT NULL,
+    `zone` VARCHAR(20) NOT NULL DEFAULT '',
     `classes` VARCHAR(100) DEFAULT '',
     `run_days` VARCHAR(60) NOT NULL,
     `status` ENUM('ACTIVE', 'INACTIVE') NOT NULL DEFAULT 'ACTIVE',

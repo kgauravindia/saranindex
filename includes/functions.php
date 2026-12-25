@@ -395,8 +395,8 @@ function getAllTrainTimeTable() {
     if ($db) {
         try {
             $stmt = $db->query("
-                SELECT t.train_no, t.train_name, t.origin_station, t.dest_station, t.train_type, t.classes, t.run_days,
-                       tt.station_code, tt.arr_time, tt.dep_time, tt.sort_order,
+                SELECT t.train_no, t.train_name, t.origin_station, t.dest_station, t.train_type, t.zone, t.classes, t.run_days,
+                       tt.station_code, tt.arr_time, tt.dep_time, tt.platform, tt.sort_order,
                        COALESCE(rs.name, tt.station_code) AS station_name,
                        COALESCE(rs.name_hi, tt.station_code) AS station_name_hi
                 FROM train_time_table tt

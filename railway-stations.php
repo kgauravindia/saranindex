@@ -264,6 +264,9 @@ require_once __DIR__ . '/includes/header.php';
                                         </td>
                                         <td class="extra-small">
                                             <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5 fw-semibold"><?php echo htmlspecialchars($tr['train_type']); ?></span>
+                                            <?php if (!empty($tr['zone'])): ?>
+                                                <span class="badge bg-dark-subtle text-dark rounded-pill px-2 py-0.5 fw-semibold ms-1"><?php echo htmlspecialchars($tr['zone']); ?></span>
+                                            <?php endif; ?>
                                             <?php if (!empty($tr['classes'])): ?>
                                                 <div class="text-muted mt-0.5" style="font-size:0.7rem;"><?php echo htmlspecialchars($tr['classes']); ?></div>
                                             <?php endif; ?>
@@ -317,6 +320,7 @@ require_once __DIR__ . '/includes/header.php';
                                     <th>Station Code</th>
                                     <th>Train No. & Name</th>
                                     <th>Route (From → To)</th>
+                                    <th>PF</th>
                                     <th>In Time (Arr.)</th>
                                     <th>Out Time (Dep.)</th>
                                     <th>Runs On</th>
@@ -339,6 +343,13 @@ require_once __DIR__ . '/includes/header.php';
                                             <span class="fw-semibold text-dark"><?php echo htmlspecialchars($tr['origin_station']); ?></span>
                                             <i class="bi bi-arrow-right mx-1 text-primary"></i>
                                             <span class="fw-semibold text-dark"><?php echo htmlspecialchars($tr['dest_station']); ?></span>
+                                        </td>
+                                        <td class="extra-small text-nowrap">
+                                            <?php if (!empty($tr['platform'])): ?>
+                                                <span class="badge bg-warning-subtle text-dark border border-warning-subtle font-monospace">PF <?php echo htmlspecialchars($tr['platform']); ?></span>
+                                            <?php else: ?>
+                                                <span class="text-muted">—</span>
+                                            <?php endif; ?>
                                         </td>
                                         <td class="fw-bold text-success text-nowrap"><?php echo htmlspecialchars($tr['arr_time']); ?></td>
                                         <td class="fw-bold text-danger text-nowrap"><?php echo htmlspecialchars($tr['dep_time']); ?></td>
