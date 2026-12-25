@@ -349,21 +349,21 @@ function getRailwayStations($zone = 'ALL') {
 }
 
 function getCprTrains() {
-    $db = getDB();
-    if ($db) {
-        try {
-            $stmt = $db->query("SELECT * FROM cpr_trains WHERE status = 'ACTIVE' ORDER BY sort_order ASC, id ASC");
-            return $stmt->fetchAll();
-        } catch (PDOException $e) {}
-    }
-    return [];
+    return getStationTrains('CPR');
 }
 
 function getStationTrains($stationCode = 'CI') {
     $db = getDB();
     if ($db && !empty($stationCode)) {
         try {
-            $stmt = $db->prepare("SELECT * FROM station_trains WHERE station_code = :code AND status = 'ACTIVE' ORDER BY sort_order ASC, id ASC");
+            $stmt = $db->prepare("
+                SELECT t.train_no, t.train_name, t.origin_station, t.dest_station, t.train_type, t.classes, t.run_days,
+                       tt.station_code, tt.arr_time, tt.dep_time, tt.sort_order
+                FROM train_time_table tt
+                JOIN trains t ON t.train_no = tt.train_no
+                WHERE tt.station_code = :code AND t.status = 'ACTIVE' AND tt.status = 'ACTIVE'
+                ORDER BY tt.sort_order ASC, tt.id ASC
+            ");
             $stmt->execute(['code' => strtoupper(trim($stationCode))]);
             return $stmt->fetchAll();
         } catch (PDOException $e) {}
