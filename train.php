@@ -124,12 +124,12 @@ require_once __DIR__ . '/includes/header.php';
         <div class="p-3 p-md-4 bg-light border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div>
                 <h2 class="h5 fw-bold font-heading text-dark mb-0">
-                    <i class="bi bi-clock-fill text-primary me-1"></i> Scheduled Halts in Saran District
+                    <i class="bi bi-clock-fill text-primary me-1"></i> Scheduled Halts (<?php echo count($schedule); ?>)
                 </h2>
                 <div class="extra-small text-muted">Arrival (In Time), Departure (Out Time), and Platform (PF) details.</div>
             </div>
-            <a href="railway-stations" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
-                <i class="bi bi-arrow-left me-1"></i> All Saran Trains
+            <a href="trains" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
+                <i class="bi bi-arrow-left me-1"></i> All Trains
             </a>
         </div>
         <div class="table-responsive">
@@ -151,7 +151,7 @@ require_once __DIR__ . '/includes/header.php';
                             <td class="text-muted fw-semibold"><?php echo $i + 1; ?></td>
                             <td><span class="badge bg-dark text-white font-monospace px-2.5 py-1"><?php echo htmlspecialchars($row['station_code']); ?></span></td>
                             <td>
-                                <div class="fw-bold text-dark"><?php echo htmlspecialchars($row['station_name']); ?></div>
+                                <a href="<?php echo htmlspecialchars(getRailwayStationUrl(['name' => $row['station_name'], 'code' => $row['station_code']])); ?>" class="fw-bold text-primary text-decoration-none"><?php echo htmlspecialchars($row['station_name']); ?></a>
                                 <div class="text-muted extra-small"><?php echo htmlspecialchars($row['station_name_hi']); ?></div>
                             </td>
                             <td class="extra-small text-secondary">
