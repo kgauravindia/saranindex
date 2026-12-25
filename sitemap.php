@@ -242,6 +242,30 @@ if ($db) {
             addSitemapUrl($baseUrl . 'hindi/blog/' . rawurlencode($row['slug']), $mod, 'weekly', '0.8');
         }
     } catch (Exception $e) {}
+
+    // ─────────────────────────────────────────────
+    // 11. Railway Stations (EN & HI)
+    // ─────────────────────────────────────────────
+    try {
+        foreach (getRailwayStations('ALL') as $st) {
+            $stPath = getRailwayStationUrl($st);
+            $mod = !empty($st['created_at']) ? $st['created_at'] : $today;
+            addSitemapUrl($baseUrl . $stPath, $mod, 'weekly', '0.8');
+            addSitemapUrl($baseUrl . 'hindi/' . $stPath, $mod, 'weekly', '0.8');
+        }
+    } catch (Exception $e) {}
+
+    // ─────────────────────────────────────────────
+    // 12. Individual Trains (EN & HI)
+    // ─────────────────────────────────────────────
+    try {
+        foreach (getAllTrains() as $tr) {
+            $trPath = getTrainUrl($tr);
+            $mod = !empty($tr['created_at']) ? $tr['created_at'] : $today;
+            addSitemapUrl($baseUrl . $trPath, $mod, 'weekly', '0.7');
+            addSitemapUrl($baseUrl . 'hindi/' . $trPath, $mod, 'weekly', '0.7');
+        }
+    } catch (Exception $e) {}
 }
 
 echo '</urlset>';
