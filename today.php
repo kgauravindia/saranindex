@@ -460,28 +460,6 @@ require_once __DIR__ . '/includes/header.php';
                     <span class="text-muted extra-small fw-semibold">Lunar Fortnight Phase</span>
                 </div>
             </div>
-
-            <div class="col-md-3 col-6">
-                <div class="card border-0 shadow-2xs rounded-4 p-3.5 h-100 bg-white border-start border-4 border-success position-relative overflow-hidden hover-shadow transition-all">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-0.5 extra-small fw-bold">शुभ / Auspicious</span>
-                        <i class="bi bi-check-circle-fill text-success fs-5"></i>
-                    </div>
-                    <h5 class="fw-bold text-success font-heading mb-0 fs-6">11:45 AM – 12:35 PM</h5>
-                    <span class="text-muted extra-small fw-semibold">अभिजित मुहूर्त (Best for Start)</span>
-                </div>
-            </div>
-
-            <div class="col-md-3 col-6">
-                <div class="card border-0 shadow-2xs rounded-4 p-3.5 h-100 bg-white border-start border-4 border-danger position-relative overflow-hidden hover-shadow transition-all">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="badge bg-danger-subtle text-danger rounded-pill px-2.5 py-0.5 extra-small fw-bold">अशुभ / Caution</span>
-                        <i class="bi bi-exclamation-triangle-fill text-danger fs-5"></i>
-                    </div>
-                    <h5 class="fw-bold text-danger font-heading mb-0 fs-6">12:15 PM – 01:45 PM</h5>
-                    <span class="text-muted extra-small fw-semibold">राहुकाल (Avoid Registrations)</span>
-                </div>
-            </div>
         </div>
     </section>
 
