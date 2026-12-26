@@ -140,17 +140,23 @@ $search30 = $searchAnalytics['30'];
         </div>
     </div>
 
-    <!-- Total Impressions -->
+    <!-- Today's Views & Total Impressions -->
+    <?php
+        $todayViews = intval($dailyAnalytics['30']['summary']['today_impressions'] ?? 0);
+        $ydayViews = intval($dailyAnalytics['30']['summary']['yesterday_impressions'] ?? 0);
+    ?>
     <div class="col-12 col-sm-6 col-xl-2">
         <div class="stat-card p-3 h-100 shadow-sm border-0 rounded-3">
             <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="text-muted small fw-bold text-uppercase" style="font-size: 0.75rem;">Total Views</span>
+                <span class="text-muted small fw-bold text-uppercase" style="font-size: 0.75rem;">Today's Views</span>
                 <div class="stat-icon bg-purple bg-opacity-10 text-purple rounded-circle p-2 fs-6" style="background-color: rgba(139, 92, 246, 0.1); color: #8B5CF6;">
                     <i class="bi bi-eye-fill"></i>
                 </div>
             </div>
-            <h3 class="fw-bold text-dark mb-1"><?php echo number_format($stats['total_views'] ?? 0); ?></h3>
-            <small class="text-muted d-block text-truncate"><i class="bi bi-globe me-1 text-primary"></i>Listing impressions</small>
+            <h3 class="fw-bold text-dark mb-1"><?php echo number_format($todayViews); ?></h3>
+            <small class="text-muted d-block text-truncate" title="Yesterday: <?php echo number_format($ydayViews); ?> | Total: <?php echo number_format($stats['total_views'] ?? 0); ?>">
+                <i class="bi bi-globe me-1 text-primary"></i>Y'day: <?php echo number_format($ydayViews); ?> • Total: <?php echo number_format($stats['total_views'] ?? 0); ?>
+            </small>
         </div>
     </div>
 </div>
