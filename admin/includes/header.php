@@ -56,6 +56,16 @@ $admin_name = $_SESSION['admin_full_name'] ?? 'Administrator';
             --admin-bg: #F8FAFC;
         }
 
+        html, body, #admin-sidebar {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        html::-webkit-scrollbar, body::-webkit-scrollbar, #admin-sidebar::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+            display: none;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
             background-color: var(--admin-bg);

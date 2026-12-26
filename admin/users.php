@@ -134,13 +134,13 @@ require_once __DIR__ . '/includes/header.php';
 <!-- Users Data Table -->
 <div class="card border-0 shadow-sm rounded-3">
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
+        <table class="table table-sm table-hover align-middle mb-0" style="font-size: 0.84rem;">
             <thead class="bg-light">
                 <tr>
-                    <th style="width: 50px;">#ID</th>
+                    <th style="width: 44px;">#ID</th>
                     <th>User Full Name & Contact</th>
-                    <th>Mobile OTP Ver.</th>
-                    <th>Email Ver.</th>
+                    <th class="text-center" style="width: 68px;" title="Mobile OTP Verification">OTP</th>
+                    <th class="text-center" style="width: 78px;" title="Email Verification">Email</th>
                     <th>Business / Designation</th>
                     <th>Block</th>
                     <th>Role</th>
@@ -177,32 +177,32 @@ require_once __DIR__ . '/includes/header.php';
                             </td>
 
                             <!-- Mobile OTP Verification Status -->
-                            <td>
+                            <td class="text-center text-nowrap">
                                 <?php if (($u['mobile_status'] ?? 'UNVERIFIED') === 'VERIFIED'): ?>
-                                    <a href="users.php?action=toggle_mobile_verify&id=<?php echo $u['id']; ?><?php echo $status_filter ? '&status='.$status_filter : ''; ?>" class="badge bg-success text-decoration-none" title="Click to mark Mobile as Unverified">
-                                        <i class="bi bi-patch-check-fill me-1"></i>VERIFIED
+                                    <a href="users.php?action=toggle_mobile_verify&id=<?php echo $u['id']; ?><?php echo $status_filter ? '&status='.$status_filter : ''; ?>" class="badge bg-success text-decoration-none px-1.5 py-1" style="font-size: 0.68rem;" title="Mobile Verified – Click to mark Unverified">
+                                        <i class="bi bi-check-lg"></i> Yes
                                     </a>
                                 <?php else: ?>
-                                    <a href="users.php?action=toggle_mobile_verify&id=<?php echo $u['id']; ?><?php echo $status_filter ? '&status='.$status_filter : ''; ?>" class="badge bg-secondary text-decoration-none" title="Click to mark Mobile as Verified">
-                                        <i class="bi bi-dash-circle me-1"></i>UNVERIFIED
+                                    <a href="users.php?action=toggle_mobile_verify&id=<?php echo $u['id']; ?><?php echo $status_filter ? '&status='.$status_filter : ''; ?>" class="badge bg-secondary text-decoration-none px-1.5 py-1" style="font-size: 0.68rem;" title="Mobile Unverified – Click to mark Verified">
+                                        <i class="bi bi-x-lg"></i> No
                                     </a>
                                 <?php endif; ?>
                             </td>
 
                             <!-- Email Verification Status -->
-                            <td>
+                            <td class="text-center text-nowrap">
                                 <?php if (($u['email_status'] ?? 'UNVERIFIED') === 'VERIFIED'): ?>
-                                    <a href="users.php?action=toggle_email_verify&id=<?php echo $u['id']; ?><?php echo $status_filter ? '&status='.$status_filter : ''; ?>" class="badge bg-success text-decoration-none" title="Click to mark Email as Unverified">
-                                        <i class="bi bi-check-circle-fill me-1"></i>VERIFIED
+                                    <a href="users.php?action=toggle_email_verify&id=<?php echo $u['id']; ?><?php echo $status_filter ? '&status='.$status_filter : ''; ?>" class="badge bg-success text-decoration-none px-1.5 py-1" style="font-size: 0.68rem;" title="Email Verified – Click to mark Unverified">
+                                        <i class="bi bi-check-lg"></i> Yes
                                     </a>
                                 <?php else: ?>
-                                    <div class="d-flex align-items-center gap-1">
-                                        <a href="users.php?action=toggle_email_verify&id=<?php echo $u['id']; ?><?php echo $status_filter ? '&status='.$status_filter : ''; ?>" class="badge bg-secondary text-decoration-none" title="Click to mark Email as Verified">
-                                            <i class="bi bi-dash-circle me-1"></i>UNVERIFIED
+                                    <div class="d-inline-flex align-items-center gap-1">
+                                        <a href="users.php?action=toggle_email_verify&id=<?php echo $u['id']; ?><?php echo $status_filter ? '&status='.$status_filter : ''; ?>" class="badge bg-secondary text-decoration-none px-1.5 py-1" style="font-size: 0.68rem;" title="Email Unverified – Click to mark Verified">
+                                            <i class="bi bi-x-lg"></i> No
                                         </a>
                                         <?php if (!empty($u['email'])): ?>
                                             <a href="users.php?action=send_email_verify&id=<?php echo $u['id']; ?><?php echo $status_filter ? '&status='.$status_filter : ''; ?>" class="btn btn-sm btn-outline-primary py-0 px-1" title="Send Verification Email to User">
-                                                <i class="bi bi-send-fill" style="font-size: 0.75rem;"></i>
+                                                <i class="bi bi-send-fill" style="font-size: 0.68rem;"></i>
                                             </a>
                                         <?php endif; ?>
                                     </div>
