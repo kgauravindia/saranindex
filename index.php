@@ -40,17 +40,17 @@ if (empty($top_categories)) {
 ?>
 
 <!-- Clean, Modern & Secure Hero Section -->
-<section class="hero-wrapper position-relative text-center py-5" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.80) 0%, rgba(30, 58, 138, 0.76) 65%, rgba(37, 99, 235, 0.72) 100%), url('<?php echo BASE_URL; ?>assets/img/grand-launch-2026.jpg') center center / cover no-repeat;">
+<section class="hero-wrapper position-relative text-center py-5" style="background: linear-gradient(135deg, rgba(9, 30, 58, 0.78) 0%, rgba(15, 23, 42, 0.66) 50%, rgba(30, 58, 138, 0.78) 100%), url('<?php echo BASE_URL; ?>assets/img/hero-team-launch.jpg') center 40% / cover no-repeat;">
     <div class="container position-relative z-2 py-3 py-md-4">
         <div class="d-inline-flex align-items-center mb-3 hero-tag-pill">
             <i class="bi bi-patch-check-fill text-warning me-2 fs-6"></i>
             <span>Verified Public Directory • Saran District, Bihar</span>
         </div>
 
-        <h1 class="display-4 fw-bolder font-heading text-white mb-2 tracking-tight">
+        <h1 class="display-4 fw-bolder font-heading text-white mb-2 tracking-tight" style="text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);">
             Connecting Saran Digitally
         </h1>
-        <p class="lead text-white-50 mx-auto mb-4" style="max-width: 720px; font-size: 1.15rem; color: #cbd5e1 !important; line-height: 1.6;">
+        <p class="lead text-white-50 mx-auto mb-4" style="max-width: 720px; font-size: 1.15rem; color: #f1f5f9 !important; line-height: 1.6; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);">
             The trusted digital directory and civic portal for <strong>Saran District (Chapra)</strong>. Discover 15,000+ verified listings across all 20 blocks, 318 Gram Panchayats, and 1,800+ villages.
         </p>
 
