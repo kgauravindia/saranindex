@@ -146,13 +146,14 @@ require_once __DIR__ . '/includes/header.php';
                     <th>Role</th>
                     <th>Profile Views</th>
                     <th>Status</th>
+                    <th class="text-nowrap">Reg. / Updated</th>
                     <th class="text-end">Actions</th>
                 </tr>
             </thead>
             <tbody>
                 <?php if (empty($users)): ?>
                     <tr>
-                        <td colspan="10" class="text-center py-5 text-muted">
+                        <td colspan="11" class="text-center py-5 text-muted">
                             <i class="bi bi-people fs-1 d-block mb-2 text-secondary"></i>
                             No users match your filter criteria.
                         </td>
@@ -257,6 +258,14 @@ require_once __DIR__ . '/includes/header.php';
                                         echo '<span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2 py-1"><i class="bi bi-dash-circle me-1"></i>Suspended</span>';
                                     }
                                 ?>
+                            </td>
+                            <td class="text-nowrap" style="font-size: 0.72rem; line-height: 1.35;">
+                                <?php if (!empty($u['created_at'])): ?>
+                                    <div class="text-dark"><span class="text-muted">Reg:</span> <?php echo date('d M y, h:i A', strtotime($u['created_at'])); ?></div>
+                                <?php endif; ?>
+                                <?php if (!empty($u['updated_at'])): ?>
+                                    <div class="text-secondary"><span class="text-muted">Upd:</span> <?php echo date('d M y, h:i A', strtotime($u['updated_at'])); ?></div>
+                                <?php endif; ?>
                             </td>
                             <td class="text-end">
                                 <div class="btn-group btn-group-sm" role="group">
