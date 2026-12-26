@@ -151,49 +151,6 @@ function getBlocks() {
         $stmt = $db->query($sql);
         $results = $stmt->fetchAll();
         if ($results) return $results;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("getBlocks census query failed: " . $e->getMessage());
     }
@@ -208,49 +165,6 @@ function getBlocks() {
                             LEFT JOIN listings lup ON (lup.subcategory_id = 266 AND lup.block_id = b.id AND lup.status = 'ACTIVE')
                             ORDER BY b.name ASC");
         return $stmt->fetchAll();
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("getBlocks fallback failed: " . $e->getMessage());
     }
@@ -305,49 +219,6 @@ function getBlockBySlug($slug) {
         ]);
         $res = $stmt->fetch();
         if ($res) return $res;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("getBlockBySlug census query failed: " . $e->getMessage());
     }
@@ -363,49 +234,6 @@ function getBlockBySlug($slug) {
             's3'  => $slug
         ]);
         return $stmt->fetch();
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {}
     return null;
 }
@@ -417,50 +245,7 @@ function getCategories() {
             $stmt = $db->query("SELECT * FROM categories WHERE status='ACTIVE' ORDER BY name ASC");
             $results = $stmt->fetchAll();
             if ($results) return $results;
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return [];
 }
@@ -472,50 +257,7 @@ function getSubcategoriesByCategoryId($category_id) {
             $stmt = $db->prepare("SELECT * FROM subcategories WHERE category_id = :cat_id ORDER BY CASE WHEN type = 'PROFESSIONAL' THEN 1 ELSE 2 END ASC, name ASC");
             $stmt->execute(['cat_id' => $category_id]);
             return $stmt->fetchAll();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return [];
 }
@@ -526,50 +268,7 @@ function getProfessionalSubcategories() {
         try {
             $stmt = $db->query("SELECT s.*, c.name as category_name FROM subcategories s LEFT JOIN categories c ON s.category_id = c.id WHERE s.type = 'PROFESSIONAL' ORDER BY s.name ASC");
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("getProfessionalSubcategories error: " . $e->getMessage());
         }
     }
@@ -587,50 +286,7 @@ function getAllSubcategories() {
                                 GROUP BY s.id 
                                 ORDER BY c.name ASC, CASE WHEN s.type = 'PROFESSIONAL' THEN 1 ELSE 2 END ASC, s.name ASC");
             return $stmt->fetchAll();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return [];
 }
@@ -646,50 +302,7 @@ function getSubcategoriesByCategorySlug($category_slug = '') {
                 $stmt = $db->query("SELECT s.*, c.slug as category_slug, c.name as category_name FROM subcategories s JOIN categories c ON s.category_id = c.id ORDER BY c.name ASC, s.name ASC");
             }
             return $stmt->fetchAll();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return [];
 }
@@ -709,50 +322,7 @@ function getSubcategoryBySlug($slug, $onlyWithData = true) {
             $stmt = $db->prepare($sql);
             $stmt->execute(['slug' => $slug]);
             return $stmt->fetch();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return null;
 }
@@ -773,50 +343,7 @@ function getRailwayStations($zone = 'ALL') {
                 $stmt->execute();
             }
             return $stmt->fetchAll();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return [];
 }
@@ -839,50 +366,7 @@ function getStationTrains($stationCode = 'CI') {
             ");
             $stmt->execute(['code' => strtoupper(trim($stationCode))]);
             return $stmt->fetchAll();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return [];
 }
@@ -901,50 +385,7 @@ function getAllTrains() {
                 ORDER BY t.train_no ASC
             ");
             return $stmt->fetchAll();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return [];
 }
@@ -964,50 +405,7 @@ function getTrainByNo($trainNo) {
             $stmt = $db->prepare("SELECT * FROM trains WHERE train_no = :no AND status = 'ACTIVE' LIMIT 1");
             $stmt->execute(['no' => trim($trainNo)]);
             return $stmt->fetch();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return null;
 }
@@ -1031,50 +429,7 @@ function getTrainScheduleByNo($trainNo) {
             ");
             $stmt->execute(['no' => trim($trainNo)]);
             return $stmt->fetchAll();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return [];
 }
@@ -1095,50 +450,7 @@ function getAllTrainTimeTable() {
                 ORDER BY tt.station_code ASC, tt.sort_order ASC, tt.id ASC
             ");
             return $stmt->fetchAll();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return [];
 }
@@ -1162,49 +474,6 @@ function searchRailwayStations($q, $limit = 6) {
             ':exact' => $q
         ]);
         return $stmt->fetchAll();
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {}
     return [];
 }
@@ -1230,49 +499,6 @@ function searchTrains($q, $limit = 12) {
             ':exact' => $q
         ]);
         return $stmt->fetchAll();
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {}
     return [];
 }
@@ -1317,49 +543,6 @@ function getTrainsByStationCode($code) {
         ");
         $stmt->execute([':code' => $code]);
         return $stmt->fetchAll();
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {}
     return [];
 }
@@ -1380,50 +563,7 @@ function getDataSources($status = 'ACTIVE') {
                 $stmt->execute();
             }
             return $stmt->fetchAll();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("getDataSources error: " . $e->getMessage());
         }
     }
@@ -1437,50 +577,7 @@ function getSourceById($id) {
             $stmt = $db->prepare("SELECT * FROM sources WHERE id = :id LIMIT 1");
             $stmt->execute(['id' => $id]);
             return $stmt->fetch();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return null;
 }
@@ -1494,50 +591,7 @@ function getSourceByName($name) {
             $stmt = $db->prepare("SELECT * FROM sources WHERE title LIKE :n1 OR domain LIKE :n2 OR url LIKE :n3 OR authority_badge LIKE :n4 LIMIT 1");
             $stmt->execute(['n1' => $like, 'n2' => $like, 'n3' => $like, 'n4' => $like]);
             return $stmt->fetch();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return null;
 }
@@ -1565,50 +619,7 @@ function getPanchayats($block_id = null) {
                 $stmt->execute();
             }
             return $stmt->fetchAll();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return [];
 }
@@ -1721,50 +732,7 @@ function getListings($search = '', $category_slug = '', $block_slug = '', $limit
             $stmt->execute($params);
             $results = $stmt->fetchAll();
             if ($results) return $results;
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("getListings error: " . $e->getMessage());
         }
     }
@@ -1785,50 +753,7 @@ function getRecentListings($limit = 6) {
                     ORDER BY l.id DESC LIMIT " . intval($limit);
             $stmt = $db->query($sql);
             return $stmt->fetchAll() ?: [];
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("getRecentListings error: " . $e->getMessage());
         }
     }
@@ -1873,50 +798,7 @@ function getListingBySlug($slug) {
                 $resId = $stmtId->fetch();
                 if ($resId) return $resId;
             }
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("getListingBySlug error: " . $e->getMessage());
         }
     }
@@ -1935,50 +817,7 @@ function incrementViewCount($listing_id) {
                                      VALUES (CURDATE(), 1, 1) 
                                      ON DUPLICATE KEY UPDATE listing_views = listing_views + 1, total_impressions = total_impressions + 1");
             $stmtImp->execute();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
 }
 
@@ -1995,50 +834,7 @@ function incrementUserProfileViews($user_id) {
                                      VALUES (CURDATE(), 1, 1) 
                                      ON DUPLICATE KEY UPDATE profile_views = profile_views + 1, total_impressions = total_impressions + 1");
             $stmtImp->execute();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("incrementUserProfileViews error: " . $e->getMessage());
         }
     }
@@ -2188,50 +984,7 @@ function getReviewsByListingId($listing_id) {
             $stmt = $db->prepare("SELECT * FROM reviews WHERE listing_id = :lid AND status = 'APPROVED' ORDER BY created_at DESC");
             $stmt->execute(['lid' => $listing_id]);
             return $stmt->fetchAll();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return [];
 }
@@ -2245,49 +998,6 @@ function ensureReviewsTable() {
             $db->exec("ALTER TABLE `reviews` ADD COLUMN `user_id` INT DEFAULT NULL");
         }
         backfillReviewsUserId();
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {}
 }
 
@@ -2297,49 +1007,6 @@ function backfillReviewsUserId() {
     try {
         $db->exec("UPDATE reviews r JOIN users u ON (r.reviewer_mobile IS NOT NULL AND r.reviewer_mobile != '' AND r.reviewer_mobile = u.mobile) SET r.user_id = u.id WHERE r.user_id IS NULL");
         $db->exec("UPDATE reviews r JOIN users u ON (r.reviewer_name IS NOT NULL AND r.reviewer_name != '' AND (LOWER(r.reviewer_name) = LOWER(u.full_name) OR LOWER(r.reviewer_name) = LOWER(u.name))) SET r.user_id = u.id WHERE r.user_id IS NULL");
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {}
 }
 
@@ -2357,49 +1024,6 @@ function hasUserReviewedListing($userId, $listingId, $userMobile = '', $userName
             'rname' => !empty($userName) ? $userName : 'NO_NAME_MATCH'
         ]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("hasUserReviewedListing error: " . $e->getMessage());
         return null;
@@ -2436,50 +1060,7 @@ function addReview($listing_id, $reviewer_name, $rating, $comment, $user_id = nu
                 'rating' => intval($rating),
                 'comment' => $comment
             ]);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("addReview error: " . $e->getMessage());
         }
     }
@@ -2662,49 +1243,6 @@ function submitBusinessClaim($listingId, $userId, $name, $mobile, $role, $proof)
         }
 
         return $res;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("submitBusinessClaim error: " . $e->getMessage());
         return false;
@@ -2723,49 +1261,6 @@ function hasUserClaimedListing($listingId, $userId = null, $mobile = null) {
             'mob' => !empty($mobile) ? $mobile : 'NO_MOB_MATCH'
         ]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return null;
     }
@@ -2784,49 +1279,6 @@ function isListingClaimed($listingId) {
         $stmtC = $db->prepare("SELECT COUNT(*) FROM claims WHERE listing_id = :lid AND status IN ('APPROVED', 'PENDING')");
         $stmtC->execute(['lid' => intval($listingId)]);
         return intval($stmtC->fetchColumn() ?: 0) > 0;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return false;
     }
@@ -2849,49 +1301,6 @@ function getClaimsList($status = '') {
             $stmt->execute();
         }
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return [];
     }
@@ -2929,49 +1338,6 @@ function approveClaim($claimId) {
         }
         $db->commit();
         return true;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         if ($db->inTransaction()) $db->rollBack();
         error_log("approveClaim error: " . $e->getMessage());
@@ -2986,49 +1352,6 @@ function rejectClaim($claimId) {
     try {
         $stmt = $db->prepare("UPDATE claims SET status = 'REJECTED' WHERE id = :id");
         return $stmt->execute(['id' => intval($claimId)]);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return false;
     }
@@ -3046,49 +1369,6 @@ function updateReview($reviewId, $rating, $comment) {
             'comment' => sanitizeInput($comment),
             'id' => intval($reviewId)
         ]);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("updateReview error: " . $e->getMessage());
         return false;
@@ -3162,49 +1442,6 @@ function ensureAdminsTableExists() {
             $stmt->execute(['hash' => $passHash]);
         }
         return true;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("Error creating admins table: " . $e->getMessage());
         return false;
@@ -3225,50 +1462,7 @@ function verifyAdminLogin($username, $password) {
                 $up->execute(['id' => $admin['id']]);
                 return $admin;
             }
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return false;
 }
@@ -3311,524 +1505,51 @@ function getAdminStats() {
             $stats['verified_listings'] = (int)$db->query("SELECT COUNT(*) FROM listings WHERE is_verified = 'YES'")->fetchColumn();
             $stats['featured_listings'] = (int)$db->query("SELECT COUNT(*) FROM listings WHERE is_featured = 'YES'")->fetchColumn();
             $stats['total_listing_views'] = (int)$db->query("SELECT COALESCE(SUM(view_count), 0) FROM listings")->fetchColumn();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         try {
             $stats['platinum_listings'] = (int)$db->query("SELECT COUNT(*) FROM listings WHERE plan_type = 'PLATINUM'")->fetchColumn();
             $stats['gold_listings'] = (int)$db->query("SELECT COUNT(*) FROM listings WHERE plan_type = 'GOLD'")->fetchColumn();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         try {
             $stats['total_categories'] = (int)$db->query("SELECT COUNT(*) FROM categories")->fetchColumn();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         try {
             $stats['total_subcategories'] = (int)$db->query("SELECT COUNT(*) FROM subcategories")->fetchColumn();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         try {
             $stats['total_blocks'] = (int)$db->query("SELECT COUNT(*) FROM blocks")->fetchColumn();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         try {
             $stats['total_panchayats'] = (int)$db->query("SELECT COUNT(*) FROM panchayats")->fetchColumn();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         try {
             $stats['total_halkas'] = (int)$db->query("SELECT COUNT(*) FROM halka")->fetchColumn();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         try {
             $stats['total_users'] = (int)$db->query("SELECT COUNT(*) FROM users")->fetchColumn();
             $stats['total_profile_views'] = (int)$db->query("SELECT COALESCE(SUM(counter), 0) FROM users")->fetchColumn();
             $stats['total_views'] = $stats['total_listing_views'] + $stats['total_profile_views'];
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         try {
             $stats['total_reviews'] = (int)$db->query("SELECT COUNT(*) FROM reviews")->fetchColumn();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         try {
             $stats['pending_claims'] = (int)$db->query("SELECT COUNT(*) FROM claims WHERE status = 'PENDING'")->fetchColumn();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         try {
             $stats['successful_payments'] = (int)$db->query("SELECT COUNT(*) FROM payments WHERE payment_status = 'SUCCESS'")->fetchColumn();
             $stats['total_revenue'] = (float)$db->query("SELECT SUM(amount) FROM payments WHERE payment_status = 'SUCCESS'")->fetchColumn();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         try {
             $stmtB = $db->query("SELECT b.name as block_name, b.slug, COUNT(l.id) as listing_count 
@@ -3837,50 +1558,7 @@ function getAdminStats() {
                                  GROUP BY b.id 
                                  ORDER BY listing_count DESC");
             $stats['block_breakdown'] = $stmtB->fetchAll(PDO::FETCH_ASSOC);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         try {
             $stmtC = $db->query("SELECT c.name as category_name, c.icon, c.slug, COUNT(l.id) as listing_count 
@@ -3889,50 +1567,7 @@ function getAdminStats() {
                                  GROUP BY c.id 
                                  ORDER BY listing_count DESC");
             $stats['category_breakdown'] = $stmtC->fetchAll(PDO::FETCH_ASSOC);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
 
     return $stats;
@@ -4118,50 +1753,7 @@ function getDailyAnalyticsData($days = 30) {
                     $timeline[$d]['impressions'] = (int)$row['total_impressions'];
                 }
             }
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         // Daily Searches
         try {
@@ -4181,50 +1773,7 @@ function getDailyAnalyticsData($days = 30) {
                     $timeline[$d]['zero_result_searches'] = (int)$row['zero_cnt'];
                 }
             }
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         // Daily Listings
         try {
@@ -4242,50 +1791,7 @@ function getDailyAnalyticsData($days = 30) {
                     $timeline[$d]['verified_listings'] = (int)$row['verified_cnt'];
                 }
             }
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
         
         // Daily Users
         try {
@@ -4300,50 +1806,7 @@ function getDailyAnalyticsData($days = 30) {
                     $timeline[$d]['users'] = (int)$row['cnt'];
                 }
             }
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         // Daily Revenue
         try {
@@ -4360,50 +1823,7 @@ function getDailyAnalyticsData($days = 30) {
                     $timeline[$d]['revenue'] = (float)$row['total_amt'];
                 }
             }
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         // Daily Reviews
         try {
@@ -4418,50 +1838,7 @@ function getDailyAnalyticsData($days = 30) {
                     $timeline[$d]['reviews'] = (int)$row['cnt'];
                 }
             }
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     
     $labels = [];
@@ -4650,50 +2027,7 @@ function getSearchDailyAnalytics($days = 30) {
                     $timeline[$d]['zero_results'] = (int)$row['zero_cnt'];
                 }
             }
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         // Top term per day
         try {
@@ -4712,50 +2046,7 @@ function getSearchDailyAnalytics($days = 30) {
                     $daySeen[$d] = true;
                 }
             }
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         // Overall Top Searched Terms in period
         try {
@@ -4772,50 +2063,7 @@ function getSearchDailyAnalytics($days = 30) {
                                      LIMIT 15");
             $stmtTop->execute([':start_date' => $windowStart]);
             $topTerms = $stmtTop->fetchAll(PDO::FETCH_ASSOC);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         // Zero-Result Search Queries (Unmet Demand)
         try {
@@ -4831,50 +2079,7 @@ function getSearchDailyAnalytics($days = 30) {
                                       LIMIT 15");
             $stmtZero->execute([':start_date' => $windowStart]);
             $zeroResultTerms = $stmtZero->fetchAll(PDO::FETCH_ASSOC);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         // Search Source Breakdown
         try {
@@ -4885,50 +2090,7 @@ function getSearchDailyAnalytics($days = 30) {
                                      ORDER BY count DESC");
             $stmtSrc->execute([':start_date' => $windowStart]);
             $sources = $stmtSrc->fetchAll(PDO::FETCH_ASSOC);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         // Popular Categories Searched
         try {
@@ -4940,100 +2102,14 @@ function getSearchDailyAnalytics($days = 30) {
                                      LIMIT 8");
             $stmtCat->execute([':start_date' => $windowStart]);
             $topCategories = $stmtCat->fetchAll(PDO::FETCH_ASSOC);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         // Unique queries count
         try {
             $stmtUnq = $db->prepare("SELECT COUNT(DISTINCT normalized_query) FROM search_logs WHERE created_at >= :start_date");
             $stmtUnq->execute([':start_date' => $windowStart]);
             $uniqueQueriesCount = (int)$stmtUnq->fetchColumn();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
 
         // Recent 30 searches log
         try {
@@ -5043,50 +2119,7 @@ function getSearchDailyAnalytics($days = 30) {
                                         LIMIT 30");
             $stmtRecent->execute();
             $recentLogs = $stmtRecent->fetchAll(PDO::FETCH_ASSOC);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
 
     $labels = [];
@@ -5240,50 +2273,7 @@ function countAllAdminListings($status = null, $search = null, $category_id = nu
             $stmt = $db->prepare($sql);
             $stmt->execute($params);
             return (int)$stmt->fetchColumn();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("countAllAdminListings error: " . $e->getMessage());
         }
     }
@@ -5377,50 +2367,7 @@ function getAllAdminListings($status = null, $search = null, $category_id = null
             $stmt = $db->prepare($sql);
             $stmt->execute($params);
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("getAllAdminListings error: " . $e->getMessage());
         }
     }
@@ -5435,50 +2382,7 @@ function getListingById($id) {
             $stmt->execute(['id' => $id]);
             $res = $stmt->fetch();
             if ($res) return $res;
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return null;
 }
@@ -5496,50 +2400,7 @@ function updateListingStatus($id, $status) {
         try {
             $stmt = $db->prepare("UPDATE listings SET status = :status WHERE id = :id");
             return $stmt->execute(['status' => $status, 'id' => $id]);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return false;
 }
@@ -5550,50 +2411,7 @@ function toggleListingVerified($id) {
         try {
             $stmt = $db->prepare("UPDATE listings SET is_verified = IF(is_verified = 'YES', 'NO', 'YES') WHERE id = :id");
             return $stmt->execute(['id' => $id]);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return false;
 }
@@ -5604,50 +2422,7 @@ function toggleListingFeatured($id) {
         try {
             $stmt = $db->prepare("UPDATE listings SET is_featured = IF(is_featured = 'YES', 'NO', 'YES') WHERE id = :id");
             return $stmt->execute(['id' => $id]);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return false;
 }
@@ -5658,50 +2433,7 @@ function deleteListing($id) {
         try {
             $stmt = $db->prepare("DELETE FROM listings WHERE id = :id");
             return $stmt->execute(['id' => $id]);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return false;
 }
@@ -5733,96 +2465,10 @@ function getListingsTableColumns($db, $autoMigrate = true) {
                         $db->exec("ALTER TABLE listings ADD COLUMN `{$colName}` {$colDef}");
                         $cols[$colName] = true;
                         $added = true;
-                        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+                    } catch (PDOException $e) {
                         // Ignore if DB user lacks ALTER privilege
                     }
                 }
-            }
-        }
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
             }
         }
     } catch (PDOException $e) {}
@@ -5947,49 +2593,6 @@ function saveListing($data, $id = null, &$errorMsg = null) {
             }
             return $result;
         }
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         $errorMsg = $e->getMessage();
         error_log("Error saving listing: " . $e->getMessage());
@@ -6007,50 +2610,7 @@ function getAllAdminCategories() {
                                 GROUP BY c.id 
                                 ORDER BY c.name ASC");
             return $stmt->fetchAll();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return [];
 }
@@ -6067,49 +2627,6 @@ function saveCategory($name, $hindi_name, $icon, $section, $id = null) {
             $stmt = $db->prepare("INSERT INTO categories (name, hindi_name, icon, slug, section) VALUES (:name, :hname, :icon, :slug, :sec)");
             return $stmt->execute(['name' => $name, 'hname' => $hindi_name, 'icon' => $icon, 'slug' => $slug, 'sec' => $section]);
         }
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {}
     return false;
 }
@@ -6120,50 +2637,7 @@ function deleteCategory($id) {
         try {
             $stmt = $db->prepare("DELETE FROM categories WHERE id = :id");
             return $stmt->execute(['id' => $id]);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return false;
 }
@@ -6179,49 +2653,6 @@ function saveSubcategory($name, $hindi_name, $category_id, $keywords = '', $id =
         } else {
             $stmt = $db->prepare("INSERT INTO subcategories (name, hindi_name, category_id, slug, keywords, type) VALUES (:name, :hname, :cat_id, :slug, :kw, :type)");
             return $stmt->execute(['name' => $name, 'hname' => $hindi_name, 'cat_id' => $category_id, 'slug' => $slug, 'kw' => $keywords, 'type' => $type]);
-        }
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
         }
     } catch (PDOException $e) {
         try {
@@ -6243,50 +2674,7 @@ function deleteSubcategory($id) {
         try {
             $stmt = $db->prepare("DELETE FROM subcategories WHERE id = :id");
             return $stmt->execute(['id' => $id]);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return false;
 }
@@ -6308,49 +2696,6 @@ function getAllAdminReviews($status = '') {
             $stmt->execute();
         }
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("getAllAdminReviews error: " . $e->getMessage());
         return [];
@@ -6364,50 +2709,7 @@ function deleteReview($id) {
         try {
             $stmt = $db->prepare("DELETE FROM reviews WHERE id = :id");
             return $stmt->execute(['id' => intval($id)]);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return false;
 }
@@ -6419,50 +2721,7 @@ function approveReview($id) {
         try {
             $stmt = $db->prepare("UPDATE reviews SET status = 'APPROVED' WHERE id = :id");
             return $stmt->execute(['id' => intval($id)]);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return false;
 }
@@ -6474,50 +2733,7 @@ function rejectReview($id) {
         try {
             $stmt = $db->prepare("UPDATE reviews SET status = 'REJECTED' WHERE id = :id");
             return $stmt->execute(['id' => intval($id)]);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {}
+        } catch (PDOException $e) {}
     }
     return false;
 }
@@ -6579,50 +2795,7 @@ function getPeople($block_id = null, $limit = 50) {
             $stmt->execute($params);
             $res = $stmt->fetchAll();
             if (!empty($res)) return $res;
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("Error fetching people: " . $e->getMessage());
         }
     }
@@ -6640,50 +2813,7 @@ function getPersonBySlug($slug) {
             $stmt->execute(['slug' => $slug]);
             $res = $stmt->fetch();
             if ($res) return $res;
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("Error fetching person: " . $e->getMessage());
         }
     }
@@ -6723,49 +2853,6 @@ function ensureContactMessagesTableExists() {
         } catch (PDOException $ex) {}
 
         return true;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("Error in ensureContactMessagesTableExists: " . $e->getMessage());
         return false;
@@ -6785,49 +2872,6 @@ function saveContactMessage($name, $mobile, $email, $subject, $message) {
             'subject' => $subject,
             'message' => $message
         ]);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("Error saving contact message: " . $e->getMessage());
         return false;
@@ -6846,49 +2890,6 @@ function getAllContactMessages($status = null) {
             $stmt = $db->query("SELECT * FROM `contact` ORDER BY created_at DESC");
         }
         return $stmt->fetchAll();
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("Error fetching contact messages: " . $e->getMessage());
         return [];
@@ -6902,49 +2903,6 @@ function updateContactMessageStatus($id, $status) {
     try {
         $stmt = $db->prepare("UPDATE `contact` SET `status` = :status WHERE id = :id");
         return $stmt->execute(['status' => $status, 'id' => $id]);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return false;
     }
@@ -6957,49 +2915,6 @@ function deleteContactMessage($id) {
     try {
         $stmt = $db->prepare("DELETE FROM `contact` WHERE id = :id");
         return $stmt->execute(['id' => $id]);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return false;
     }
@@ -7083,49 +2998,6 @@ function getCensusVillageByCodeOrId($val) {
             }
         }
         return null;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("Error fetching census village: " . $e->getMessage());
         return null;
@@ -7173,49 +3045,6 @@ function getCensusVillages($block = null, $search = null, $limit = 24, $offset =
             $r['slug'] = $r['unique_slug'];
         }
         return $rows;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("Error fetching census villages: " . $e->getMessage());
         return [];
@@ -7253,49 +3082,6 @@ function getTotalCensusVillagesCount($block = null, $search = null) {
         $stmt = $db->prepare($sql);
         $stmt->execute($params);
         return intval($stmt->fetchColumn());
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return 0;
     }
@@ -7323,49 +3109,6 @@ function getNearbyCensusVillages($blockName, $excludeCode, $limit = 6) {
             $r['slug'] = $r['unique_slug'];
         }
         return $rows;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return [];
     }
@@ -7407,49 +3150,6 @@ function getHalkaRecords($block = null, $search = null, $limit = 24, $offset = 0
         $stmt = $db->prepare($sql);
         $stmt->execute($params);
         return $stmt->fetchAll();
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("Error fetching halka records: " . $e->getMessage());
         return [];
@@ -7487,49 +3187,6 @@ function getTotalHalkaCount($block = null, $search = null) {
         $stmt = $db->prepare($sql);
         $stmt->execute($params);
         return intval($stmt->fetchColumn());
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return 0;
     }
@@ -7540,49 +3197,6 @@ function getHalkaBlocks() {
     if (!$db) return [];
     try {
         return $db->query("SELECT DISTINCT block FROM halka ORDER BY block ASC")->fetchAll(PDO::FETCH_COLUMN);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return [];
     }
@@ -7600,49 +3214,6 @@ function getHalkaStats() {
             'halkas' => intval($halkas),
             'blocks' => intval($blocks)
         ];
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return ['maujas' => 0, 'halkas' => 0, 'blocks' => 0];
     }
@@ -7740,49 +3311,6 @@ function ensureUsersTable() {
                 $db->exec("ALTER TABLE `users` ADD COLUMN `$col` $def");
             }
         }
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("Error creating/altering users table: " . $e->getMessage());
     }
@@ -7805,49 +3333,6 @@ function getLoggedInUser() {
         $stmt->execute(['id' => $_SESSION['user_id']]);
         $user = $stmt->fetch();
         if ($user) return $user;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("getLoggedInUser error: " . $e->getMessage());
     }
@@ -7856,49 +3341,6 @@ function getLoggedInUser() {
         $stmt = $db->prepare("SELECT * FROM users WHERE id = :id LIMIT 1");
         $stmt->execute(['id' => $_SESSION['user_id']]);
         return $stmt->fetch() ?: null;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return null;
     }
@@ -8221,49 +3663,6 @@ function registerPublicUser($fullName, $mobile, $password, $email = '', $blockId
         $_SESSION['user_handle'] = $finalHandle;
 
         return ['success' => true, 'message' => 'Registration successful! Welcome to Saran Index.', 'user_id' => $userId];
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("Registration error: " . $e->getMessage());
         return ['success' => false, 'message' => 'An error occurred during registration. Please try again.'];
@@ -8313,49 +3712,6 @@ function findUserByIdentifier($identifier) {
         $stmt = $db->prepare($sql);
         $stmt->execute($params);
         return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("findUserByIdentifier error: " . $e->getMessage());
         return null;
@@ -8452,49 +3808,6 @@ function loginPublicUser($mobileOrEmail, $password) {
         $_SESSION['user_mobile'] = $user['mobile'];
 
         return ['success' => true, 'message' => 'Login successful!', 'user' => $user];
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("Login error: " . $e->getMessage());
         return ['success' => false, 'message' => 'An error occurred while logging in.'];
@@ -8697,49 +4010,6 @@ function updateUserProfile($userId, $fullName, $email = '', $blockId = null, $ad
         $_SESSION['user_name'] = $fullName;
 
         return ['success' => true, 'message' => 'Profile updated successfully!'];
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("Update user error: " . $e->getMessage());
         return ['success' => false, 'message' => 'Failed to update profile. Please try again.'];
@@ -8910,49 +4180,6 @@ function getAllListings() {
     try {
         $stmt = $db->query("SELECT l.*, c.name as category_name, b.name as block_name FROM listings l LEFT JOIN categories c ON l.category_id = c.id LEFT JOIN blocks b ON l.block_id = b.id ORDER BY l.id DESC");
         return $stmt->fetchAll();
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return [];
     }
@@ -8980,49 +4207,6 @@ function createOnlinePayment($userId, $listingId, $planType, $amount, $paymentGa
             'amount' => $amount,
             'plan_type' => $planType
         ];
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("createOnlinePayment error: " . $e->getMessage());
         return null;
@@ -9065,49 +4249,6 @@ function completeOnlinePayment($transactionId, $paymentIdStr = '', $status = 'SU
         }
 
         return true;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("completeOnlinePayment error: " . $e->getMessage());
         return false;
@@ -9173,50 +4314,7 @@ function getAllAdminUsers($status = null, $search = null) {
             $stmt = $db->prepare($sql);
             $stmt->execute($params);
             return $stmt->fetchAll();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("getAllAdminUsers error: " . $e->getMessage());
         }
     }
@@ -9229,50 +4327,7 @@ function updateUserStatus($id, $status) {
         try {
             $stmt = $db->prepare("UPDATE users SET status = :status WHERE id = :id");
             return $stmt->execute(['status' => $status, 'id' => intval($id)]);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("updateUserStatus error: " . $e->getMessage());
         }
     }
@@ -9307,49 +4362,6 @@ function ensureDeletedUsersTableExists() {
             `deleted_by` VARCHAR(100) DEFAULT 'SYSTEM',
             `deleted_at` DATETIME DEFAULT CURRENT_TIMESTAMP
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("ensureDeletedUsersTableExists error: " . $e->getMessage());
     }
@@ -9448,49 +4460,6 @@ function deleteUser($id, $deleted_by = 'SYSTEM') {
         }
 
         return $result;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("deleteUser error: " . $e->getMessage());
         return false;
@@ -9507,50 +4476,7 @@ function getAllAdmins() {
                                 LEFT JOIN blocks b ON a.block_id = b.id 
                                 ORDER BY a.id ASC");
             return $stmt->fetchAll();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("getAllAdmins error: " . $e->getMessage());
         }
     }
@@ -9613,49 +4539,6 @@ function saveAdminAccount($data) {
             'addr' => $address ?: null,
             'abt' => $about ?: null
         ]);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("saveAdminAccount error: " . $e->getMessage());
         return false;
@@ -9669,50 +4552,7 @@ function deleteAdminAccount($id) {
         try {
             $stmt = $db->prepare("DELETE FROM admins WHERE id = :id");
             return $stmt->execute(['id' => intval($id)]);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("deleteAdminAccount error: " . $e->getMessage());
         }
     }
@@ -9804,49 +4644,6 @@ function updateAdminAccount($id, $data) {
                 'id' => $id
             ]);
         }
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("updateAdminAccount error: " . $e->getMessage());
         return false;
@@ -9864,50 +4661,7 @@ function getAdminById($id) {
                                 WHERE a.id = :id LIMIT 1");
             $stmt->execute(['id' => intval($id)]);
             return $stmt->fetch();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("getAdminById error: " . $e->getMessage());
         }
     }
@@ -9938,49 +4692,6 @@ function changeAdminPassword($admin_id, $current_password, $new_password) {
         if ($upStmt->execute(['h' => $new_hash, 'id' => $admin_id])) {
             return ['success' => true, 'message' => 'Admin password changed successfully!'];
         }
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("changeAdminPassword error: " . $e->getMessage());
     }
@@ -9997,50 +4708,7 @@ function getAdminByUsernameOrEmailOrMobile($identifier) {
             $stmt = $db->prepare("SELECT * FROM admins WHERE username = :i OR email = :i OR mobile = :i LIMIT 1");
             $stmt->execute(['i' => $identifier]);
             return $stmt->fetch();
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("getAdminByUsernameOrEmailOrMobile error: " . $e->getMessage());
         }
     }
@@ -10063,49 +4731,6 @@ function generateAdminResetOTP($identifier) {
                 'admin' => $admin,
                 'otp' => $otp
             ];
-        }
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
         }
     } catch (PDOException $e) {
         error_log("generateAdminResetOTP error: " . $e->getMessage());
@@ -10140,49 +4765,6 @@ function resetAdminPasswordWithOTP($identifier, $otp_code, $new_password) {
         if ($upStmt->execute(['h' => $new_hash, 'id' => $admin['id']])) {
             return ['success' => true, 'message' => 'Password reset successfully! You can now log in with your new password.', 'admin' => $admin];
         }
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("resetAdminPasswordWithOTP error: " . $e->getMessage());
     }
@@ -10196,50 +4778,7 @@ function toggleUserMobileVerification($id) {
         try {
             $stmt = $db->prepare("UPDATE users SET mobile_status = IF(mobile_status = 'VERIFIED', 'UNVERIFIED', 'VERIFIED') WHERE id = :id");
             return $stmt->execute(['id' => intval($id)]);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("toggleUserMobileVerification error: " . $e->getMessage());
         }
     }
@@ -10252,50 +4791,7 @@ function toggleUserEmailVerification($id) {
         try {
             $stmt = $db->prepare("UPDATE users SET email_status = IF(email_status = 'VERIFIED', 'UNVERIFIED', 'VERIFIED') WHERE id = :id");
             return $stmt->execute(['id' => intval($id)]);
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("toggleUserEmailVerification error: " . $e->getMessage());
         }
     }
@@ -10315,50 +4811,7 @@ function getUserById($id) {
             $stmt->execute(['id' => intval($id)]);
             $res = $stmt->fetch();
             if ($res) return $res;
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("getUserById error: " . $e->getMessage());
         }
     }
@@ -10390,50 +4843,7 @@ function getUserByMobile($mobile) {
             }
             $res = $stmt->fetch(PDO::FETCH_ASSOC);
             if ($res) return $res;
-            // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+        } catch (PDOException $e) {
             error_log("getUserByMobile error: " . $e->getMessage());
         }
     }
@@ -10574,49 +4984,6 @@ function saveUserFromAdmin($data, $id) {
         $sql .= " WHERE id = :id";
         $stmt = $db->prepare($sql);
         return $stmt->execute($params);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("saveUserFromAdmin error: " . $e->getMessage());
         return false;
@@ -10650,49 +5017,6 @@ function getAllAdminPayments($status_filter = null, $search = '') {
         $stmt = $db->prepare($sql);
         $stmt->execute($params);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("getAllAdminPayments error: " . $e->getMessage());
         return [];
@@ -10719,49 +5043,6 @@ function getPaymentSummaryStats() {
         $stats['failed_count'] = (int)$db->query("SELECT COUNT(*) FROM payments WHERE payment_status = 'FAILED'")->fetchColumn();
         $stats['gold_revenue'] = (float)$db->query("SELECT SUM(amount) FROM payments WHERE payment_status = 'SUCCESS' AND plan_type = 'GOLD'")->fetchColumn();
         $stats['platinum_revenue'] = (float)$db->query("SELECT SUM(amount) FROM payments WHERE payment_status = 'SUCCESS' AND plan_type = 'PLATINUM'")->fetchColumn();
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("getPaymentSummaryStats error: " . $e->getMessage());
     }
@@ -10804,49 +5085,6 @@ function updatePaymentStatus($paymentId, $status) {
         }
 
         return $res;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("updatePaymentStatus error: " . $e->getMessage());
         return false;
@@ -10874,49 +5112,6 @@ function getUserByHandle($handle) {
         ]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
         if ($user) return $user;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("getUserByHandle error: " . $e->getMessage());
     }
@@ -10943,49 +5138,6 @@ function searchUsersByHandleOrName($query, $limit = 5) {
         $stmt->bindValue(':lim', intval($limit), PDO::PARAM_INT);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("searchUsersByHandleOrName error: " . $e->getMessage());
         return [];
@@ -11075,50 +5227,7 @@ function updateProfessionalUserProfile($userId, $data) {
                         $profCat = $scRow['subcat_name'] ?: ($scRow['category_name'] ?? '');
                     }
                 }
-                // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
-    } catch (PDOException $e) {
+            } catch (PDOException $e) {
                 error_log("updateProfessionalUserProfile subcategory lookup error: " . $e->getMessage());
             }
         }
@@ -11166,49 +5275,6 @@ function updateProfessionalUserProfile($userId, $data) {
         }
 
         return $res;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("updateUserProfile error: " . $e->getMessage());
         return false;
@@ -11565,49 +5631,6 @@ function getCategoriesList() {
     try {
         $stmt = $db->query("SELECT * FROM categories WHERE status = 'ACTIVE' ORDER BY name ASC");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("getCategoriesList error: " . $e->getMessage());
         return [];
@@ -11734,49 +5757,6 @@ function checkDuplicateListing($title, $mobile, $excludeId = null) {
         $stmt->execute($params);
         $res = $stmt->fetch(PDO::FETCH_ASSOC);
         return $res ? $res : null;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("checkDuplicateListing error: " . $e->getMessage());
         return null;
@@ -11803,49 +5783,6 @@ function getAllAdminBlocks($search = null) {
         $stmt = $db->prepare($sql);
         $stmt->execute($params);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("getAllAdminBlocks error: " . $e->getMessage());
         return [];
@@ -11883,49 +5820,6 @@ function saveBlock($name, $hindi_name = '', $name_english = '', $slug = '', $pin
                 'total_panchayats' => intval($total_panchayats)
             ]);
         }
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("saveBlock error: " . $e->getMessage());
         return false;
@@ -11938,49 +5832,6 @@ function deleteBlock($id) {
     try {
         $stmt = $db->prepare("DELETE FROM blocks WHERE id = :id");
         return $stmt->execute(['id' => intval($id)]);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("deleteBlock error: " . $e->getMessage());
         return false;
@@ -12016,49 +5867,6 @@ function saveHalka($block, $halka_code, $halka_name, $halka_english = '', $mauja
                 'mauja_english' => $mauja_english
             ]);
         }
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("saveHalka error: " . $e->getMessage());
         return false;
@@ -12071,49 +5879,6 @@ function deleteHalka($id) {
     try {
         $stmt = $db->prepare("DELETE FROM halka WHERE id = :id");
         return $stmt->execute(['id' => intval($id)]);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("deleteHalka error: " . $e->getMessage());
         return false;
@@ -12957,49 +6722,6 @@ function getInMediaItems($onlyActive = true) {
         }
         $sql .= " ORDER BY sort_order ASC, id DESC";
         return $db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return [];
     }
@@ -13013,49 +6735,6 @@ function getInMediaById($id) {
         $stmt = $db->prepare("SELECT * FROM `in_media` WHERE id = ? LIMIT 1");
         $stmt->execute([intval($id)]);
         return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return null;
     }
@@ -13098,49 +6777,6 @@ function saveInMediaItem($data, $id = null) {
             $stmt = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (:media_type, :badge_en, :badge_hi, :source_name, :published_date, :title_en, :title_hi, :summary_en, :summary_hi, :image_path, :external_url, :sort_order, :status)");
             return $stmt->execute($params);
         }
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         error_log("saveInMediaItem error: " . $e->getMessage());
         return false;
@@ -13153,49 +6789,6 @@ function deleteInMediaItem($id) {
     try {
         $stmt = $db->prepare("DELETE FROM `in_media` WHERE id = ?");
         return $stmt->execute([intval($id)]);
-        // Ensure hero-team-launch.jpg is removed from in_media and launch posters exist
-        $db->exec("DELETE FROM `in_media` WHERE `image_path` = 'assets/img/hero-team-launch.jpg'");
-
-        $posters = [
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
-                'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
-                'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
-                'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
-                'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
-                'assets/img/launch-poster-1.webp',
-                'about',
-                4
-            ],
-            [
-                'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
-                'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
-                'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
-                'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
-                '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
-                'assets/img/launch-poster-2.webp',
-                'categories',
-                5
-            ],
-            [
-                'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
-                'Grand Public Launch Celebration – One District, One Digital Directory',
-                'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
-                'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
-                'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
-                'assets/img/launch-poster-3.webp',
-                'add-listing',
-                6
-            ],
-        ];
-        $chkPoster = $db->prepare("SELECT COUNT(*) FROM `in_media` WHERE `image_path` = ?");
-        $insPoster = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
-        foreach ($posters as $p) {
-            $chkPoster->execute([$p[9]]);
-            if ((int)$chkPoster->fetchColumn() === 0) {
-                $insPoster->execute($p);
-            }
-        }
     } catch (PDOException $e) {
         return false;
     }
