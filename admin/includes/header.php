@@ -338,6 +338,11 @@ $admin_name = $_SESSION['admin_full_name'] ?? 'Administrator';
                 </a>
             </li>
             <li class="nav-item">
+                <a class="nav-link <?php echo $current_page === 'in_media.php' ? 'active' : ''; ?>" href="in_media.php" title="In Media & Press Coverage">
+                    <i class="bi bi-newspaper text-warning"></i> <span class="nav-text">In Media / Press</span>
+                </a>
+            </li>
+            <li class="nav-item">
                 <a class="nav-link <?php echo $current_page === 'reviews.php' ? 'active' : ''; ?>" href="reviews.php" title="Moderation / Reviews">
                     <i class="bi bi-star-half"></i> <span class="nav-text">Moderation / Reviews</span>
                 </a>

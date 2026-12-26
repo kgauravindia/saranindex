@@ -6569,3 +6569,164 @@ function getListingsByPincode($pincode, $limit = 30, $offset = 0) {
         return [];
     }
 }
+
+function ensureInMediaTable($db) {
+    static $checked = false;
+    if ($checked || !$db) return;
+    $checked = true;
+    try {
+        $db->exec("CREATE TABLE IF NOT EXISTS `in_media` (
+            `id` INT AUTO_INCREMENT PRIMARY KEY,
+            `media_type` ENUM('print','digital','social','launch') NOT NULL DEFAULT 'digital',
+            `badge_en` VARCHAR(60) NOT NULL DEFAULT 'News',
+            `badge_hi` VARCHAR(60) NOT NULL DEFAULT 'समाचार',
+            `source_name` VARCHAR(120) NOT NULL DEFAULT '',
+            `published_date` VARCHAR(60) NOT NULL DEFAULT '',
+            `title_en` VARCHAR(255) NOT NULL,
+            `title_hi` VARCHAR(255) NOT NULL DEFAULT '',
+            `summary_en` TEXT,
+            `summary_hi` TEXT,
+            `image_path` VARCHAR(255) DEFAULT '',
+            `external_url` VARCHAR(500) DEFAULT '',
+            `sort_order` INT NOT NULL DEFAULT 0,
+            `status` ENUM('ACTIVE','INACTIVE') NOT NULL DEFAULT 'ACTIVE',
+            `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+        $cnt = (int)$db->query("SELECT COUNT(*) FROM `in_media`")->fetchColumn();
+        if ($cnt === 0) {
+            $seed = [
+                [
+                    'digital', 'Digital News', 'डिजिटल न्यूज़', 'Hulchal News 24', '25 Dec 2026',
+                    'Saran Receives a Digital Gift – Official Launch of Saran Index on Jayanti',
+                    'सारण को मिला डिजिटल उपहार, जयंती पर सारण इंडेक्स का आधिकारिक शुभारंभ',
+                    'Hulchal News 24 coverage of the official launch of SaranIndex.com dedicated to Saran District\'s digital directory and local services.',
+                    'सारण जिले की डिजिटल डायरेक्टरी एवं स्थानीय सेवाओं को समर्पित पोर्टल सारण इंडेक्स के आधिकारिक शुभारंभ पर हलचल न्यूज़ 24 की विशेष रिपोर्ट।',
+                    '',
+                    'https://hulchalnews24.com/article/saran-ko-mila-digital-uphar-jayanti-per-saran-index-ka-adhikarik-shubharambh',
+                    1
+                ],
+                [
+                    'social', 'Social Media', 'सोशल मीडिया', 'Facebook', '25 Dec 2026',
+                    'Saran Index Grand Launch Coverage on Facebook',
+                    'फेसबुक पर सारण इंडेक्स ग्रैंड लॉन्च की झलकियां',
+                    'Official Facebook post sharing moments and highlights from the Grand Launch of Saran Index.',
+                    'सारण इंडेक्स के भव्य शुभारंभ के अवसर पर साझा की गई आधिकारिक फेसबुक पोस्ट व तस्वीरें।',
+                    '',
+                    'https://www.facebook.com/share/p/19RtcqWP5e/',
+                    2
+                ],
+                [
+                    'launch', 'Launch Event', 'लॉन्च इवेंट', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
+                    'Grand Launch of Saran Index – Saran\'s Own Digital Directory',
+                    'सारण की अपनी डिजिटल डायरेक्टरी "सारण इंडेक्स" का भव्य शुभारंभ',
+                    'Official launch ceremony of SaranIndex.com connecting 15,000+ verified businesses, doctors, schools, panchayats, and civic utilities across all 20 blocks of Saran District.',
+                    'सारण जिले के सभी 20 प्रखंडों के 15,000+ सत्यापित व्यवसायों, डॉक्टरों, स्कूलों, पंचायतों और नागरिक सेवाओं को जोड़ने वाले पोर्टल SaranIndex.com का आधिकारिक शुभारंभ।',
+                    'assets/img/grand-launch-2026.jpg',
+                    'about',
+                    3
+                ],
+                [
+                    'launch', 'Launch Event', 'लॉन्च इवेंट', 'Saran Index Team', '25 Dec 2026',
+                    'Saran Index & OfferPlant Launch Team Showcase',
+                    'सारण इंडेक्स एवं ऑफरप्लांट लॉन्च टीम की झलकियां',
+                    'Team members presenting the Saran Index digital directory brochure and 2027 calendar initiative in Chapra, Saran.',
+                    'छपरा में सारण इंडेक्स डिजिटल डायरेक्टरी ब्रोशर एवं 2027 कैलेंडर पहल को प्रस्तुत करती हुई टीम।',
+                    'assets/img/hero-team-launch.jpg',
+                    'categories',
+                    4
+                ],
+            ];
+            $ins = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
+            foreach ($seed as $row) {
+                $ins->execute($row);
+            }
+        }
+    } catch (PDOException $e) {
+        error_log("ensureInMediaTable error: " . $e->getMessage());
+    }
+}
+
+function getInMediaItems($onlyActive = true) {
+    $db = getDB();
+    if (!$db) return [];
+    ensureInMediaTable($db);
+    try {
+        $sql = "SELECT * FROM `in_media`";
+        if ($onlyActive) {
+            $sql .= " WHERE status = 'ACTIVE'";
+        }
+        $sql .= " ORDER BY sort_order ASC, id DESC";
+        return $db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        return [];
+    }
+}
+
+function getInMediaById($id) {
+    $db = getDB();
+    if (!$db) return null;
+    ensureInMediaTable($db);
+    try {
+        $stmt = $db->prepare("SELECT * FROM `in_media` WHERE id = ? LIMIT 1");
+        $stmt->execute([intval($id)]);
+        return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    } catch (PDOException $e) {
+        return null;
+    }
+}
+
+function saveInMediaItem($data, $id = null) {
+    $db = getDB();
+    if (!$db) return false;
+    ensureInMediaTable($db);
+    $type = in_array($data['media_type'] ?? '', ['print', 'digital', 'social', 'launch']) ? $data['media_type'] : 'digital';
+    $defaultBadges = [
+        'print' => ['Print Media', 'प्रिंट मीडिया'],
+        'digital' => ['Digital News', 'डिजिटल न्यूज़'],
+        'social' => ['Social Media', 'सोशल मीडिया'],
+        'launch' => ['Launch Event', 'लॉन्च इवेंट'],
+    ];
+    $badge_en = !empty($data['badge_en']) ? $data['badge_en'] : $defaultBadges[$type][0];
+    $badge_hi = !empty($data['badge_hi']) ? $data['badge_hi'] : $defaultBadges[$type][1];
+    $params = [
+        'media_type' => $type,
+        'badge_en' => $badge_en,
+        'badge_hi' => $badge_hi,
+        'source_name' => $data['source_name'] ?? '',
+        'published_date' => $data['published_date'] ?? '',
+        'title_en' => $data['title_en'] ?? '',
+        'title_hi' => $data['title_hi'] ?? '',
+        'summary_en' => $data['summary_en'] ?? '',
+        'summary_hi' => $data['summary_hi'] ?? '',
+        'image_path' => $data['image_path'] ?? '',
+        'external_url' => $data['external_url'] ?? '',
+        'sort_order' => intval($data['sort_order'] ?? 0),
+        'status' => ($data['status'] ?? 'ACTIVE') === 'INACTIVE' ? 'INACTIVE' : 'ACTIVE',
+    ];
+    try {
+        if ($id) {
+            $params['id'] = intval($id);
+            $stmt = $db->prepare("UPDATE `in_media` SET media_type=:media_type, badge_en=:badge_en, badge_hi=:badge_hi, source_name=:source_name, published_date=:published_date, title_en=:title_en, title_hi=:title_hi, summary_en=:summary_en, summary_hi=:summary_hi, image_path=:image_path, external_url=:external_url, sort_order=:sort_order, status=:status WHERE id=:id");
+            return $stmt->execute($params);
+        } else {
+            $stmt = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (:media_type, :badge_en, :badge_hi, :source_name, :published_date, :title_en, :title_hi, :summary_en, :summary_hi, :image_path, :external_url, :sort_order, :status)");
+            return $stmt->execute($params);
+        }
+    } catch (PDOException $e) {
+        error_log("saveInMediaItem error: " . $e->getMessage());
+        return false;
+    }
+}
+
+function deleteInMediaItem($id) {
+    $db = getDB();
+    if (!$db) return false;
+    try {
+        $stmt = $db->prepare("DELETE FROM `in_media` WHERE id = ?");
+        return $stmt->execute([intval($id)]);
+    } catch (PDOException $e) {
+        return false;
+    }
+}

@@ -6,31 +6,7 @@ $meta_description = "Explore print media clippings, newspaper coverage, digital 
 $meta_keywords = "Saran Index in Media, Saran Index News, Saran Index Press Coverage, Saran Index Grand Launch, Chapra News Saran Index";
 $canonical_url = BASE_URL . "in-media";
 
-// Add print media clippings, digital news links, and launch event photos here
-$mediaItems = [
-    [
-        'type' => 'launch',
-        'badge' => 'Launch Event',
-        'source' => 'OfferPlant Technologies Pvt. Ltd.',
-        'date' => '25 Dec 2026',
-        'title' => 'Grand Launch of Saran Index – Saran\'s Own Digital Directory',
-        'summary' => 'Official launch ceremony of SaranIndex.com connecting 15,000+ verified businesses, doctors, schools, panchayats, and civic utilities across all 20 blocks of Saran District.',
-        'image' => 'assets/img/grand-launch-2026.jpg',
-        'link' => 'about',
-        'link_label' => 'About Saran Index',
-    ],
-    [
-        'type' => 'launch',
-        'badge' => 'Launch Event',
-        'source' => 'Saran Index Team',
-        'date' => '25 Dec 2026',
-        'title' => 'Saran Index & OfferPlant Launch Team Showcase',
-        'summary' => 'Team members presenting the Saran Index digital directory brochure and 2027 calendar initiative in Chapra, Saran.',
-        'image' => 'assets/img/hero-team-launch.jpg',
-        'link' => 'categories',
-        'link_label' => 'Explore Directory',
-    ],
-];
+$mediaItems = getInMediaItems(true);
 
 require_once __DIR__ . '/includes/header.php';
 ?>
@@ -90,6 +66,7 @@ require_once __DIR__ . '/includes/header.php';
             <button type="button" class="btn btn-primary rounded-pill px-3 me-1 media-filter-btn active" data-filter="all">All Coverage</button>
             <button type="button" class="btn btn-outline-primary rounded-pill px-3 me-1 media-filter-btn" data-filter="print">Print Media</button>
             <button type="button" class="btn btn-outline-primary rounded-pill px-3 me-1 media-filter-btn" data-filter="digital">Digital News</button>
+            <button type="button" class="btn btn-outline-primary rounded-pill px-3 me-1 media-filter-btn" data-filter="social">Social Media</button>
             <button type="button" class="btn btn-outline-primary rounded-pill px-3 media-filter-btn" data-filter="launch">Launch &amp; Events</button>
         </div>
         <div class="small text-muted fw-semibold">
@@ -99,48 +76,63 @@ require_once __DIR__ . '/includes/header.php';
 
     <!-- Media Grid -->
     <div class="row g-4 mb-5" id="mediaGrid">
-        <?php foreach ($mediaItems as $idx => $item): ?>
-            <div class="col-md-6 col-lg-4 media-item-col" data-type="<?php echo htmlspecialchars($item['type']); ?>">
+        <?php foreach ($mediaItems as $idx => $item):
+            $imgSrc = '';
+            if (!empty($item['image_path'])) {
+                $imgSrc = (strpos($item['image_path'], 'http') === 0) ? $item['image_path'] : (BASE_URL . ltrim($item['image_path'], '/'));
+            }
+            $mTitle = $item['title_en'] ?? '';
+            $mBadge = $item['badge_en'] ?? 'News';
+            $mSource = $item['source_name'] ?? '';
+            $mDate = $item['published_date'] ?? '';
+            $mSummary = $item['summary_en'] ?? '';
+            $mLink = $item['external_url'] ?? '';
+        ?>
+            <div class="col-md-6 col-lg-4 media-item-col" data-type="<?php echo htmlspecialchars($item['media_type']); ?>">
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white h-100 media-card">
-                    <?php if (!empty($item['image'])): ?>
+                    <?php if (!empty($imgSrc)): ?>
                         <div class="overflow-hidden bg-light position-relative">
-                            <img src="<?php echo htmlspecialchars(BASE_URL . $item['image']); ?>"
-                                 alt="<?php echo htmlspecialchars($item['title']); ?>"
+                            <img src="<?php echo htmlspecialchars($imgSrc); ?>"
+                                 alt="<?php echo htmlspecialchars($mTitle); ?>"
                                  class="w-100 media-card-img"
                                  data-bs-toggle="modal"
                                  data-bs-target="#mediaLightboxModal"
-                                 data-img="<?php echo htmlspecialchars(BASE_URL . $item['image']); ?>"
-                                 data-title="<?php echo htmlspecialchars($item['title']); ?>"
-                                 data-meta="<?php echo htmlspecialchars($item['source'] . ' • ' . $item['date']); ?>">
+                                 data-img="<?php echo htmlspecialchars($imgSrc); ?>"
+                                 data-title="<?php echo htmlspecialchars($mTitle); ?>"
+                                 data-meta="<?php echo htmlspecialchars($mSource . ' • ' . $mDate); ?>">
                             <span class="badge bg-dark bg-opacity-75 text-white position-absolute top-0 end-0 m-2 rounded-pill px-2.5 py-1 small">
                                 <i class="bi bi-zoom-in me-1"></i>View
                             </span>
+                        </div>
+                    <?php else: ?>
+                        <div class="bg-primary-subtle bg-gradient d-flex align-items-center justify-content-center" style="height: 140px;">
+                            <i class="bi <?php echo ($item['media_type'] === 'social') ? 'bi-facebook' : 'bi-newspaper'; ?> text-primary" style="font-size: 3rem;"></i>
                         </div>
                     <?php endif; ?>
                     <div class="card-body p-4 d-flex flex-column">
                         <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
                             <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 small fw-semibold">
-                                <?php echo htmlspecialchars($item['badge']); ?>
+                                <?php echo htmlspecialchars($mBadge); ?>
                             </span>
                             <span class="small text-muted">
-                                <i class="bi bi-calendar3 me-1"></i><?php echo htmlspecialchars($item['date']); ?>
+                                <i class="bi bi-calendar3 me-1"></i><?php echo htmlspecialchars($mDate); ?>
                             </span>
                         </div>
                         <h2 class="h6 fw-bold font-heading text-dark mb-1">
-                            <?php echo htmlspecialchars($item['title']); ?>
+                            <?php echo htmlspecialchars($mTitle); ?>
                         </h2>
                         <div class="small text-primary fw-semibold mb-2">
-                            <i class="bi bi-broadcast-pin me-1"></i><?php echo htmlspecialchars($item['source']); ?>
+                            <i class="bi bi-broadcast-pin me-1"></i><?php echo htmlspecialchars($mSource); ?>
                         </div>
                         <p class="small text-secondary mb-3 flex-grow-1">
-                            <?php echo htmlspecialchars($item['summary']); ?>
+                            <?php echo htmlspecialchars($mSummary); ?>
                         </p>
-                        <?php if (!empty($item['link'])): ?>
-                            <?php $isExt = (strpos($item['link'], 'http') === 0); ?>
-                            <a href="<?php echo htmlspecialchars($item['link']); ?>"
+                        <?php if (!empty($mLink)): ?>
+                            <?php $isExt = (strpos($mLink, 'http') === 0); ?>
+                            <a href="<?php echo htmlspecialchars($mLink); ?>"
                                <?php echo $isExt ? 'target="_blank" rel="noopener nofollow"' : ''; ?>
                                class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold align-self-start">
-                                <?php echo htmlspecialchars($item['link_label'] ?? 'Read More'); ?>
+                                <?php echo $isExt ? 'Read Coverage' : 'View Details'; ?>
                                 <i class="bi <?php echo $isExt ? 'bi-box-arrow-up-right' : 'bi-arrow-right'; ?> ms-1"></i>
                             </a>
                         <?php endif; ?>
