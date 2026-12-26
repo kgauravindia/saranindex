@@ -40,7 +40,7 @@ if (empty($top_categories)) {
 ?>
 
 <!-- Clean, Modern & Secure Hero Section (Hindi) -->
-<section class="hero-wrapper position-relative text-center py-5" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #2563eb 100%);">
+<section class="hero-wrapper position-relative text-center py-5" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.80) 0%, rgba(30, 58, 138, 0.76) 65%, rgba(37, 99, 235, 0.72) 100%), url('<?php echo BASE_URL; ?>assets/img/grand-launch-2026.jpg') center center / cover no-repeat;">
     <div class="container position-relative z-2 py-3 py-md-4">
         <div class="d-inline-flex align-items-center mb-3 hero-tag-pill">
             <i class="bi bi-patch-check-fill text-warning me-2 fs-6"></i>
