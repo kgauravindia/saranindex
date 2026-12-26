@@ -6627,6 +6627,36 @@ function ensureInMediaTable($db) {
                     'about',
                     3
                 ],
+                [
+                    'print', 'Launch Poster', 'लॉन्च पोस्टर', 'OfferPlant Technologies Pvt. Ltd.', '25 Dec 2026',
+                    'Saran Index – Saran\'s Own Digital Directory (Launch Poster)',
+                    'सारण की अपनी डिजिटल डायरेक्टरी – लॉन्च पोस्टर',
+                    'Official Grand Launch poster (25 Dec 2026) celebrating 9 years of innovation by OfferPlant Technologies Pvt. Ltd.',
+                    'ऑफरप्लांट टेक्नोलॉजीज प्रा. लि. के 9 वर्षों के नवाचार के अवसर पर सारण इंडेक्स का आधिकारिक लॉन्च पोस्टर।',
+                    'assets/img/launch-poster-1.webp',
+                    'about',
+                    4
+                ],
+                [
+                    'print', 'Launch Poster', 'लॉन्च पोस्टर', 'Saran Index', '25 Dec 2026',
+                    'Saran Index Key Milestones: 15,610+ Listings & 3.9+ Lac Views',
+                    'सारण इंडेक्स की उपलब्धियां: 15,610+ लिस्टिंग्स व 3.9+ लाख व्यूज',
+                    'Infographic highlighting 15,610+ verified listings, 20 CD blocks, 318 Gram Panchayats, 1,876+ LGD villages, and 7,145+ elected leaders.',
+                    '15,610+ सत्यापित लिस्टिंग्स, 20 प्रखंड, 318 ग्राम पंचायत, 1,876+ गांव और 7,145+ जनप्रतिनिधियों का विवरण।',
+                    'assets/img/launch-poster-2.webp',
+                    'categories',
+                    5
+                ],
+                [
+                    'print', 'Launch Brochure', 'लॉन्च ब्रोशर', 'Saran Index', '25 Dec 2026',
+                    'Grand Public Launch Celebration – One District, One Digital Directory',
+                    'भव्य सार्वजनिक शुभारंभ समारोह – एक जिला, एक डिजिटल डायरेक्टरी',
+                    'Discover local businesses, doctors, advocates, schools, government offices, PIN codes, and Bank IFSC on SaranIndex.com.',
+                    'स्थानीय व्यवसाय, डॉक्टर, वकील, स्कूल, सरकारी कार्यालय, पिन कोड और बैंक IFSC एक ही प्लेटफॉर्म पर।',
+                    'assets/img/launch-poster-3.webp',
+                    'add-listing',
+                    6
+                ],
             ];
             $ins = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
             foreach ($seed as $row) {
