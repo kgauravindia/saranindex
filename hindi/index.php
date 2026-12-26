@@ -39,6 +39,44 @@ if (empty($top_categories)) {
 }
 ?>
 
+<!-- तीन बैनर स्लाइडर -->
+<section class="py-3 bg-light border-bottom">
+    <div class="container">
+        <div id="homeBannerSlider" class="carousel slide rounded-4 overflow-hidden shadow-sm border" data-bs-ride="carousel" data-bs-interval="4500">
+            <div class="carousel-indicators mb-2">
+                <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="बैनर 1"></button>
+                <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="1" aria-label="बैनर 2"></button>
+                <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="2" aria-label="बैनर 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <a href="in-media" class="d-block">
+                        <img src="<?php echo BASE_URL; ?>assets/img/banner-launch-2026.webp" class="d-block w-100 img-fluid" alt="सारण इंडेक्स ग्रैंड लॉन्च 25 दिसम्बर 2026" style="height: auto;">
+                    </a>
+                </div>
+                <div class="carousel-item">
+                    <a href="in-media" class="d-block">
+                        <img src="<?php echo BASE_URL; ?>assets/img/banner-jayanti-2026.webp" class="d-block w-100 img-fluid" alt="सारण को मिला डिजिटल उपहार – सारण इंडेक्स का आधिकारिक शुभारंभ" style="height: auto;">
+                    </a>
+                </div>
+                <div class="carousel-item">
+                    <a href="history" class="d-block">
+                        <img src="<?php echo BASE_URL; ?>assets/img/banner-personalities-2026.webp" class="d-block w-100 img-fluid" alt="सारण की महान विभूतियाँ" style="height: auto;">
+                    </a>
+                </div>
+            </div>
+            <button class="carousel-control-prev d-none d-sm-flex" type="button" data-bs-target="#homeBannerSlider" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon bg-dark bg-opacity-50 rounded-circle p-2 p-md-3" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next d-none d-sm-flex" type="button" data-bs-target="#homeBannerSlider" data-bs-slide="next">
+                <span class="carousel-control-next-icon bg-dark bg-opacity-50 rounded-circle p-2 p-md-3" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+</section>
+
 <!-- Clean, Modern & Secure Hero Section (Hindi) -->
 <section class="hero-wrapper position-relative text-center py-5" style="background: linear-gradient(135deg, rgba(9, 30, 58, 0.78) 0%, rgba(15, 23, 42, 0.66) 50%, rgba(30, 58, 138, 0.78) 100%), url('<?php echo BASE_URL; ?>assets/img/hero-team-launch.jpg') center 40% / cover no-repeat;">
     <div class="container position-relative z-2 py-3 py-md-4">
@@ -133,44 +171,6 @@ if (empty($top_categories)) {
                     <div class="text-secondary small fw-semibold">निर्वाचित जनप्रतिनिधि</div>
                 </div>
             </div>
-        </div>
-    </div>
-</section>
-
-<!-- तीन बैनर स्लाइडर -->
-<section class="py-3 bg-light border-bottom">
-    <div class="container">
-        <div id="homeBannerSlider" class="carousel slide rounded-4 overflow-hidden shadow-sm border" data-bs-ride="carousel" data-bs-interval="4500">
-            <div class="carousel-indicators mb-2">
-                <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="बैनर 1"></button>
-                <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="1" aria-label="बैनर 2"></button>
-                <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="2" aria-label="बैनर 3"></button>
-            </div>
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <a href="in-media" class="d-block">
-                        <img src="<?php echo BASE_URL; ?>assets/img/banner-launch-2026.webp" class="d-block w-100 img-fluid" alt="सारण इंडेक्स ग्रैंड लॉन्च 25 दिसम्बर 2026" style="height: auto;">
-                    </a>
-                </div>
-                <div class="carousel-item">
-                    <a href="in-media" class="d-block">
-                        <img src="<?php echo BASE_URL; ?>assets/img/banner-jayanti-2026.webp" class="d-block w-100 img-fluid" alt="सारण को मिला डिजिटल उपहार – सारण इंडेक्स का आधिकारिक शुभारंभ" style="height: auto;">
-                    </a>
-                </div>
-                <div class="carousel-item">
-                    <a href="history" class="d-block">
-                        <img src="<?php echo BASE_URL; ?>assets/img/banner-personalities-2026.webp" class="d-block w-100 img-fluid" alt="सारण की महान विभूतियाँ" style="height: auto;">
-                    </a>
-                </div>
-            </div>
-            <button class="carousel-control-prev d-none d-sm-flex" type="button" data-bs-target="#homeBannerSlider" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon bg-dark bg-opacity-50 rounded-circle p-2 p-md-3" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next d-none d-sm-flex" type="button" data-bs-target="#homeBannerSlider" data-bs-slide="next">
-                <span class="carousel-control-next-icon bg-dark bg-opacity-50 rounded-circle p-2 p-md-3" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
         </div>
     </div>
 </section>
