@@ -93,6 +93,7 @@ require_once __DIR__ . '/includes/header.php';
                     <a href="map"><i class="bi bi-map text-success"></i> सारण जिला मानचित्र (भौतिक व प्रखंड)</a>
                     <a href="railway-stations"><i class="bi bi-signpost-split text-danger"></i> सारण के सभी रेलवे स्टेशन (NER और ECR)</a>
                     <a href="trains"><i class="bi bi-train-front text-primary"></i> सभी ट्रेनें व समय-सारणी (CPR / SEE / CI)</a>
+                    <a href="in-media"><i class="bi bi-newspaper text-info"></i> मीडिया एवं समाचारों में सारण इंडेक्स</a>
                     <a href="calander-2027"><i class="bi bi-calendar2-week text-primary"></i> बिहार कैलेंडर 2027 एवं अवकाश</a>
                     <a href="calander-2026"><i class="bi bi-calendar3 text-secondary"></i> बिहार व पूर्व मध्य रेल कैलेंडर 2026</a>
                     <a href="bus"><i class="bi bi-bus-front text-info"></i> बस समय-सारणी</a>

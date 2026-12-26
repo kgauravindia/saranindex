@@ -153,6 +153,7 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
                     <li><a href="terms" class="footer-link"><i class="bi bi-file-earmark-text text-warning"></i> Terms & Conditions</a></li>
                     <li><a href="refund-policy" class="footer-link"><i class="bi bi-arrow-counterclockwise text-warning"></i> Refund Policy</a></li>
                     <li><a href="sources" class="footer-link"><i class="bi bi-database-check text-warning"></i> Data Sources</a></li>
+                    <li><a href="in-media" class="footer-link"><i class="bi bi-newspaper text-warning"></i> In Media</a></li>
                     <li><a href="#" class="footer-link" data-bs-toggle="modal" data-bs-target="#disclaimerModal"><i class="bi bi-exclamation-octagon text-warning"></i> Disclaimer</a></li>
                     <li><a href="contact" class="footer-link"><i class="bi bi-headset text-warning"></i> Contact & Help</a></li>
                     <li><a href="site-map" class="footer-link"><i class="bi bi-diagram-3-fill text-warning"></i> Site Map</a></li>
