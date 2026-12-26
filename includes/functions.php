@@ -2438,6 +2438,43 @@ function deleteListing($id) {
     return false;
 }
 
+function getListingsTableColumns($db, $autoMigrate = true) {
+    static $cols = null;
+    if ($cols !== null) return $cols;
+    $cols = [];
+    if (!$db) return $cols;
+    try {
+        $rows = $db->query("SHOW COLUMNS FROM listings")->fetchAll(PDO::FETCH_COLUMN);
+        foreach ($rows as $c) {
+            $cols[$c] = true;
+        }
+        if ($autoMigrate) {
+            $migrations = [
+                'mobile_visibility' => "VARCHAR(20) DEFAULT 'PUBLIC' AFTER mobile",
+                'email_visibility'  => "VARCHAR(20) DEFAULT 'PUBLIC' AFTER email",
+                'gallery_images'    => "TEXT DEFAULT NULL AFTER cover_image",
+                'plan_expires_at'   => "DATETIME DEFAULT NULL AFTER plan_type",
+                'star_rating'       => "DECIMAL(3,2) DEFAULT 5.00 AFTER view_count",
+                'source'            => "VARCHAR(100) DEFAULT 'manual'",
+                'source_id'         => "VARCHAR(100) DEFAULT NULL",
+            ];
+            $added = false;
+            foreach ($migrations as $colName => $colDef) {
+                if (empty($cols[$colName])) {
+                    try {
+                        $db->exec("ALTER TABLE listings ADD COLUMN `{$colName}` {$colDef}");
+                        $cols[$colName] = true;
+                        $added = true;
+                    } catch (PDOException $e) {
+                        // Ignore if DB user lacks ALTER privilege
+                    }
+                }
+            }
+        }
+    } catch (PDOException $e) {}
+    return $cols;
+}
+
 function saveListing($data, $id = null, &$errorMsg = null) {
     $db = getDB();
     if (!$db) {
@@ -2521,49 +2558,18 @@ function saveListing($data, $id = null, &$errorMsg = null) {
         }
     }
 
+    $existingCols = getListingsTableColumns($db, true);
+    if (!empty($existingCols)) {
+        $params = array_intersect_key($params, $existingCols);
+    }
+
     try {
         if ($id) {
-            $createdClause = !empty($params['created_at']) ? ", created_at = :created_at" : "";
-            $sql = "UPDATE listings SET 
-                user_id = :user_id,
-                category_id = :category_id,
-                subcategory_id = :subcategory_id,
-                block_id = :block_id,
-                panchayat_id = :panchayat_id,
-                village_id = :village_id,
-                title = :title,
-                hindi_title = :hindi_title,
-                slug = :slug,
-                contact_person = :contact_person,
-                mobile = :mobile,
-                mobile_visibility = :mobile_visibility,
-                whatsapp = :whatsapp,
-                email = :email,
-                email_visibility = :email_visibility,
-                website = :website,
-                address = :address,
-                pincode = :pincode,
-                map_link = :map_link,
-                business_hours = :business_hours,
-                services = :services,
-                products = :products,
-                gst_no = :gst_no,
-                udyam_no = :udyam_no,
-                cin_no = :cin_no,
-                local_reg_no = :local_reg_no,
-                description = :description,
-                cover_image = :cover_image,
-                gallery_images = :gallery_images,
-                is_verified = :is_verified,
-                is_featured = :is_featured,
-                status = :status,
-                plan_type = :plan_type,
-                plan_expires_at = :plan_expires_at,
-                view_count = :view_count,
-                star_rating = :star_rating,
-                source = :source,
-                source_id = :source_id" . $createdClause . "
-                WHERE id = :id";
+            $setParts = [];
+            foreach ($params as $col => $val) {
+                $setParts[] = "`{$col}` = :{$col}";
+            }
+            $sql = "UPDATE listings SET " . implode(', ', $setParts) . " WHERE id = :id";
             $params['id'] = intval($id);
             $stmt = $db->prepare($sql);
             $result = $stmt->execute($params);
@@ -2574,19 +2580,10 @@ function saveListing($data, $id = null, &$errorMsg = null) {
             }
             return $result;
         } else {
-            $createdCol = !empty($params['created_at']) ? ", created_at" : "";
-            $createdVal = !empty($params['created_at']) ? ", :created_at" : "";
-            $sql = "INSERT INTO listings (
-                user_id, category_id, subcategory_id, block_id, panchayat_id, village_id,
-                title, hindi_title, slug, contact_person, mobile, mobile_visibility, whatsapp, email, email_visibility, website,
-                address, pincode, map_link, business_hours, services, products, gst_no, udyam_no, cin_no, local_reg_no, description, cover_image, gallery_images,
-                is_verified, is_featured, status, plan_type, plan_expires_at, view_count, star_rating, source, source_id" . $createdCol . "
-            ) VALUES (
-                :user_id, :category_id, :subcategory_id, :block_id, :panchayat_id, :village_id,
-                :title, :hindi_title, :slug, :contact_person, :mobile, :mobile_visibility, :whatsapp, :email, :email_visibility, :website,
-                :address, :pincode, :map_link, :business_hours, :services, :products, :gst_no, :udyam_no, :cin_no, :local_reg_no, :description, :cover_image, :gallery_images,
-                :is_verified, :is_featured, :status, :plan_type, :plan_expires_at, :view_count, :star_rating, :source, :source_id" . $createdVal . "
-            )";
+            $colNames = array_keys($params);
+            $colSql = '`' . implode('`, `', $colNames) . '`';
+            $valSql = ':' . implode(', :', $colNames);
+            $sql = "INSERT INTO listings ({$colSql}) VALUES ({$valSql})";
             $stmt = $db->prepare($sql);
             $result = $stmt->execute($params);
             if (!$result) {

@@ -115,32 +115,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $gallery_images_val = json_encode(array_values($gallery_list));
                 }
 
-                $stmt = $db->prepare("INSERT INTO listings (user_id, category_id, subcategory_id, block_id, village_id, title, hindi_title, slug, contact_person, mobile, whatsapp, email, address, pincode, services, description, cover_image, gallery_images, plan_type, plan_expires_at, is_featured, is_verified, status) VALUES (:uid, :cat, :sub, :blk, :vid, :title, :htitle, :slug, :cp, :mob, :wa, :email, :addr, :pin, :srv, :desc, :cover, :gallery, :plan, :plan_exp, :feat, :ver, :status)");
-                $stmt->execute([
-                    'uid' => $currentUser['id'] ?? null,
-                    'cat' => $category_id,
-                    'sub' => $subcategory_id,
-                    'blk' => $block_id,
-                    'vid' => $village_id_val,
+                $insertData = [
+                    'user_id' => $currentUser['id'] ?? null,
+                    'category_id' => $category_id,
+                    'subcategory_id' => $subcategory_id,
+                    'block_id' => $block_id,
+                    'village_id' => $village_id_val,
                     'title' => $title,
-                    'htitle' => $hindi_title,
+                    'hindi_title' => $hindi_title,
                     'slug' => $slug,
-                    'cp' => $contact_person,
-                    'mob' => $mobile,
-                    'wa' => $whatsapp,
+                    'contact_person' => $contact_person,
+                    'mobile' => $mobile,
+                    'whatsapp' => $whatsapp,
                     'email' => $email,
-                    'addr' => $address,
-                    'pin' => $pincode,
-                    'srv' => $services,
-                    'desc' => $description,
-                    'cover' => $cover_image_val,
-                    'gallery' => $gallery_images_val,
-                    'plan' => $plan_type,
-                    'plan_exp' => $plan_expires_val,
-                    'feat' => $is_featured_val,
-                    'ver' => $is_verified_val,
+                    'address' => $address,
+                    'pincode' => $pincode,
+                    'services' => $services,
+                    'description' => $description,
+                    'cover_image' => $cover_image_val,
+                    'gallery_images' => $gallery_images_val,
+                    'plan_type' => $plan_type,
+                    'plan_expires_at' => $plan_expires_val,
+                    'is_featured' => $is_featured_val,
+                    'is_verified' => $is_verified_val,
                     'status' => $initial_status
-                ]);
+                ];
+                $existingCols = getListingsTableColumns($db, true);
+                if (!empty($existingCols)) {
+                    $insertData = array_intersect_key($insertData, $existingCols);
+                }
+                $colNames = array_keys($insertData);
+                $stmt = $db->prepare("INSERT INTO listings (`" . implode('`, `', $colNames) . "`) VALUES (:" . implode(', :', $colNames) . ")");
+                $stmt->execute($insertData);
                 $newListingId = $db->lastInsertId();
                 $submitted_title = $title;
 
