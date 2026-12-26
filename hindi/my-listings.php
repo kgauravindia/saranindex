@@ -184,12 +184,36 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
             </div>
         <?php else: ?>
+            <!-- Search & Filter Bar (Hindi) -->
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white mb-3">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-6">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
+                            <input type="text" id="myListingSearch" class="form-control border-start-0 bg-light" placeholder="नाम, श्रेणी, मोबाइल, प्रखंड या पता से खोजें...">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select id="myListingStatus" class="form-select form-select-sm bg-light">
+                            <option value="ALL">सभी स्थिति</option>
+                            <option value="ACTIVE">सक्रिय एवं लाइव</option>
+                            <option value="PENDING">समीक्षाधीन / लंबित</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 text-md-end small text-muted fw-semibold">
+                        कुल <span id="visibleMyListingCount"><?php echo count($userListings); ?></span> / <?php echo count($userListings); ?>
+                    </div>
+                </div>
+            </div>
+
             <div class="d-flex flex-column gap-3">
                 <?php foreach ($userListings as $l): 
                     $cStatus = $l['claim_status'] ?? null;
                     $publicUrl = '../' . getListingUrl($l['slug']);
+                    $lStatus = strtoupper($l['status'] ?? 'ACTIVE');
+                    $lSearch = strtolower(($l['title'] ?? '') . ' ' . ($l['category_name'] ?? '') . ' ' . ($l['block_name'] ?? '') . ' ' . ($l['mobile'] ?? '') . ' ' . ($l['address'] ?? '') . ' ' . ($l['pincode'] ?? ''));
                 ?>
-                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white transition-hover">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white transition-hover my-listing-card" data-status="<?php echo htmlspecialchars($lStatus); ?>" data-search="<?php echo htmlspecialchars($lSearch); ?>">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
                             
                             <!-- Left Info Section -->
@@ -446,6 +470,24 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 300);
         });
     }
+
+    const mlSearch = document.getElementById('myListingSearch');
+    const mlStatus = document.getElementById('myListingStatus');
+    const mlCards = document.querySelectorAll('.my-listing-card');
+    const mlCount = document.getElementById('visibleMyListingCount');
+    function filterMyListings() {
+        const q = (mlSearch?.value || '').toLowerCase().trim();
+        const st = mlStatus?.value || 'ALL';
+        let vis = 0;
+        mlCards.forEach(c => {
+            const ok = ((st === 'ALL') || (c.getAttribute('data-status') === st)) && (!q || (c.getAttribute('data-search') || '').includes(q));
+            c.style.display = ok ? '' : 'none';
+            if (ok) vis++;
+        });
+        if (mlCount) mlCount.textContent = vis;
+    }
+    if (mlSearch) mlSearch.addEventListener('input', filterMyListings);
+    if (mlStatus) mlStatus.addEventListener('change', filterMyListings);
 });
 </script>
 
