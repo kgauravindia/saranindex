@@ -137,6 +137,46 @@ if (empty($top_categories)) {
     </div>
 </section>
 
+<!-- मीडिया एवं समाचारों में सारण इंडेक्स -->
+<?php $homeMedia = array_slice(getInMediaItems(true), 0, 3); if (!empty($homeMedia)): ?>
+<section class="py-4 bg-white border-bottom">
+    <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div>
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 small fw-bold mb-1">
+                    <i class="bi bi-newspaper me-1"></i> प्रेस एवं मीडिया कवरेज
+                </span>
+                <h2 class="h4 fw-bold font-heading text-dark mb-0">मीडिया में सारण इंडेक्स</h2>
+            </div>
+            <a href="in-media" class="btn btn-outline-primary btn-sm rounded-pill px-3.5 fw-bold">
+                सभी मीडिया देखें <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+        <div class="row g-3">
+            <?php foreach ($homeMedia as $hm):
+                $hmLink = !empty($hm['external_url']) ? $hm['external_url'] : 'in-media';
+                $hmExt = (strpos($hmLink, 'http') === 0);
+                $hmTitle = !empty($hm['title_hi']) ? $hm['title_hi'] : $hm['title_en'];
+                $hmBadge = !empty($hm['badge_hi']) ? $hm['badge_hi'] : $hm['badge_en'];
+            ?>
+                <div class="col-md-4">
+                    <a href="<?php echo htmlspecialchars($hmLink); ?>" <?php echo $hmExt ? 'target="_blank" rel="noopener nofollow"' : ''; ?> class="card border shadow-2xs rounded-4 p-3 bg-light h-100 text-decoration-none hover-lift">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-1.5">
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5 small fw-semibold"><?php echo htmlspecialchars($hmBadge); ?></span>
+                            <span class="small text-muted"><?php echo htmlspecialchars($hm['published_date']); ?></span>
+                        </div>
+                        <div class="fw-bold text-dark small mb-1"><?php echo htmlspecialchars($hmTitle); ?></div>
+                        <div class="small text-primary fw-semibold mt-auto">
+                            <i class="bi <?php echo $hmExt ? 'bi-box-arrow-up-right' : 'bi-newspaper'; ?> me-1"></i><?php echo htmlspecialchars($hm['source_name']); ?>
+                        </div>
+                    </a>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
 <!-- Core Directory Verticals (Clean 8-Card Grid) -->
 <section class="py-5 bg-light">
     <div class="container">

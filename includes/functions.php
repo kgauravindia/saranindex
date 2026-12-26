@@ -6627,16 +6627,6 @@ function ensureInMediaTable($db) {
                     'about',
                     3
                 ],
-                [
-                    'launch', 'Launch Event', 'लॉन्च इवेंट', 'Saran Index Team', '25 Dec 2026',
-                    'Saran Index & OfferPlant Launch Team Showcase',
-                    'सारण इंडेक्स एवं ऑफरप्लांट लॉन्च टीम की झलकियां',
-                    'Team members presenting the Saran Index digital directory brochure and 2027 calendar initiative in Chapra, Saran.',
-                    'छपरा में सारण इंडेक्स डिजिटल डायरेक्टरी ब्रोशर एवं 2027 कैलेंडर पहल को प्रस्तुत करती हुई टीम।',
-                    'assets/img/hero-team-launch.jpg',
-                    'categories',
-                    4
-                ],
             ];
             $ins = $db->prepare("INSERT INTO `in_media` (media_type, badge_en, badge_hi, source_name, published_date, title_en, title_hi, summary_en, summary_hi, image_path, external_url, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE')");
             foreach ($seed as $row) {
