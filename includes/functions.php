@@ -2568,7 +2568,9 @@ function saveListing($data, $id = null, &$errorMsg = null) {
             $stmt = $db->prepare($sql);
             $result = $stmt->execute($params);
             if (!$result) {
-                error_log('saveListing UPDATE failed: ' . implode('|', $stmt->errorInfo()));
+                $errInfo = $stmt->errorInfo();
+                $errorMsg = $errInfo[2] ?? implode('|', $errInfo);
+                error_log('saveListing UPDATE failed: ' . $errorMsg);
             }
             return $result;
         } else {
@@ -2586,7 +2588,13 @@ function saveListing($data, $id = null, &$errorMsg = null) {
                 :is_verified, :is_featured, :status, :plan_type, :plan_expires_at, :view_count, :star_rating, :source, :source_id" . $createdVal . "
             )";
             $stmt = $db->prepare($sql);
-            return $stmt->execute($params);
+            $result = $stmt->execute($params);
+            if (!$result) {
+                $errInfo = $stmt->errorInfo();
+                $errorMsg = $errInfo[2] ?? implode('|', $errInfo);
+                error_log('saveListing INSERT failed: ' . $errorMsg);
+            }
+            return $result;
         }
     } catch (PDOException $e) {
         $errorMsg = $e->getMessage();
