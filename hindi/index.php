@@ -158,8 +158,8 @@ if (empty($top_categories)) {
                     </a>
                 </div>
                 <div class="carousel-item">
-                    <a href="add-listing" class="d-block">
-                        <img src="<?php echo BASE_URL; ?>assets/img/slider2.webp" class="d-block w-100" alt="सारण इंडेक्स पर निःशुल्क लिस्टिंग जोड़ें" style="max-height: 360px; object-fit: cover;">
+                    <a href="history" class="d-block">
+                        <img src="<?php echo BASE_URL; ?>assets/img/banner-personalities-2026.webp" class="d-block w-100" alt="सारण की महान विभूतियाँ" style="max-height: 360px; object-fit: cover;">
                     </a>
                 </div>
             </div>
