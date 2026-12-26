@@ -180,7 +180,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             if (empty($error)) {
-                if (saveListing($post_data, $editing_id)) {
+                $saveErr = '';
+                if (saveListing($post_data, $editing_id, $saveErr)) {
                     $success = $editing_id ? "Listing #{$editing_id} updated successfully with all fields!" : "New directory listing created successfully!";
                     if (!$editing_id) {
                         // Reset form fields for fresh entry
@@ -201,7 +202,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         }
                     }
                 } else {
-                    $error = "Database save operation failed. Please ensure the custom URL slug is unique.";
+                    $error = !empty($saveErr)
+                        ? "Database save operation failed: " . htmlspecialchars($saveErr)
+                        : "Database save operation failed. Please ensure the custom URL slug is unique.";
                     $listing = array_merge($listing, $post_data);
                 }
             }

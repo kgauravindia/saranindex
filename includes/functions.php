@@ -2438,11 +2438,31 @@ function deleteListing($id) {
     return false;
 }
 
-function saveListing($data, $id = null) {
+function saveListing($data, $id = null, &$errorMsg = null) {
     $db = getDB();
-    if (!$db) return false;
+    if (!$db) {
+        $errorMsg = 'Database connection unavailable.';
+        return false;
+    }
 
     $slug = !empty($data['slug']) ? slugify($data['slug']) : slugify($data['title']);
+    if ($slug === '') {
+        $slug = 'listing-' . time();
+    }
+    // Auto-deduplicate slug when creating a new listing or when slug was auto-generated from title
+    if (empty($data['slug']) || !$id) {
+        $baseSlug = $slug;
+        $chkStmt = $db->prepare("SELECT id FROM listings WHERE slug = :slug" . ($id ? " AND id != :id" : "") . " LIMIT 1");
+        $attempt = 0;
+        while ($attempt < 10) {
+            $chkParams = ['slug' => $slug];
+            if ($id) $chkParams['id'] = intval($id);
+            $chkStmt->execute($chkParams);
+            if (!$chkStmt->fetch()) break;
+            $slug = $baseSlug . '-' . rand(100, 9999);
+            $attempt++;
+        }
+    }
 
     $params = [
         'user_id' => !empty($data['user_id']) ? intval($data['user_id']) : null,
@@ -2569,6 +2589,7 @@ function saveListing($data, $id = null) {
             return $stmt->execute($params);
         }
     } catch (PDOException $e) {
+        $errorMsg = $e->getMessage();
         error_log("Error saving listing: " . $e->getMessage());
         return false;
     }
