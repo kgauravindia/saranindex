@@ -135,6 +135,44 @@ if (empty($top_categories)) {
     </div>
 </section>
 
+<!-- Three Banner Slider -->
+<section class="py-3 bg-light border-bottom">
+    <div class="container">
+        <div id="homeBannerSlider" class="carousel slide rounded-4 overflow-hidden shadow-sm border" data-bs-ride="carousel" data-bs-interval="4500">
+            <div class="carousel-indicators mb-2">
+                <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Banner 1"></button>
+                <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="1" aria-label="Banner 2"></button>
+                <button type="button" data-bs-target="#homeBannerSlider" data-bs-slide-to="2" aria-label="Banner 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <a href="in-media" class="d-block">
+                        <img src="<?php echo BASE_URL; ?>assets/img/banner-launch-2026.webp" class="d-block w-100" alt="Saran Index Grand Launch 25 Dec 2026" style="max-height: 360px; object-fit: cover;">
+                    </a>
+                </div>
+                <div class="carousel-item">
+                    <a href="categories" class="d-block">
+                        <img src="<?php echo BASE_URL; ?>assets/img/slider1.webp" class="d-block w-100" alt="Explore Saran District Directory" style="max-height: 360px; object-fit: cover;">
+                    </a>
+                </div>
+                <div class="carousel-item">
+                    <a href="add-listing" class="d-block">
+                        <img src="<?php echo BASE_URL; ?>assets/img/slider2.webp" class="d-block w-100" alt="List Your Business Free on Saran Index" style="max-height: 360px; object-fit: cover;">
+                    </a>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#homeBannerSlider" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon bg-dark bg-opacity-50 rounded-circle p-3" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#homeBannerSlider" data-bs-slide="next">
+                <span class="carousel-control-next-icon bg-dark bg-opacity-50 rounded-circle p-3" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+</section>
+
 <!-- Saran Index in Media & Press Coverage -->
 <?php $homeMedia = array_slice(getInMediaItems(true), 0, 3); if (!empty($homeMedia)): ?>
 <section class="py-4 bg-white border-bottom">
