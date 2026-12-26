@@ -149,26 +149,26 @@ if (empty($top_categories)) {
             <div class="carousel-inner">
                 <div class="carousel-item active">
                     <a href="in-media" class="d-block">
-                        <img src="<?php echo BASE_URL; ?>assets/img/banner-launch-2026.webp" class="d-block w-100" alt="सारण इंडेक्स ग्रैंड लॉन्च 25 दिसम्बर 2026" style="max-height: 360px; object-fit: cover;">
+                        <img src="<?php echo BASE_URL; ?>assets/img/banner-launch-2026.webp" class="d-block w-100 img-fluid" alt="सारण इंडेक्स ग्रैंड लॉन्च 25 दिसम्बर 2026" style="height: auto;">
                     </a>
                 </div>
                 <div class="carousel-item">
                     <a href="in-media" class="d-block">
-                        <img src="<?php echo BASE_URL; ?>assets/img/banner-jayanti-2026.webp" class="d-block w-100" alt="सारण को मिला डिजिटल उपहार – सारण इंडेक्स का आधिकारिक शुभारंभ" style="max-height: 360px; object-fit: cover;">
+                        <img src="<?php echo BASE_URL; ?>assets/img/banner-jayanti-2026.webp" class="d-block w-100 img-fluid" alt="सारण को मिला डिजिटल उपहार – सारण इंडेक्स का आधिकारिक शुभारंभ" style="height: auto;">
                     </a>
                 </div>
                 <div class="carousel-item">
                     <a href="history" class="d-block">
-                        <img src="<?php echo BASE_URL; ?>assets/img/banner-personalities-2026.webp" class="d-block w-100" alt="सारण की महान विभूतियाँ" style="max-height: 360px; object-fit: cover;">
+                        <img src="<?php echo BASE_URL; ?>assets/img/banner-personalities-2026.webp" class="d-block w-100 img-fluid" alt="सारण की महान विभूतियाँ" style="height: auto;">
                     </a>
                 </div>
             </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#homeBannerSlider" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon bg-dark bg-opacity-50 rounded-circle p-3" aria-hidden="true"></span>
+            <button class="carousel-control-prev d-none d-sm-flex" type="button" data-bs-target="#homeBannerSlider" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon bg-dark bg-opacity-50 rounded-circle p-2 p-md-3" aria-hidden="true"></span>
                 <span class="visually-hidden">Previous</span>
             </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#homeBannerSlider" data-bs-slide="next">
-                <span class="carousel-control-next-icon bg-dark bg-opacity-50 rounded-circle p-3" aria-hidden="true"></span>
+            <button class="carousel-control-next d-none d-sm-flex" type="button" data-bs-target="#homeBannerSlider" data-bs-slide="next">
+                <span class="carousel-control-next-icon bg-dark bg-opacity-50 rounded-circle p-2 p-md-3" aria-hidden="true"></span>
                 <span class="visually-hidden">Next</span>
             </button>
         </div>
