@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/radio_stations_data.php';
 
-$page_title = "लाइव रेडियो – रेडियो मयूर 90.8 FM छपरा, विविध भारती पटना व बिहार FM | सारण इंडेक्स";
+$page_title = "सारण के पास के स्थानीय रेडियो चैनल – रेडियो मयूर 90.8 FM, विविध भारती पटना व बिहार FM | सारण इंडेक्स";
 $meta_description = "सारण के रेडियो मयूर 90.8 FM (छपरा), विविध भारती पटना, आकाशवाणी पटना और बिहार के स्थानीय लाइव रेडियो चैनल सुनें।";
 $meta_keywords = "रेडियो मयूर 90.8 FM छपरा, विविध भारती पटना लाइव, आकाशवाणी पटना, बिहार लाइव रेडियो";
 $canonical_url = BASE_URL . "hindi/radio";
@@ -38,7 +38,7 @@ require_once __DIR__ . '/includes/header.php';
                     </a>
                 </div>
                 <h1 class="fw-bolder font-heading text-white display-6 mb-2">
-                    रेडियो मयूर 90.8 FM एवं बिहार लाइव रेडियो
+                    सारण के पास के स्थानीय रेडियो चैनल
                 </h1>
                 <p class="text-white-50 mb-0" style="max-width: 720px;">
                     सारण का अपना <strong>रेडियो मयूर 90.8 FM (छपरा)</strong>, <strong>विविध भारती पटना</strong>, <strong>आकाशवाणी पटना</strong> और बिहार के प्रमुख लाइव FM चैनल सुनें।

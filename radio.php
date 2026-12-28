@@ -2,7 +2,7 @@
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/radio_stations_data.php';
 
-$page_title = "Live Radio Stations – Radio Mayur 90.8 FM Chapra, Vividh Bharati Patna & Bihar FM | Saran Index";
+$page_title = "Local Radio Channels near Saran – Radio Mayur 90.8 FM, Vividh Bharati Patna & Bihar FM | Saran Index";
 $meta_description = "Listen to Radio Mayur 90.8 FM Chapra (Saran), Vividh Bharati Patna, Akashvani Patna, and Bihar local FM radio channels with live streaming links and official apps.";
 $meta_keywords = "Radio Mayur 90.8 FM Chapra, Vividh Bharati Patna Live, Akashvani Patna Live Radio, Bihar FM Radio Online, Saran Radio Station";
 $canonical_url = BASE_URL . "radio";
@@ -38,7 +38,7 @@ require_once __DIR__ . '/includes/header.php';
                     </a>
                 </div>
                 <h1 class="fw-bolder font-heading text-white display-6 mb-2">
-                    Radio Mayur 90.8 FM &amp; Bihar Live Radio
+                    Local Radio Channels near Saran
                 </h1>
                 <p class="text-white-50 mb-0" style="max-width: 720px;">
                     Tune in to Saran's own <strong>Radio Mayur 90.8 FM (Chapra)</strong>, <strong>Vividh Bharati Patna</strong>, <strong>Akashvani Patna</strong>, and popular Bihar FM channels.

@@ -94,7 +94,7 @@ require_once __DIR__ . '/includes/header.php';
                     <a href="railway-stations"><i class="bi bi-signpost-split text-danger"></i> All Railway Stations in Saran (NER &amp; ECR)</a>
                     <a href="trains"><i class="bi bi-train-front text-primary"></i> All Trains &amp; Station Timetable (CPR / SEE / CI)</a>
                     <a href="in-media"><i class="bi bi-newspaper text-info"></i> Saran Index in Media &amp; Press</a>
-                    <a href="radio"><i class="bi bi-broadcast text-danger"></i> Radio Mayur 90.8 FM &amp; Bihar Live Radio</a>
+                    <a href="radio"><i class="bi bi-broadcast text-danger"></i> Local Radio Channels near Saran</a>
                     <a href="calander-2027"><i class="bi bi-calendar2-week text-primary"></i> Bihar Calendar 2027 & Holidays</a>
                     <a href="calander-2026"><i class="bi bi-calendar3 text-secondary"></i> Bihar & ECR Calendar 2026</a>
                     <a href="bus"><i class="bi bi-bus-front text-info"></i> Bus Routes & Timetable</a>
