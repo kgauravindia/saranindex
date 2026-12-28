@@ -1,73 +1,14 @@
 <?php
 require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/radio_stations_data.php';
 
 $page_title = "Live Radio Stations – Radio Mayur 90.8 FM Chapra, Vividh Bharati Patna & Bihar FM | Saran Index";
 $meta_description = "Listen to Radio Mayur 90.8 FM Chapra (Saran), Vividh Bharati Patna, Akashvani Patna, and Bihar local FM radio channels with live streaming links and official apps.";
 $meta_keywords = "Radio Mayur 90.8 FM Chapra, Vividh Bharati Patna Live, Akashvani Patna Live Radio, Bihar FM Radio Online, Saran Radio Station";
 $canonical_url = BASE_URL . "radio";
 
-$biharStations = [
-    [
-        'name' => 'Vividh Bharati Patna (Akashvani)',
-        'freq' => '102.5 FM / National VBS',
-        'city' => 'Patna, Bihar',
-        'badge' => 'Live Stream',
-        'desc' => 'Classic Hindi film songs, cultural programs, and Prasar Bharati entertainment broadcasts for Patna & Saran.',
-        'stream_url' => 'https://air.pc.cdn.bitgravity.com/air/live/pbaudio001/playlist.m3u8',
-        'web_url' => 'https://onlineradiofm.in/bihar/patna/vividh-bharati',
-        'official_url' => 'https://prasarbharati.gov.in/',
-    ],
-    [
-        'name' => 'Akashvani Patna (AIR Patna)',
-        'freq' => '621 kHz MW / 102.5 FM',
-        'city' => 'Patna, Bihar',
-        'badge' => 'Live Stream',
-        'desc' => 'Regional Bihar news bulletins, Bhojpuri/Magahi/Maithili folk programs, and Krishi Darshan.',
-        'stream_url' => 'https://air.pc.cdn.bitgravity.com/air/live/pbaudio087/playlist.m3u8',
-        'web_url' => 'https://onlineradiofm.in/bihar/patna/air-patna',
-        'official_url' => 'https://akashvani.gov.in/',
-    ],
-    [
-        'name' => 'Radio Mirchi 98.3 FM Patna',
-        'freq' => '98.3 MHz FM',
-        'city' => 'Patna / Saran Belt',
-        'badge' => 'FM Radio',
-        'desc' => 'Popular Bollywood hits, RJ shows, and Bihar youth entertainment.',
-        'stream_url' => '',
-        'web_url' => 'https://onlineradiofm.in/bihar/patna/mirchi',
-        'official_url' => 'https://mirchi.in/',
-    ],
-    [
-        'name' => 'Red FM 93.5 Patna',
-        'freq' => '93.5 MHz FM',
-        'city' => 'Patna, Bihar',
-        'badge' => 'FM Radio',
-        'desc' => 'Bajaate Raho! Superhit Bollywood & Bhojpuri-flavoured entertainment.',
-        'stream_url' => '',
-        'web_url' => 'https://onlineradiofm.in/bihar/patna/red-fm',
-        'official_url' => 'https://www.redfmindia.in/',
-    ],
-    [
-        'name' => 'Big FM 92.7 Patna',
-        'freq' => '92.7 MHz FM',
-        'city' => 'Patna, Bihar',
-        'badge' => 'FM Radio',
-        'desc' => 'Retro & contemporary Bollywood music and regional shows across Bihar.',
-        'stream_url' => '',
-        'web_url' => 'https://onlineradiofm.in/bihar/patna/big-fm',
-        'official_url' => '',
-    ],
-    [
-        'name' => 'Akashvani Muzaffarpur / Darbhanga',
-        'freq' => 'Regional AIR',
-        'city' => 'North Bihar',
-        'badge' => 'AIR Bihar',
-        'desc' => 'North Bihar regional broadcasts, local news, and cultural folk programming.',
-        'stream_url' => '',
-        'web_url' => 'https://onlineradiofm.in/bihar',
-        'official_url' => 'https://prasarbharati.gov.in/',
-    ],
-];
+$allCatalog = getRadioStationsCatalog();
+$biharStations = array_values(array_filter($allCatalog, fn($s) => $s['slug'] !== 'mayur'));
 
 require_once __DIR__ . '/includes/header.php';
 ?>
@@ -147,12 +88,15 @@ require_once __DIR__ . '/includes/header.php';
             <div class="row align-items-center g-4">
                 <div class="col-lg-7">
                     <h2 class="h4 fw-bold font-heading text-dark mb-2">
-                        <i class="bi bi-mic-fill text-warning me-2"></i>Radio Mayur 90.8 FM – Chapra (Saran)
+                        <a href="radio/mayur" class="text-dark text-decoration-none"><i class="bi bi-mic-fill text-warning me-2"></i>Radio Mayur 90.8 FM – Chapra (Saran)</a>
                     </h2>
                     <p class="text-secondary small mb-3">
                         Saran District's pioneering community FM radio station broadcasting local news, Bhojpuri culture, education, health awareness, youth shows, and community voices from Chapra.
                     </p>
                     <div class="d-flex flex-wrap gap-2">
+                        <a href="radio/mayur" class="btn btn-dark rounded-pill px-3.5 py-2 fw-bold btn-sm">
+                            <i class="bi bi-broadcast me-1"></i> Channel Page
+                        </a>
                         <a href="https://onlineradiofm.in/stations/mayur" target="_blank" rel="noopener nofollow" class="btn btn-primary rounded-pill px-3.5 py-2 fw-bold btn-sm">
                             <i class="bi bi-play-fill me-1"></i> Listen Online (OnlineRadioFM)
                         </a>
@@ -194,22 +138,27 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="card border shadow-2xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 small fw-semibold"><?php echo htmlspecialchars($st['badge']); ?></span>
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 small fw-semibold"><?php echo htmlspecialchars($st['badge_en']); ?></span>
                             <span class="badge bg-light text-dark border font-monospace small"><?php echo htmlspecialchars($st['freq']); ?></span>
                         </div>
-                        <h3 class="h6 fw-bold font-heading text-dark mb-1"><?php echo htmlspecialchars($st['name']); ?></h3>
-                        <div class="small text-muted mb-2"><i class="bi bi-geo-alt me-1 text-danger"></i><?php echo htmlspecialchars($st['city']); ?></div>
-                        <p class="small text-secondary mb-3"><?php echo htmlspecialchars($st['desc']); ?></p>
+                        <h3 class="h6 fw-bold font-heading text-dark mb-1">
+                            <a href="radio/<?php echo htmlspecialchars($st['slug']); ?>" class="text-dark text-decoration-none"><?php echo htmlspecialchars($st['name_en']); ?></a>
+                        </h3>
+                        <div class="small text-muted mb-2"><i class="bi bi-geo-alt me-1 text-danger"></i><?php echo htmlspecialchars($st['city_en']); ?></div>
+                        <p class="small text-secondary mb-3"><?php echo htmlspecialchars($st['desc_en']); ?></p>
                     </div>
                     <div class="d-flex flex-wrap gap-2 pt-2 border-top">
                         <?php if (!empty($st['stream_url'])): ?>
                             <button type="button"
                                     class="btn btn-primary btn-sm rounded-pill px-3 fw-bold play-stream-btn"
-                                    data-title="<?php echo htmlspecialchars($st['name']); ?>"
+                                    data-title="<?php echo htmlspecialchars($st['name_en']); ?>"
                                     data-stream="<?php echo htmlspecialchars($st['stream_url']); ?>">
                                 <i class="bi bi-play-fill me-1"></i> Play Live
                             </button>
                         <?php endif; ?>
+                        <a href="radio/<?php echo htmlspecialchars($st['slug']); ?>" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold">
+                            Open Page
+                        </a>
                         <?php if (!empty($st['web_url'])): ?>
                             <a href="<?php echo htmlspecialchars($st['web_url']); ?>" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
                                 Listen Web <i class="bi bi-box-arrow-up-right ms-1"></i>

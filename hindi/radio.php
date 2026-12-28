@@ -1,73 +1,14 @@
 <?php
 require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/radio_stations_data.php';
 
 $page_title = "लाइव रेडियो – रेडियो मयूर 90.8 FM छपरा, विविध भारती पटना व बिहार FM | सारण इंडेक्स";
 $meta_description = "सारण के रेडियो मयूर 90.8 FM (छपरा), विविध भारती पटना, आकाशवाणी पटना और बिहार के स्थानीय लाइव रेडियो चैनल सुनें।";
 $meta_keywords = "रेडियो मयूर 90.8 FM छपरा, विविध भारती पटना लाइव, आकाशवाणी पटना, बिहार लाइव रेडियो";
 $canonical_url = BASE_URL . "hindi/radio";
 
-$biharStations = [
-    [
-        'name' => 'विविध भारती पटना (आकाशवाणी)',
-        'freq' => '102.5 FM / National VBS',
-        'city' => 'पटना, बिहार',
-        'badge' => 'लाइव स्ट्रीम',
-        'desc' => 'सदाबहार हिंदी फिल्म संगीत, सांस्कृतिक कार्यक्रम एवं प्रसार भारती के लोकप्रिय प्रसारण।',
-        'stream_url' => 'https://air.pc.cdn.bitgravity.com/air/live/pbaudio001/playlist.m3u8',
-        'web_url' => 'https://onlineradiofm.in/bihar/patna/vividh-bharati',
-        'official_url' => 'https://prasarbharati.gov.in/',
-    ],
-    [
-        'name' => 'आकाशवाणी पटना (AIR Patna)',
-        'freq' => '621 kHz MW / 102.5 FM',
-        'city' => 'पटना, बिहार',
-        'badge' => 'लाइव स्ट्रीम',
-        'desc' => 'बिहार के क्षेत्रीय समाचार, भोजपुरी-मगही-मैथिली लोक कार्यक्रम और कृषि दर्शन।',
-        'stream_url' => 'https://air.pc.cdn.bitgravity.com/air/live/pbaudio087/playlist.m3u8',
-        'web_url' => 'https://onlineradiofm.in/bihar/patna/air-patna',
-        'official_url' => 'https://akashvani.gov.in/',
-    ],
-    [
-        'name' => 'रेडियो मिर्ची 98.3 FM पटना',
-        'freq' => '98.3 MHz FM',
-        'city' => 'पटना / सारण क्षेत्र',
-        'badge' => 'FM रेडियो',
-        'desc' => 'सुपरहिट बॉलीवुड गाने, आरजे शो और बिहार युवा मनोरंजन।',
-        'stream_url' => '',
-        'web_url' => 'https://onlineradiofm.in/bihar/patna/mirchi',
-        'official_url' => 'https://mirchi.in/',
-    ],
-    [
-        'name' => 'रेड FM 93.5 पटना',
-        'freq' => '93.5 MHz FM',
-        'city' => 'पटना, बिहार',
-        'badge' => 'FM रेडियो',
-        'desc' => 'बजाते रहो! बॉलीवुड और भोजपुरी अंदाज़ में मनोरंजन।',
-        'stream_url' => '',
-        'web_url' => 'https://onlineradiofm.in/bihar/patna/red-fm',
-        'official_url' => 'https://www.redfmindia.in/',
-    ],
-    [
-        'name' => 'बिग FM 92.7 पटना',
-        'freq' => '92.7 MHz FM',
-        'city' => 'पटना, बिहार',
-        'badge' => 'FM रेडियो',
-        'desc' => 'पुराने व नए हिंदी संगीत और बिहार के क्षेत्रीय शो।',
-        'stream_url' => '',
-        'web_url' => 'https://onlineradiofm.in/bihar/patna/big-fm',
-        'official_url' => '',
-    ],
-    [
-        'name' => 'आकाशवाणी मुजफ्फरपुर / दरभंगा',
-        'freq' => 'क्षेत्रीय AIR',
-        'city' => 'उत्तर बिहार',
-        'badge' => 'AIR बिहार',
-        'desc' => 'उत्तर बिहार के क्षेत्रीय समाचार और लोक सांस्कृतिक प्रसारण।',
-        'stream_url' => '',
-        'web_url' => 'https://onlineradiofm.in/bihar',
-        'official_url' => 'https://prasarbharati.gov.in/',
-    ],
-];
+$allCatalog = getRadioStationsCatalog();
+$biharStations = array_values(array_filter($allCatalog, fn($s) => $s['slug'] !== 'mayur'));
 
 require_once __DIR__ . '/includes/header.php';
 ?>
@@ -147,12 +88,15 @@ require_once __DIR__ . '/includes/header.php';
             <div class="row align-items-center g-4">
                 <div class="col-lg-7">
                     <h2 class="h4 fw-bold font-heading text-dark mb-2">
-                        <i class="bi bi-mic-fill text-warning me-2"></i>रेडियो मयूर 90.8 FM – छपरा (सारण)
+                        <a href="radio/mayur" class="text-dark text-decoration-none"><i class="bi bi-mic-fill text-warning me-2"></i>रेडियो मयूर 90.8 FM – छपरा (सारण)</a>
                     </h2>
                     <p class="text-secondary small mb-3">
                         छपरा से प्रसारित सारण जिले का लोकप्रिय सामुदायिक FM रेडियो स्टेशन — स्थानीय समाचार, भोजपुरी संस्कृति, शिक्षा, स्वास्थ्य जागरूकता और जन-भागीदारी कार्यक्रम।
                     </p>
                     <div class="d-flex flex-wrap gap-2">
+                        <a href="radio/mayur" class="btn btn-dark rounded-pill px-3.5 py-2 fw-bold btn-sm">
+                            <i class="bi bi-broadcast me-1"></i> चैनल पेज
+                        </a>
                         <a href="https://onlineradiofm.in/stations/mayur" target="_blank" rel="noopener nofollow" class="btn btn-primary rounded-pill px-3.5 py-2 fw-bold btn-sm">
                             <i class="bi bi-play-fill me-1"></i> ऑनलाइन सुनें (OnlineRadioFM)
                         </a>
@@ -194,22 +138,27 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="card border shadow-2xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 small fw-semibold"><?php echo htmlspecialchars($st['badge']); ?></span>
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 small fw-semibold"><?php echo htmlspecialchars($st['badge_hi']); ?></span>
                             <span class="badge bg-light text-dark border font-monospace small"><?php echo htmlspecialchars($st['freq']); ?></span>
                         </div>
-                        <h3 class="h6 fw-bold font-heading text-dark mb-1"><?php echo htmlspecialchars($st['name']); ?></h3>
-                        <div class="small text-muted mb-2"><i class="bi bi-geo-alt me-1 text-danger"></i><?php echo htmlspecialchars($st['city']); ?></div>
-                        <p class="small text-secondary mb-3"><?php echo htmlspecialchars($st['desc']); ?></p>
+                        <h3 class="h6 fw-bold font-heading text-dark mb-1">
+                            <a href="radio/<?php echo htmlspecialchars($st['slug']); ?>" class="text-dark text-decoration-none"><?php echo htmlspecialchars($st['name_hi']); ?></a>
+                        </h3>
+                        <div class="small text-muted mb-2"><i class="bi bi-geo-alt me-1 text-danger"></i><?php echo htmlspecialchars($st['city_hi']); ?></div>
+                        <p class="small text-secondary mb-3"><?php echo htmlspecialchars($st['desc_hi']); ?></p>
                     </div>
                     <div class="d-flex flex-wrap gap-2 pt-2 border-top">
                         <?php if (!empty($st['stream_url'])): ?>
                             <button type="button"
                                     class="btn btn-primary btn-sm rounded-pill px-3 fw-bold play-stream-btn"
-                                    data-title="<?php echo htmlspecialchars($st['name']); ?>"
+                                    data-title="<?php echo htmlspecialchars($st['name_hi']); ?>"
                                     data-stream="<?php echo htmlspecialchars($st['stream_url']); ?>">
                                 <i class="bi bi-play-fill me-1"></i> लाइव चलाएं
                             </button>
                         <?php endif; ?>
+                        <a href="radio/<?php echo htmlspecialchars($st['slug']); ?>" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold">
+                            पेज खोलें
+                        </a>
                         <?php if (!empty($st['web_url'])): ?>
                             <a href="<?php echo htmlspecialchars($st['web_url']); ?>" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
                                 वेब पर सुनें <i class="bi bi-box-arrow-up-right ms-1"></i>

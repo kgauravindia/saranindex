@@ -270,6 +270,16 @@ if ($db) {
             addSitemapUrl($baseUrl . 'hindi/' . $trPath, $mod, 'weekly', '0.7');
         }
     } catch (Exception $e) {}
+    // ─────────────────────────────────────────────
+    // 13. Live Radio Channels (EN & HI)
+    // ─────────────────────────────────────────────
+    try {
+        require_once __DIR__ . '/includes/radio_stations_data.php';
+        foreach (getRadioStationsCatalog() as $rst) {
+            addSitemapUrl($baseUrl . 'radio/' . rawurlencode($rst['slug']), $today, 'weekly', '0.7');
+            addSitemapUrl($baseUrl . 'hindi/radio/' . rawurlencode($rst['slug']), $today, 'weekly', '0.7');
+        }
+    } catch (Exception $e) {}
 }
 
 echo '</urlset>';
