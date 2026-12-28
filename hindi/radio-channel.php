@@ -82,7 +82,7 @@ require_once __DIR__ . '/includes/header.php';
                         <div class="small text-warning fw-bold text-uppercase">लाइव प्लेयर</div>
                         <div class="fw-bold text-white text-truncate"><?php echo htmlspecialchars($station['name_hi']); ?></div>
                         <div class="small text-white-50" id="channelStreamStatus">
-                            <?php echo !empty($station['stream_url']) ? 'लाइव सुनने के लिए Play दबाएं' : 'नीचे OnlineRadioFM / ऐप से लाइव सुनें'; ?>
+                            <?php echo !empty($station['stream_url']) ? 'लाइव सुनने के लिए Play दबाएं' : 'नीचे आधिकारिक एंड्रॉइड ऐप, यूट्यूब या फेसबुक लिंक का उपयोग करें'; ?>
                         </div>
                     </div>
                 </div>
@@ -90,10 +90,10 @@ require_once __DIR__ . '/includes/header.php';
             <div class="col-md-7">
                 <?php if (!empty($station['stream_url'])): ?>
                     <audio id="channelLiveAudio" controls class="w-100" preload="none"></audio>
-                <?php else: ?>
+                <?php elseif (!empty($station['play_store_url'])): ?>
                     <div class="d-flex flex-wrap gap-2 justify-content-md-end">
-                        <a href="<?php echo htmlspecialchars($station['web_url']); ?>" target="_blank" rel="noopener nofollow" class="btn btn-warning text-dark rounded-pill px-4 py-2 fw-bold">
-                            <i class="bi bi-play-circle-fill me-1"></i> OnlineRadioFM पर लाइव सुनें
+                        <a href="<?php echo htmlspecialchars($station['play_store_url']); ?>" target="_blank" rel="noopener nofollow" class="btn btn-warning text-dark rounded-pill px-4 py-2 fw-bold">
+                            <i class="bi bi-google-play me-1"></i> आधिकारिक एंड्रॉइड ऐप से सुनें
                         </a>
                     </div>
                 <?php endif; ?>
@@ -106,11 +106,6 @@ require_once __DIR__ . '/includes/header.php';
         <h2 class="h5 fw-bold font-heading text-dark mb-2"><?php echo htmlspecialchars($station['name_hi']); ?> के बारे में</h2>
         <p class="text-secondary mb-3"><?php echo htmlspecialchars($station['desc_hi']); ?></p>
         <div class="d-flex flex-wrap gap-2">
-            <?php if (!empty($station['web_url'])): ?>
-                <a href="<?php echo htmlspecialchars($station['web_url']); ?>" target="_blank" rel="noopener nofollow" class="btn btn-primary rounded-pill px-3.5 py-2 fw-bold btn-sm">
-                    <i class="bi bi-play-fill me-1"></i> वेब पर लाइव सुनें
-                </a>
-            <?php endif; ?>
             <?php if (!empty($station['play_store_url'])): ?>
                 <a href="<?php echo htmlspecialchars($station['play_store_url']); ?>" target="_blank" rel="noopener nofollow" class="btn btn-success rounded-pill px-3.5 py-2 fw-bold btn-sm">
                     <i class="bi bi-google-play me-1"></i> Google Play ऐप

@@ -45,8 +45,8 @@ require_once __DIR__ . '/includes/header.php';
                 </p>
             </div>
             <div class="d-flex flex-wrap gap-2">
-                <a href="https://onlineradiofm.in/stations/mayur" target="_blank" rel="noopener nofollow" class="btn btn-warning text-dark rounded-pill px-4 py-2 fw-bold shadow-sm">
-                    <i class="bi bi-play-circle-fill me-1"></i> रेडियो मयूर लाइव सुनें
+                <a href="https://play.google.com/store/apps/details?id=com.sandhyatech.radiomayur&hl=en_IN" target="_blank" rel="noopener nofollow" class="btn btn-warning text-dark rounded-pill px-4 py-2 fw-bold shadow-sm">
+                    <i class="bi bi-google-play me-1"></i> रेडियो मयूर ऐप
                 </a>
             </div>
         </div>
@@ -96,9 +96,6 @@ require_once __DIR__ . '/includes/header.php';
                     <div class="d-flex flex-wrap gap-2">
                         <a href="radio/mayur" class="btn btn-dark rounded-pill px-3.5 py-2 fw-bold btn-sm">
                             <i class="bi bi-broadcast me-1"></i> चैनल पेज
-                        </a>
-                        <a href="https://onlineradiofm.in/stations/mayur" target="_blank" rel="noopener nofollow" class="btn btn-primary rounded-pill px-3.5 py-2 fw-bold btn-sm">
-                            <i class="bi bi-play-fill me-1"></i> ऑनलाइन सुनें (OnlineRadioFM)
                         </a>
                         <a href="https://play.google.com/store/apps/details?id=com.sandhyatech.radiomayur&hl=en_IN" target="_blank" rel="noopener nofollow" class="btn btn-success rounded-pill px-3.5 py-2 fw-bold btn-sm">
                             <i class="bi bi-google-play me-1"></i> एंड्रॉइड ऐप (Play Store)
@@ -159,11 +156,6 @@ require_once __DIR__ . '/includes/header.php';
                         <a href="radio/<?php echo htmlspecialchars($st['slug']); ?>" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold">
                             पेज खोलें
                         </a>
-                        <?php if (!empty($st['web_url'])): ?>
-                            <a href="<?php echo htmlspecialchars($st['web_url']); ?>" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
-                                वेब पर सुनें <i class="bi bi-box-arrow-up-right ms-1"></i>
-                            </a>
-                        <?php endif; ?>
                         <?php if (!empty($st['official_url'])): ?>
                             <a href="<?php echo htmlspecialchars($st['official_url']); ?>" target="_blank" rel="noopener nofollow" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold">
                                 आधिकारिक <i class="bi bi-box-arrow-up-right ms-1"></i>
