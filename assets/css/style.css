@@ -14,10 +14,12 @@
     --font-body: 'Inter', sans-serif;
 }
 
-/* Hide Scrollbar (keep scrolling enabled) */
+/* Hide Scrollbar (keep scrolling enabled) & prevent mobile horizontal overflow */
 html, body {
     scrollbar-width: none;
     -ms-overflow-style: none;
+    max-width: 100%;
+    overflow-x: clip;
 }
 ::-webkit-scrollbar {
     width: 0;
