@@ -112,11 +112,19 @@ $meta_description = $meta_description ?? 'सारण इंडेक्स स
             </div>
         </a>
 
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse" id="mainNavbar">
+        <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="mainNavbar" aria-labelledby="mainNavbarLabel" style="max-width: 84vw;">
+            <div class="offcanvas-header border-bottom d-lg-none">
+                <div class="d-flex align-items-center" id="mainNavbarLabel">
+                    <img src="<?php echo BASE_URL; ?>assets/logo.png" alt="Saran Index Logo" width="36" height="36" class="me-2 rounded-2">
+                    <span class="fw-bold text-dark">सारण इंडेक्स</span>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#mainNavbar" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body align-items-lg-center flex-column flex-lg-row w-100 gap-3 gap-lg-0">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-semibold">
                 <li class="nav-item">
                     <a class="nav-link text-dark px-3" href="./"><i class="bi bi-house-door me-1"></i>होम</a>
@@ -129,7 +137,7 @@ $meta_description = $meta_description ?? 'सारण इंडेक्स स
                 </li>
             </ul>
 
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
                 <?php if (isUserLoggedIn()): 
                     $headerUser = getLoggedInUser();
                     $headerCompletion = getUserProfileCompletionDetails($headerUser);
@@ -185,6 +193,7 @@ $meta_description = $meta_description ?? 'सारण इंडेक्स स
                 <a href="add-listing" class="btn btn-primary rounded-pill px-4 py-2 btn-sm fw-bold shadow-sm">
                     <i class="bi bi-plus-lg me-1"></i>लिस्टिंग जोड़ें
                 </a>
+            </div>
             </div>
         </div>
     </div>
