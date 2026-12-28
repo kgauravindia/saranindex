@@ -88,8 +88,8 @@ if (empty($top_categories)) {
         <h1 class="display-4 fw-bolder font-heading text-white mb-2 tracking-tight" style="text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);">
             Connecting Saran Digitally
         </h1>
-        <p class="lead text-white-50 mx-auto mb-4" style="max-width: 720px; font-size: 1.15rem; color: #f1f5f9 !important; line-height: 1.6; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);">
-            The trusted digital directory and civic portal for <strong>Saran District (Chapra)</strong>. Discover 15,000+ verified listings across all 20 blocks, 318 Gram Panchayats, and 1,800+ villages.
+        <p class="lead text-white-50 mx-auto mb-4" style="max-width: 680px; font-size: 1.1rem; color: #f1f5f9 !important; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);">
+            Local businesses, services, and civic directory for <strong>Saran District (Chapra)</strong>.
         </p>
 
         <!-- Prominent Unified Search Bar -->
@@ -120,16 +120,13 @@ if (empty($top_categories)) {
 
         <!-- Popular Quick Search Suggestions -->
         <div class="d-flex align-items-center justify-content-center flex-wrap gap-2 pt-2">
-            <span class="text-white-50 small fw-semibold me-1"><i class="bi bi-lightning-charge-fill text-warning me-1"></i>Popular:</span>
-            <a href="pincode.php" class="hero-tag-pill"><i class="bi bi-mailbox2 text-info me-1"></i> PIN Codes & Post Offices</a>
-            <a href="ifsc.php" class="hero-tag-pill"><i class="bi bi-bank2 text-warning me-1"></i> Bank IFSC</a>
-            <a href="search?q=Doctor" class="hero-tag-pill"><i class="bi bi-heart-pulse text-warning me-1"></i> Doctors</a>
-            <a href="search?q=School" class="hero-tag-pill"><i class="bi bi-mortarboard text-warning me-1"></i> Schools</a>
-            <a href="panchayat" class="hero-tag-pill"><i class="bi bi-building text-info me-1"></i> 318 Panchayats</a>
-            <a href="search?q=Ward+Member" class="hero-tag-pill"><i class="bi bi-people text-info me-1"></i> Ward Members & Panch</a>
-            <a href="emergency" class="hero-tag-pill"><i class="bi bi-shield-exclamation text-warning me-1"></i> Emergency 24x7</a>
-            <a href="category/legal" class="hero-tag-pill"><i class="bi bi-briefcase text-primary me-1"></i> Advocates</a>
-            <a href="bus" class="hero-tag-pill"><i class="bi bi-bus-front text-info me-1"></i> Bus Timetable</a>
+            <span class="text-white-50 small fw-semibold me-1">Popular:</span>
+            <a href="pincode.php" class="hero-tag-pill">PIN Codes</a>
+            <a href="ifsc.php" class="hero-tag-pill">Bank IFSC</a>
+            <a href="search?q=Doctor" class="hero-tag-pill">Doctors</a>
+            <a href="search?q=School" class="hero-tag-pill">Schools</a>
+            <a href="panchayat" class="hero-tag-pill">Panchayats</a>
+            <a href="emergency" class="hero-tag-pill">Emergency 24x7</a>
         </div>
     </div>
 </section>
@@ -331,12 +328,9 @@ if (empty($top_categories)) {
         <div class="card border-0 rounded-4 shadow-sm mt-4 p-4 text-white overflow-hidden position-relative" style="background: linear-gradient(135deg, #091e3a 0%, #103766 100%);">
             <div class="row align-items-center position-relative z-1">
                 <div class="col-lg-8 mb-3 mb-lg-0">
-                    <span class="badge bg-warning text-dark fw-bold rounded-pill px-3 py-1 mb-2">
-                        <i class="bi bi-patch-check-fill me-1"></i>Official Officers Directory
-                    </span>
                     <h3 class="fw-bold font-heading text-white mb-1 fs-4">Who's Who in Saran District Administration</h3>
                     <p class="text-white-50 small mb-0">
-                        Official contact registry of District Magistrate (DM) Shri Vaibhava Srivastava IAS, Senior SP Shri Roshan Kumar IPS, DDC Shri Laxman Tiwari IAS, SDOs, BDOs, COs, and Department Heads from saran.nic.in.
+                        Official contact directory of District Magistrate, SP, DDC, SDOs, BDOs, COs, and Department Heads.
                     </p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
@@ -351,34 +345,21 @@ if (empty($top_categories)) {
         <div class="card rounded-4 shadow-sm mt-3 p-4 bg-white border overflow-hidden position-relative">
             <div class="row align-items-center g-3">
                 <div class="col-lg-7">
-                    <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                        <span class="badge bg-primary text-white fw-bold rounded-pill px-3 py-1 small">
-                            <i class="bi bi-mailbox2 me-1"></i>Indian Postal Directory
-                        </span>
-                        <span class="badge bg-light text-dark border rounded-pill px-2 py-1 small fw-semibold">
-                            <i class="bi bi-geo-alt-fill text-danger me-1"></i>Saran District (Chapra)
-                        </span>
-                    </div>
                     <h3 class="fw-bold font-heading text-dark mb-1 fs-4">
                         Saran Post Offices & PIN Code Directory
                     </h3>
                     <p class="text-secondary small mb-3">
-                        Comprehensive registry of all Head Post Offices (H.O), Sub Offices (S.O), Branch Offices (B.O), and 1,800+ delivery localities across all 20 blocks of Saran district.
+                        Find Head Post Offices, Sub Offices, Branch Offices, and delivery areas across Saran district.
                     </p>
 
                     <!-- Popular PIN Code Quick Chips -->
                     <div class="d-flex flex-wrap gap-2 align-items-center">
-                        <span class="text-muted small fw-bold text-uppercase me-1"><i class="bi bi-pin-map-fill text-danger"></i> Popular PINs:</span>
-                        <a href="pincode.php?code=841301" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841301 <small class="text-muted">(Chapra Sadar)</small></a>
-                        <a href="pincode.php?code=841419" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841419 <small class="text-muted">(Mirzapur / Amnour)</small></a>
-                        <a href="pincode.php?code=841418" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841418 <small class="text-muted">(Marhaura)</small></a>
-                        <a href="pincode.php?code=841101" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841101 <small class="text-muted">(Sonepur)</small></a>
-                        <a href="pincode.php?code=841219" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841219 <small class="text-muted">(Parsa)</small></a>
-                        <a href="pincode.php?code=841207" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841207 <small class="text-muted">(Dighwara)</small></a>
-                        <a href="pincode.php?code=841208" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841208 <small class="text-muted">(Ekma)</small></a>
-                        <a href="pincode.php?code=841403" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841403 <small class="text-muted">(Baniapur)</small></a>
-                        <a href="pincode.php?code=841417" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841417 <small class="text-muted">(Mashrakh)</small></a>
-                        <a href="pincode.php?code=841311" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841311 <small class="text-muted">(Garkha)</small></a>
+                        <span class="text-muted small fw-semibold me-1">Popular PINs:</span>
+                        <a href="pincode.php?code=841301" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841301 (Chapra)</a>
+                        <a href="pincode.php?code=841101" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841101 (Sonepur)</a>
+                        <a href="pincode.php?code=841418" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841418 (Marhaura)</a>
+                        <a href="pincode.php?code=841208" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841208 (Ekma)</a>
+                        <a href="pincode.php?code=841417" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841417 (Mashrakh)</a>
                     </div>
                 </div>
 
@@ -500,12 +481,6 @@ if (empty($top_categories)) {
                     <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
                         <a href="add-contact" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm">
                             <i class="bi bi-plus-circle me-1"></i> Add Free Listing
-                        </a>
-                        <a href="registration-form.pdf" target="_blank" rel="noopener" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold">
-                            <i class="bi bi-file-earmark-pdf me-1"></i> Registration Form (PDF)
-                        </a>
-                        <a href="registration-help" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold">
-                            <i class="bi bi-question-circle me-1"></i> Registration Help
                         </a>
                         <a href="dashboard" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold">
                             <i class="bi bi-shield-check me-1"></i> Claim Business

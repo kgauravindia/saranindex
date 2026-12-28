@@ -87,57 +87,56 @@ if ($block) {
             </div>
 
             <nav aria-label="breadcrumb" class="d-flex justify-content-center mb-3">
-                <ol class="breadcrumb bg-white bg-opacity-10 px-3 py-1.5 rounded-pill mb-0 small border border-white border-opacity-10">
+                <ol class="breadcrumb bg-white bg-opacity-10 px-3 py-1 rounded-pill mb-0 small border border-white border-opacity-10">
                     <li class="breadcrumb-item"><a href="<?php echo BASE_URL; ?>hindi/" class="text-white-50 text-decoration-none">होम</a></li>
                     <li class="breadcrumb-item"><a href="blocks" class="text-white-50 text-decoration-none">प्रखंड</a></li>
                     <li class="breadcrumb-item active text-warning fw-semibold" aria-current="page"><?php echo sanitizeInput($bTitle); ?></li>
                 </ol>
             </nav>
 
-            <h1 class="display-4 fw-bolder font-heading text-white mb-2 tracking-tight">
+            <h1 class="display-4 fw-bolder font-heading text-white mb-2">
                 <?php echo sanitizeInput($bTitle); ?> प्रखंड
                 <?php if (!empty($bEnTitle)): ?>
                     <span class="text-white-50 fs-3 ms-1">(<?php echo sanitizeInput($bEnTitle); ?> Block)</span>
                 <?php endif; ?>
             </h1>
 
-            <p class="lead text-white-50 font-heading fw-semibold mb-4 fs-4" style="color: #cbd5e1 !important;">
+            <p class="lead text-white-50 font-heading fw-semibold mb-4 fs-5" style="color: #cbd5e1 !important;">
                 पिन कोड: <?php echo sanitizeInput($block['pincode']); ?> • <?php echo count($panchayats); ?> ग्राम पंचायतें • कुल जनसंख्या: <?php echo number_format($popTotal); ?>
             </p>
 
             <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
-                <a href="#gramPanchayatsSection" class="btn btn-warning text-dark fw-bold rounded-pill px-4 py-2.5 shadow-sm hover-lift">
-                    <i class="bi bi-building-check me-1.5"></i> सभी <?php echo count($panchayats); ?> पंचायतें देखें
+                <a href="#gramPanchayatsSection" class="btn btn-warning text-dark fw-semibold rounded-pill px-4 py-2 shadow-sm hover-lift">
+                    <i class="bi bi-building-check me-1"></i> सभी <?php echo count($panchayats); ?> पंचायतें देखें
                 </a>
-                <a href="../search.php?block=<?php echo sanitizeInput($block['slug']); ?>" class="btn btn-outline-light rounded-pill px-4 py-2.5 fw-bold hover-lift">
-                    <i class="bi bi-search me-1.5"></i> निर्देशिका देखें
+                <a href="../search.php?block=<?php echo sanitizeInput($block['slug']); ?>" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold hover-lift">
+                    <i class="bi bi-search me-1"></i> निर्देशिका देखें
                 </a>
-                <a href="villages?block=<?php echo urlencode($block['name']); ?>" class="btn btn-light text-primary rounded-pill px-4 py-2.5 fw-bold shadow-sm hover-lift">
-                    <i class="bi bi-houses-fill me-1.5"></i> गाँव देखें
+                <a href="villages?block=<?php echo urlencode($block['name']); ?>" class="btn btn-light text-primary rounded-pill px-4 py-2 fw-semibold shadow-sm hover-lift">
+                    <i class="bi bi-houses-fill me-1"></i> गाँव देखें
                 </a>
             </div>
         </div>
     </section>
 
-    <div class="container py-5">
+    <div class="container py-4 py-md-5">
         <!-- Top Demographic Summary Cards -->
-        <div class="row g-4 mb-5">
+        <div class="row g-3 g-md-4 mb-5">
             <div class="col-6 col-lg-3">
-                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 hover-lift position-relative overflow-hidden">
-                    <div class="position-absolute top-0 end-0 p-3 opacity-10 text-primary fs-1"><i class="bi bi-people-fill"></i></div>
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
-                            <i class="bi bi-people-fill fs-4"></i>
+                <div class="card border shadow-sm rounded-4 p-3 p-md-4 bg-white h-100 hover-lift">
+                    <div class="d-flex align-items-center gap-2 gap-md-3 mb-3">
+                        <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 44px; height: 44px;">
+                            <i class="bi bi-people-fill fs-5"></i>
                         </div>
-                        <div>
-                            <div class="text-muted small fw-semibold uppercase tracking-wider">कुल जनसंख्या</div>
-                            <div class="fw-bolder fs-3 text-dark lh-sm"><?php echo number_format($popTotal); ?></div>
+                        <div class="min-w-0">
+                            <div class="text-muted small fw-semibold">कुल जनसंख्या</div>
+                            <div class="fw-bolder fs-4 text-dark lh-sm"><?php echo number_format($popTotal); ?></div>
                         </div>
                     </div>
                     <div class="progress rounded-pill bg-light" style="height: 6px;">
                         <div class="progress-bar bg-primary rounded-pill" role="progressbar" style="width: 100%"></div>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center mt-2 small text-muted">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mt-2 small text-muted">
                         <span>पुरुष: <strong><?php echo number_format($popMale); ?></strong></span>
                         <span>महिला: <strong><?php echo number_format($popFemale); ?></strong></span>
                     </div>
@@ -145,41 +144,39 @@ if ($block) {
             </div>
 
             <div class="col-6 col-lg-3">
-                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 hover-lift position-relative overflow-hidden">
-                    <div class="position-absolute top-0 end-0 p-3 opacity-10 text-success fs-1"><i class="bi bi-building-check"></i></div>
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
-                            <i class="bi bi-building-check fs-4"></i>
+                <div class="card border shadow-sm rounded-4 p-3 p-md-4 bg-white h-100 hover-lift">
+                    <div class="d-flex align-items-center gap-2 gap-md-3 mb-3">
+                        <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 44px; height: 44px;">
+                            <i class="bi bi-building-check fs-5"></i>
                         </div>
-                        <div>
-                            <div class="text-muted small fw-semibold uppercase tracking-wider">ग्राम पंचायतें</div>
-                            <div class="fw-bolder fs-3 text-dark lh-sm"><?php echo count($panchayats); ?></div>
+                        <div class="min-w-0">
+                            <div class="text-muted small fw-semibold">ग्राम पंचायतें</div>
+                            <div class="fw-bolder fs-4 text-dark lh-sm"><?php echo count($panchayats); ?></div>
                         </div>
                     </div>
                     <div class="progress rounded-pill bg-light" style="height: 6px;">
-                        <div class="progress-bar bg-success rounded-pill" role="progressbar" style="width: 100%"></div>
+                        <div class="progress-bar bg-primary rounded-pill" role="progressbar" style="width: 100%"></div>
                     </div>
-                    <div class="mt-2 small text-muted d-flex align-items-center justify-content-between">
+                    <div class="mt-2 small text-muted d-flex flex-wrap align-items-center justify-content-between gap-1">
                         <span>परिवार: <strong><?php echo number_format($households); ?></strong></span>
-                        <a href="#gramPanchayatsSection" class="text-success fw-bold text-decoration-none">पंचायतें <i class="bi bi-arrow-down"></i></a>
+                        <a href="#gramPanchayatsSection" class="text-primary fw-semibold text-decoration-none">पंचायतें <i class="bi bi-arrow-down"></i></a>
                     </div>
                 </div>
             </div>
 
             <div class="col-6 col-lg-3">
-                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 hover-lift position-relative overflow-hidden">
-                    <div class="position-absolute top-0 end-0 p-3 opacity-10 text-info fs-1"><i class="bi bi-journal-bookmark-fill"></i></div>
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="rounded-circle bg-info-subtle text-info d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
-                            <i class="bi bi-journal-bookmark-fill fs-4"></i>
+                <div class="card border shadow-sm rounded-4 p-3 p-md-4 bg-white h-100 hover-lift">
+                    <div class="d-flex align-items-center gap-2 gap-md-3 mb-3">
+                        <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 44px; height: 44px;">
+                            <i class="bi bi-journal-bookmark-fill fs-5"></i>
                         </div>
-                        <div>
-                            <div class="text-muted small fw-semibold uppercase tracking-wider">साक्षरता दर</div>
-                            <div class="fw-bolder fs-3 text-dark lh-sm"><?php echo $litRate; ?>%</div>
+                        <div class="min-w-0">
+                            <div class="text-muted small fw-semibold">साक्षरता दर</div>
+                            <div class="fw-bolder fs-4 text-dark lh-sm"><?php echo $litRate; ?>%</div>
                         </div>
                     </div>
                     <div class="progress rounded-pill bg-light" style="height: 6px;">
-                        <div class="progress-bar bg-info rounded-pill" role="progressbar" style="width: <?php echo min(100, $litRate); ?>%"></div>
+                        <div class="progress-bar bg-primary rounded-pill" role="progressbar" style="width: <?php echo min(100, $litRate); ?>%"></div>
                     </div>
                     <div class="mt-2 small text-muted">
                         कुल साक्षर: <strong><?php echo number_format($litTotal); ?></strong>
@@ -188,14 +185,13 @@ if ($block) {
             </div>
 
             <div class="col-6 col-lg-3">
-                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 hover-lift position-relative overflow-hidden">
-                    <div class="position-absolute top-0 end-0 p-3 opacity-10 text-warning fs-1"><i class="bi bi-pie-chart-fill"></i></div>
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="rounded-circle bg-warning-subtle text-warning-emphasis d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
-                            <i class="bi bi-pie-chart-fill fs-4"></i>
+                <div class="card border shadow-sm rounded-4 p-3 p-md-4 bg-white h-100 hover-lift">
+                    <div class="d-flex align-items-center gap-2 gap-md-3 mb-3">
+                        <div class="rounded-circle bg-warning-subtle text-warning-emphasis d-flex align-items-center justify-content-center flex-shrink-0" style="width: 44px; height: 44px;">
+                            <i class="bi bi-pie-chart-fill fs-5"></i>
                         </div>
-                        <div>
-                            <div class="text-muted small fw-semibold uppercase tracking-wider">ग्रामीण / शहरी</div>
+                        <div class="min-w-0">
+                            <div class="text-muted small fw-semibold">ग्रामीण / शहरी</div>
                             <div class="fw-bolder fs-5 text-dark lh-sm"><?php echo $ruralPct; ?>% / <?php echo $urbanPct; ?>%</div>
                         </div>
                     </div>
@@ -203,7 +199,7 @@ if ($block) {
                         <div class="bg-primary" style="width: <?php echo $ruralPct; ?>%"></div>
                         <div class="bg-warning" style="width: <?php echo $urbanPct; ?>%"></div>
                     </div>
-                    <div class="mt-2 small text-muted d-flex justify-content-between">
+                    <div class="mt-2 small text-muted d-flex flex-wrap justify-content-between gap-1">
                         <span>ग्रामीण: <strong><?php echo number_format($popRural); ?></strong></span>
                         <span>शहरी: <strong><?php echo number_format($popUrban); ?></strong></span>
                     </div>
@@ -216,15 +212,12 @@ if ($block) {
             <div class="mb-5">
                 <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
                     <div>
-                        <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-1.5 rounded-pill uppercase tracking-wider small">
-                            प्रखंड प्रशासन एवं पंचायती राज
-                        </span>
-                        <h3 class="fw-bold font-heading text-dark mt-2 mb-0 fs-3">
+                        <h3 class="fw-bold font-heading text-dark mb-1 fs-3">
                             पंचायत समिति नेतृत्व: प्रमुख एवं उप प्रमुख
                         </h3>
                         <p class="text-muted small mb-0"><?php echo sanitizeInput($bTitle); ?> प्रखंड के निर्वाचित पंचायत समिति नेतृत्व (कार्यकाल: 2021 - 2026)।</p>
                     </div>
-                    <span class="badge bg-primary text-white fw-bold px-3 py-2 rounded-pill shadow-sm">
+                    <span class="badge bg-primary text-white fw-semibold px-3 py-2 rounded-pill shadow-sm">
                         <i class="bi bi-shield-check me-1"></i>कार्यकाल: 2021 - 2026
                     </span>
                 </div>
@@ -332,21 +325,21 @@ if ($block) {
                         $upMob = preg_replace('/[^0-9]/', '', $upPramukh['mobile'] ?? '');
                     ?>
                         <div class="col-lg-6">
-                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden bg-white hover-lift transition-all">
-                                <div class="p-4 border-bottom bg-info-subtle bg-opacity-25 d-flex align-items-center justify-content-between">
+                            <div class="card h-100 border shadow-sm rounded-4 overflow-hidden bg-white hover-lift transition-all">
+                                <div class="p-4 border-bottom bg-light d-flex align-items-center justify-content-between gap-2 flex-wrap">
                                     <div class="d-flex align-items-center gap-3">
-                                        <div class="rounded-circle bg-info text-dark p-3 d-flex align-items-center justify-content-center shadow-sm" style="width: 52px; height: 52px;">
+                                        <div class="rounded-circle bg-primary text-white p-3 d-flex align-items-center justify-content-center shadow-sm" style="width: 52px; height: 52px;">
                                             <i class="bi bi-person-check-fill fs-3"></i>
                                         </div>
                                         <div>
-                                            <div class="d-flex align-items-center gap-1.5 flex-wrap">
-                                                <span class="badge bg-info text-dark fw-semibold rounded-pill px-2.5 py-1 small">प्रखंड उप प्रमुख (Up Pramukh)</span>
-                                                <span class="badge bg-dark text-white fw-semibold rounded-pill px-2 py-0.5" style="font-size: 0.72rem;">2021 - 2026</span>
+                                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                                <span class="badge bg-primary text-white fw-semibold rounded-pill px-2 py-1 small">प्रखंड उप प्रमुख (Up Pramukh)</span>
+                                                <span class="badge bg-dark text-white fw-semibold rounded-pill px-2 py-1" style="font-size: 0.72rem;">2021 - 2026</span>
                                             </div>
                                             <h4 class="fw-bold font-heading text-dark mb-0 mt-1"><?php echo sanitizeInput($upName); ?></h4>
                                         </div>
                                     </div>
-                                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 fw-bold small">
+                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 fw-bold small">
                                         <i class="bi bi-patch-check-fill me-1"></i>निर्वाचित
                                     </span>
                                 </div>
@@ -389,11 +382,11 @@ if ($block) {
                                     <?php if (!empty($upMob)): ?>
                                         <?php if ($isLoggedIn): ?>
                                             <div class="d-flex gap-2">
-                                                <a href="tel:<?php echo $upMob; ?>" class="btn btn-info text-dark rounded-pill px-3 py-2 flex-grow-1 fw-semibold btn-sm shadow-xs">
+                                                <a href="tel:<?php echo $upMob; ?>" class="btn btn-primary rounded-pill px-3 py-2 flex-grow-1 fw-semibold btn-sm shadow-sm">
                                                     <i class="bi bi-telephone-fill me-1"></i> कॉल करें <?php echo $upMob; ?>
                                                 </a>
                                                 <?php if (!empty($upPramukh['whatsapp'])): ?>
-                                                    <a href="https://wa.me/91<?php echo preg_replace('/[^0-9]/', '', $upPramukh['whatsapp']); ?>" target="_blank" rel="noopener" class="btn btn-outline-success rounded-pill px-3 py-2 fw-semibold btn-sm">
+                                                    <a href="https://wa.me/91<?php echo preg_replace('/[^0-9]/', '', $upPramukh['whatsapp']); ?>" target="_blank" rel="noopener" class="btn btn-outline-primary rounded-pill px-3 py-2 fw-semibold btn-sm">
                                                         <i class="bi bi-whatsapp me-1"></i> व्हाट्सएप
                                                     </a>
                                                 <?php endif; ?>
@@ -647,10 +640,10 @@ $blocks = getBlocks();
                         </div>
 
                         <div class="d-flex align-items-center justify-content-between pt-3 border-top mt-auto gap-2">
-                            <a href="block/<?php echo urlencode($blk['slug']); ?>#gramPanchayatsSection" class="btn btn-sm btn-outline-primary rounded-pill fw-semibold px-3 py-1.5">
+                            <a href="block/<?php echo urlencode($blk['slug']); ?>#gramPanchayatsSection" class="btn btn-sm btn-outline-primary rounded-pill fw-semibold px-3 py-2 flex-fill">
                                 पंचायतें (<?php echo $blk['total_panchayats']; ?>)
                             </a>
-                            <a href="block/<?php echo urlencode($blk['slug']); ?>" class="btn btn-sm btn-primary rounded-pill fw-semibold px-3 py-1.5 shadow-sm">
+                            <a href="block/<?php echo urlencode($blk['slug']); ?>" class="btn btn-sm btn-primary rounded-pill fw-semibold px-3 py-2 flex-fill shadow-sm">
                                 प्रखंड देखें <i class="bi bi-chevron-right ms-1"></i>
                             </a>
                         </div>

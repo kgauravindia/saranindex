@@ -1254,6 +1254,63 @@ footer a {
     }
 }
 
+/* Header Categories Mega Menu */
+.mega-dropdown-menu {
+    width: min(1060px, 94vw);
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    margin-top: 8px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.18) !important;
+    overflow: hidden;
+}
+.mega-cat-list {
+    max-height: 410px;
+    overflow-y: auto;
+    border-right: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+.mega-cat-btn {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-left: 3px solid transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.mega-cat-btn:hover,
+.mega-cat-btn.active {
+    background: #ffffff;
+    color: #1e40af;
+    border-left-color: #1e40af;
+}
+.mega-sub-grid {
+    max-height: 410px;
+    overflow-y: auto;
+}
+.mega-sub-link {
+    display: block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    color: #334155;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.mega-sub-link:hover {
+    background: #eff6ff;
+    color: #1e40af;
+}
+
 
 
 

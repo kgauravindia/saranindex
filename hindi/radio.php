@@ -85,39 +85,27 @@ require_once __DIR__ . '/includes/header.php';
             <span class="small fw-semibold text-muted"><i class="bi bi-geo-alt-fill text-danger me-1"></i>छपरा, सारण जिला, बिहार</span>
         </div>
         <div class="card-body p-4">
-            <div class="row align-items-center g-4">
-                <div class="col-lg-7">
-                    <h2 class="h4 fw-bold font-heading text-dark mb-2">
-                        <a href="radio/mayur" class="text-dark text-decoration-none"><i class="bi bi-mic-fill text-warning me-2"></i>रेडियो मयूर 90.8 FM – छपरा (सारण)</a>
-                    </h2>
-                    <p class="text-secondary small mb-3">
-                        छपरा से प्रसारित सारण जिले का लोकप्रिय सामुदायिक FM रेडियो स्टेशन — स्थानीय समाचार, भोजपुरी संस्कृति, शिक्षा, स्वास्थ्य जागरूकता और जन-भागीदारी कार्यक्रम।
-                    </p>
-                    <div class="d-flex flex-wrap gap-2">
-                        <a href="radio/mayur" class="btn btn-dark rounded-pill px-3.5 py-2 fw-bold btn-sm">
-                            <i class="bi bi-broadcast me-1"></i> चैनल पेज
-                        </a>
-                        <a href="https://play.google.com/store/apps/details?id=com.sandhyatech.radiomayur&hl=en_IN" target="_blank" rel="noopener nofollow" class="btn btn-success rounded-pill px-3.5 py-2 fw-bold btn-sm">
-                            <i class="bi bi-google-play me-1"></i> एंड्रॉइड ऐप (Play Store)
-                        </a>
-                        <a href="https://www.youtube.com/c/RadioMayur908FMChapraBihar" target="_blank" rel="noopener nofollow" class="btn btn-danger rounded-pill px-3.5 py-2 fw-bold btn-sm">
-                            <i class="bi bi-youtube me-1"></i> यूट्यूब चैनल
-                        </a>
-                        <a href="https://www.facebook.com/radiomayur/" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary rounded-pill px-3.5 py-2 fw-bold btn-sm">
-                            <i class="bi bi-facebook me-1"></i> फेसबुक पेज
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-5">
-                    <div class="p-3 bg-light rounded-4 border small">
-                        <div class="fw-bold text-dark mb-2"><i class="bi bi-info-circle-fill text-primary me-1"></i> स्टेशन विवरण</div>
-                        <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">फ़्रीक्वेंसी</span><strong class="text-dark">90.8 FM</strong></div>
-                        <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">स्थान</span><strong class="text-dark">छपरा, सारण</strong></div>
-                        <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">भाषा</span><strong class="text-dark">हिंदी व भोजपुरी</strong></div>
-                        <div class="d-flex justify-content-between pt-1"><span class="text-muted">श्रेणी</span><strong class="text-dark">सामुदायिक रेडियो</strong></div>
-                    </div>
-                </div>
+            <h2 class="h4 fw-bold font-heading text-dark mb-2">
+                <a href="radio/mayur" class="text-dark text-decoration-none"><i class="bi bi-mic-fill text-warning me-2"></i>रेडियो मयूर 90.8 FM – छपरा (सारण)</a>
+            </h2>
+            <p class="text-secondary small mb-3">
+                छपरा से प्रसारित सारण जिले का सामुदायिक FM रेडियो स्टेशन — स्थानीय समाचार, भोजपुरी संस्कृति, शिक्षा और जन-भागीदारी कार्यक्रम।
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="radio/mayur" class="btn btn-dark rounded-pill px-3 py-2 fw-semibold btn-sm">
+                    <i class="bi bi-broadcast me-1"></i> चैनल पेज
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.sandhyatech.radiomayur&hl=en_IN" target="_blank" rel="noopener nofollow" class="btn btn-primary rounded-pill px-3 py-2 fw-semibold btn-sm">
+                    <i class="bi bi-google-play me-1"></i> एंड्रॉइड ऐप
+                </a>
+                <a href="https://www.youtube.com/c/RadioMayur908FMChapraBihar" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary rounded-pill px-3 py-2 fw-semibold btn-sm">
+                    <i class="bi bi-youtube me-1"></i> यूट्यूब
+                </a>
+                <a href="https://www.facebook.com/radiomayur/" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary rounded-pill px-3 py-2 fw-semibold btn-sm">
+                    <i class="bi bi-facebook me-1"></i> फेसबुक
+                </a>
             </div>
+        </div>
         </div>
     </div>
 

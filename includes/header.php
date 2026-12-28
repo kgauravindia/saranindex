@@ -122,10 +122,70 @@ $meta_description = $meta_description ?? 'Saran Index is the digital directory o
         </button>
 
         <div class="collapse navbar-collapse d-none d-lg-flex" id="mainNavbar">
+            <?php $headerMegaCategories = function_exists('getHeaderCategoriesWithSubcategories') ? getHeaderCategoriesWithSubcategories() : []; ?>
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-semibold">
                 <li class="nav-item">
                     <a class="nav-link text-dark px-3" href="./"><i class="bi bi-house-door me-1"></i>Home</a>
                 </li>
+                <?php if (!empty($headerMegaCategories)): ?>
+                <li class="nav-item dropdown position-static">
+                    <a class="nav-link dropdown-toggle text-dark px-3" href="categories" id="headerCatMegaToggle" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                        <i class="bi bi-grid me-1"></i>Categories
+                    </a>
+                    <div class="dropdown-menu mega-dropdown-menu p-0" aria-labelledby="headerCatMegaToggle">
+                        <div class="p-3 border-bottom bg-light d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <div class="input-group input-group-sm" style="max-width: 340px;">
+                                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                                <input type="text" class="form-control border-start-0" id="megaMenuSearchInput" placeholder="Search all categories & subcategories...">
+                            </div>
+                            <a href="categories" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
+                                View All <?php echo count($headerMegaCategories); ?> Categories <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                        <div class="row g-0">
+                            <div class="col-4 mega-cat-list py-2" id="megaCatList">
+                                <?php foreach ($headerMegaCategories as $idx => $mc): ?>
+                                    <button type="button"
+                                            class="mega-cat-btn <?php echo $idx === 0 ? 'active' : ''; ?>"
+                                            data-cat-pane="megaPane-<?php echo (int)$mc['id']; ?>">
+                                        <span class="text-truncate"><i class="bi <?php echo sanitizeInput($mc['icon'] ?: 'bi-folder2'); ?> text-primary me-2"></i><?php echo sanitizeInput($mc['name']); ?></span>
+                                        <span class="badge bg-light text-secondary border rounded-pill"><?php echo count($mc['subcategories']); ?></span>
+                                    </button>
+                                <?php endforeach; ?>
+                            </div>
+                            <div class="col-8 mega-sub-grid p-3 bg-white">
+                                <div id="megaSearchResultsPane" class="d-none">
+                                    <div class="fw-bold text-dark small mb-2 pb-2 border-bottom">Matching Subcategories</div>
+                                    <div class="row g-1" id="megaSearchResultsGrid"></div>
+                                </div>
+                                <?php foreach ($headerMegaCategories as $idx => $mc): ?>
+                                    <div class="mega-cat-pane <?php echo $idx === 0 ? '' : 'd-none'; ?>" id="megaPane-<?php echo (int)$mc['id']; ?>">
+                                        <div class="d-flex align-items-center justify-content-between mb-2 pb-2 border-bottom">
+                                            <a href="<?php echo getCategoryUrl($mc['slug']); ?>" class="fw-bold text-dark text-decoration-none">
+                                                <i class="bi <?php echo sanitizeInput($mc['icon'] ?: 'bi-folder2'); ?> text-primary me-1"></i><?php echo sanitizeInput($mc['name']); ?>
+                                            </a>
+                                            <a href="<?php echo getCategoryUrl($mc['slug']); ?>" class="small text-primary fw-semibold text-decoration-none">
+                                                View All <i class="bi bi-chevron-right"></i>
+                                            </a>
+                                        </div>
+                                        <div class="row g-1">
+                                            <?php foreach ($mc['subcategories'] as $msub): ?>
+                                                <div class="col-md-4">
+                                                    <a href="<?php echo getCategoryUrl($mc['slug'], $msub['slug']); ?>"
+                                                       class="mega-sub-link text-truncate"
+                                                       data-sub-label="<?php echo htmlspecialchars(strtolower($msub['name'] . ' ' . ($msub['hindi_name'] ?? '') . ' ' . $mc['name']), ENT_QUOTES); ?>">
+                                                        <?php echo sanitizeInput($msub['name']); ?>
+                                                    </a>
+                                                </div>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <?php endif; ?>
                 <li class="nav-item">
                     <a class="nav-link text-dark px-3" href="blocks"><i class="bi bi-geo-alt me-1"></i>Blocks</a>
                 </li>
@@ -209,10 +269,42 @@ $meta_description = $meta_description ?? 'Saran Index is the digital directory o
     </div>
     <div class="offcanvas-body d-flex flex-column gap-2 p-3">
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="./"><i class="bi bi-house-door text-primary me-2"></i>Home</a>
+        <?php if (!empty($headerMegaCategories)): ?>
+        <button class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3 d-flex align-items-center justify-content-between" type="button" data-bs-toggle="collapse" data-bs-target="#mobileCatsCollapse" aria-expanded="false">
+            <span><i class="bi bi-grid text-primary me-2"></i>Categories (<?php echo count($headerMegaCategories); ?>)</span>
+            <i class="bi bi-chevron-down small"></i>
+        </button>
+        <div class="collapse" id="mobileCatsCollapse">
+            <div class="border rounded-3 p-2 bg-light d-flex flex-column gap-1" style="max-height: 280px; overflow-y: auto;">
+                <?php foreach ($headerMegaCategories as $mc): ?>
+                    <div class="border-bottom pb-1">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <a href="<?php echo getCategoryUrl($mc['slug']); ?>" class="small fw-bold text-dark text-decoration-none py-1 px-1 text-truncate">
+                                <i class="bi <?php echo sanitizeInput($mc['icon'] ?: 'bi-folder2'); ?> text-primary me-1"></i><?php echo sanitizeInput($mc['name']); ?>
+                            </a>
+                            <?php if (!empty($mc['subcategories'])): ?>
+                            <button class="btn btn-sm btn-link text-secondary p-0 px-1" type="button" data-bs-toggle="collapse" data-bs-target="#mobSub-<?php echo (int)$mc['id']; ?>" aria-label="Toggle subcategories">
+                                <i class="bi bi-plus-lg small"></i>
+                            </button>
+                            <?php endif; ?>
+                        </div>
+                        <?php if (!empty($mc['subcategories'])): ?>
+                        <div class="collapse ps-3" id="mobSub-<?php echo (int)$mc['id']; ?>">
+                            <?php foreach ($mc['subcategories'] as $msub): ?>
+                                <a href="<?php echo getCategoryUrl($mc['slug'], $msub['slug']); ?>" class="d-block small text-secondary text-decoration-none py-1 text-truncate">
+                                    • <?php echo sanitizeInput($msub['name']); ?>
+                                </a>
+                            <?php endforeach; ?>
+                        </div>
+                        <?php endif; ?>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+        <?php endif; ?>
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="blocks"><i class="bi bi-geo-alt text-primary me-2"></i>Blocks</a>
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="village"><i class="bi bi-houses text-primary me-2"></i>Villages</a>
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="railway-stations"><i class="bi bi-signpost-split text-primary me-2"></i>Railway Stations</a>
-        <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="trains"><i class="bi bi-train-front text-primary me-2"></i>Trains</a>
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="radio"><i class="bi bi-broadcast text-warning me-2"></i>Local Radio</a>
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="in-media"><i class="bi bi-newspaper text-info me-2"></i>In Media</a>
         <hr class="my-2">
@@ -234,3 +326,52 @@ $meta_description = $meta_description ?? 'Saran Index is the digital directory o
         </a>
     </div>
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const btns = document.querySelectorAll('#megaCatList .mega-cat-btn');
+    const panes = document.querySelectorAll('.mega-cat-pane');
+    const searchInput = document.getElementById('megaMenuSearchInput');
+    const searchPane = document.getElementById('megaSearchResultsPane');
+    const searchGrid = document.getElementById('megaSearchResultsGrid');
+
+    function activatePane(paneId, btn) {
+        if (searchInput && searchInput.value.trim() !== '') return;
+        btns.forEach(b => b.classList.remove('active'));
+        panes.forEach(p => p.classList.add('d-none'));
+        if (btn) btn.classList.add('active');
+        const target = document.getElementById(paneId);
+        if (target) target.classList.remove('d-none');
+    }
+
+    btns.forEach(btn => {
+        btn.addEventListener('mouseenter', () => activatePane(btn.getAttribute('data-cat-pane'), btn));
+        btn.addEventListener('click', () => {
+            if (searchInput) {
+                searchInput.value = '';
+                if (searchPane) searchPane.classList.add('d-none');
+            }
+            activatePane(btn.getAttribute('data-cat-pane'), btn);
+        });
+    });
+
+    if (searchInput && searchPane && searchGrid) {
+        const allSubLinks = Array.from(document.querySelectorAll('.mega-cat-pane .mega-sub-link'));
+        searchInput.addEventListener('input', function () {
+            const q = this.value.trim().toLowerCase();
+            if (!q) {
+                searchPane.classList.add('d-none');
+                searchGrid.innerHTML = '';
+                const activeBtn = document.querySelector('#megaCatList .mega-cat-btn.active') || btns[0];
+                if (activeBtn) activatePane(activeBtn.getAttribute('data-cat-pane'), activeBtn);
+                return;
+            }
+            panes.forEach(p => p.classList.add('d-none'));
+            searchPane.classList.remove('d-none');
+            const matches = allSubLinks.filter(a => (a.getAttribute('data-sub-label') || '').includes(q)).slice(0, 60);
+            searchGrid.innerHTML = matches.length
+                ? matches.map(a => `<div class="col-md-4"><a href="${a.getAttribute('href')}" class="mega-sub-link text-truncate">${a.textContent}</a></div>`).join('')
+                : '<div class="col-12 small text-muted py-2">No matching subcategories found.</div>';
+        });
+    }
+});
+</script>

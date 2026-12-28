@@ -118,9 +118,6 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
                     <a href="electricity" class="footer-link">
                         <i class="bi bi-lightning-charge-fill text-warning me-1"></i> Electricity (NBPDCL)
                     </a>
-                    <a href="sonpur-mela" class="footer-link">
-                        <i class="bi bi-fire text-warning me-1"></i> Sonpur Mela
-                    </a>
                     <a href="pricing" class="footer-link">
                         <i class="bi bi-star-fill text-warning me-1"></i> Verified Plans
                     </a>
@@ -132,7 +129,6 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
                 <h6 class="footer-heading">Quick Links</h6>
                 <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
                     <li><a href="./" class="footer-link"><i class="bi bi-chevron-right text-warning"></i> Home Page</a></li>
-                    <li><a href="sonpur-mela" class="footer-link"><i class="bi bi-fire text-warning"></i> Sonpur Mela</a></li>
                     <li><a href="today" class="footer-link"><i class="bi bi-calendar2-day-fill text-warning"></i> Today in Saran</a></li>
                     <li><a href="search-names" class="footer-link"><i class="bi bi-chevron-right text-warning"></i> People Directory</a></li>
                     <li><a href="blocks" class="footer-link"><i class="bi bi-chevron-right text-warning"></i> All 20 Blocks</a></li>
@@ -190,79 +186,6 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
                     <a href="<?php echo $social_wa; ?>" target="_blank" class="btn btn-sm btn-primary rounded-pill px-3 py-2 w-100 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2 mt-1">
                         <i class="bi bi-whatsapp fs-6"></i> Official WhatsApp Channel
                     </a>
-                    <div class="mt-3 text-center">
-                        <span class="badge bg-warning-subtle text-warning border border-warning border-opacity-50 rounded-pill fw-semibold px-3 py-1.5" style="font-size: 0.78rem;">
-                            <i class="bi bi-shield-check me-1"></i> Private Directory Portal
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Business by Block Tag Cloud Section -->
-        <div class="row pt-4 mt-4 border-top border-secondary">
-            <div class="col-12">
-                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-                    <h6 class="footer-heading mb-0">
-                        <i class="bi bi-geo-alt-fill me-1"></i>Business Directories by Block (All 20 Saran Blocks)
-                    </h6>
-                    <a href="blocks" class="small text-warning text-decoration-none hover-white"><i class="bi bi-grid-fill me-1"></i>View Block Directory</a>
-                </div>
-                <div class="d-flex flex-wrap gap-1.5 text-white-50 small">
-                    <?php 
-                    if (!function_exists('getBlocks')) {
-                        @include_once __DIR__ . '/functions.php';
-                    }
-                    $footer_blocks = function_exists('getBlocks') ? getBlocks() : [];
-                    if (!empty($footer_blocks)):
-                        foreach ($footer_blocks as $fblk):
-                            $bName = preg_replace('/\s+Sadar$/i', '', $fblk['block_name'] ?? $fblk['name'] ?? '');
-                    ?>
-                        <a href="search.php?q=&category=&block=<?php echo urlencode($fblk['slug']); ?>" class="block-pill-chip">
-                            <i class="bi bi-pin-map-fill text-warning"></i> Business in <?php echo sanitizeInput($bName); ?>
-                        </a>
-                    <?php 
-                        endforeach;
-                    else:
-                        $default_blocks = [
-                            'chapra-sadar' => 'Chapra', 'ekma' => 'Ekma', 'marhaura' => 'Marhaura',
-                            'sonpur' => 'Sonepur', 'garkha' => 'Garkha', 'parsa' => 'Parsa',
-                            'dighwara' => 'Dighwara', 'amanour' => 'Amanour', 'baniapur' => 'Baniapur',
-                            'taraiya' => 'Taraiya', 'isuapur' => 'Isuapur', 'lahladpur' => 'Lahladpur',
-                            'manjhi' => 'Manjhi', 'maker' => 'Maker', 'nagra' => 'Nagra',
-                            'mashrakh' => 'Mashrakh', 'panapur' => 'Panapur', 'rivilganj' => 'Revelganj'
-                        ];
-                        foreach ($default_blocks as $bslug => $bname):
-                    ?>
-                        <a href="search.php?q=&category=&block=<?php echo $bslug; ?>" class="block-pill-chip">
-                            <i class="bi bi-pin-map-fill text-warning"></i> Business in <?php echo $bname; ?>
-                        </a>
-                    <?php 
-                        endforeach;
-                    endif; 
-                    ?>
-                </div>
-            </div>
-        </div>
-
-        <!-- District Heritage, Rivers & Canal Knowledge Guides -->
-        <div class="row pt-3 mt-3 border-top border-secondary border-opacity-50">
-            <div class="col-12">
-                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2.5">
-                    <h6 class="footer-heading mb-0 text-white-50" style="font-size: 0.82rem; letter-spacing: 0.04em;">
-                        <i class="bi bi-compass-fill text-warning me-1"></i>Saran District Heritage, Geography & Canal Irrigation Guides
-                    </h6>
-                </div>
-                <div class="d-flex flex-wrap gap-2 text-white-50 small">
-                    <a href="history" class="block-pill-chip" title="History & Heritage of Saran District">
-                        <i class="bi bi-hourglass-split text-warning"></i> History & Heritage of Saran
-                    </a>
-                    <a href="river" class="block-pill-chip" title="Rivers of Saran (Ganga, Sarayu, Gandak)">
-                        <i class="bi bi-water text-info"></i> Rivers of Saran (Ganga, Sarayu, Gandak)
-                    </a>
-                    <a href="nahar" class="block-pill-chip" title="Canals & Irrigation Network (Gandak Project)">
-                        <i class="bi bi-bezier2 text-info"></i> Canals & Irrigation (Gandak Project)
-                    </a>
                 </div>
             </div>
         </div>
@@ -270,14 +193,9 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
         <!-- Bottom Copyright Bar -->
         <div class="d-flex flex-column flex-md-row align-items-center justify-content-between pt-4 mt-4 border-top border-secondary text-white-50 small gap-3">
             <p class="mb-0 text-center text-md-start">
-                &copy; <?php echo date('Y'); ?> <strong>Saran Index</strong>. All Rights Reserved. Designed & Maintained by 
+                &copy; <?php echo date('Y'); ?> <strong>Saran Index</strong>. All Rights Reserved. Maintained by 
                 <a href="http://offerplant.com" target="_blank" class="text-warning text-decoration-none fw-bold">OfferPlant Technologies Pvt. Ltd.</a>
             </p>
-            <div class="d-flex align-items-center gap-2">
-                <span class="badge bg-dark border border-secondary text-white-50 rounded-pill px-3 py-1.5">
-                    <i class="bi bi-heart-fill text-warning me-1"></i> Made for Saran District, Bihar
-                </span>
-            </div>
             <div class="d-flex gap-3">
                 <a href="privacy-policy" class="text-white-50 text-decoration-none footer-link">Privacy Policy</a>
                 <span>•</span>

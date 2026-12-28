@@ -93,91 +93,99 @@ $itemListSchema = [
 </div>
 
 <div class="container py-3 py-md-4">
-    <!-- Subcategories Section - Pure Hindi Badges -->
+    <!-- Subcategories Section - Minimized by default -->
     <?php if (!empty($subcategories)): ?>
-        <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 mb-4 bg-white">
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3 pb-2 border-bottom">
+        <div class="card border shadow-sm rounded-4 p-3 p-md-4 mb-3 bg-white">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                 <div class="d-flex align-items-center gap-2">
-                    <span class="fw-bold text-dark fs-6 text-uppercase" style="letter-spacing: 0.03em;">
+                    <span class="fw-bold text-dark fs-6">
                         <i class="bi bi-grid-3x3-gap-fill me-1 text-primary"></i><?php echo sanitizeInput($catHindiName); ?> में उप-श्रेणियां
                     </span>
                     <span class="badge bg-primary-subtle text-primary rounded-pill fw-semibold">कुल <?php echo count($subcategories); ?></span>
                 </div>
                 
-                <div class="d-flex align-items-center gap-2">
-                    <a href="<?php echo '../' . getCategoryUrl($selected_category['slug'], $sub_slug); ?>" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 fw-bold fs-7">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <button class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#catSubcategoriesCollapse" aria-expanded="false" aria-controls="catSubcategoriesCollapse">
+                        <i class="bi bi-chevron-down me-1"></i>उप-श्रेणियां देखें
+                    </button>
+                    <a href="<?php echo '../' . getCategoryUrl($selected_category['slug'], $sub_slug); ?>" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 fw-semibold">
                         <i class="bi bi-globe me-1"></i>English
                     </a>
                     <?php if ($selected_subcategory): ?>
-                        <a href="<?php echo getCategoryUrl($selected_category['slug']); ?>" class="badge bg-danger text-white text-decoration-none px-2.5 py-1.5 rounded-pill"><i class="bi bi-x-circle me-1"></i>फ़िल्टर हटाएं</a>
+                        <a href="<?php echo getCategoryUrl($selected_category['slug']); ?>" class="btn btn-sm btn-primary rounded-pill px-3 py-1 fw-semibold"><i class="bi bi-x-circle me-1"></i>फ़िल्टर हटाएं</a>
                     <?php endif; ?>
                 </div>
             </div>
 
-            <!-- Reset Filter Button -->
-            <div class="mb-3">
-                <a href="<?php echo getCategoryUrl($selected_category['slug']); ?>" class="btn btn-sm rounded-pill <?php echo empty($sub_slug) ? 'btn-primary shadow-xs' : 'btn-light border'; ?> px-3 py-1.5 fw-semibold me-2 mb-2">
-                    <i class="bi bi-collection me-1"></i>सभी <?php echo sanitizeInput($catHindiName); ?> सूचियां
-                </a>
+            <div class="collapse mt-3 pt-3 border-top" id="catSubcategoriesCollapse">
+                <!-- Reset Filter Button -->
+                <div class="mb-3">
+                    <a href="<?php echo getCategoryUrl($selected_category['slug']); ?>" class="btn btn-sm rounded-pill <?php echo empty($sub_slug) ? 'btn-primary' : 'btn-light border'; ?> px-3 py-1 fw-semibold me-2 mb-2">
+                        <i class="bi bi-collection me-1"></i>सभी <?php echo sanitizeInput($catHindiName); ?> सूचियां
+                    </a>
+                </div>
+
+                <!-- SECTION 1: Professionals & Skilled Workers (Pure Hindi) -->
+                <?php if (!empty($prof_subcategories)): ?>
+                    <div class="subcat-group mb-3">
+                        <div class="fw-bold text-primary small mb-2 d-flex align-items-center gap-2">
+                            <i class="bi bi-person-workspace text-primary"></i>
+                            <span>1. व्यवसायी व कार्यकर्ता</span>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <?php foreach ($prof_subcategories as $sub): 
+                                $hName = !empty($sub['hindi_name']) ? $sub['hindi_name'] : $sub['name'];
+                            ?>
+                                <a href="<?php echo getCategoryUrl($selected_category['slug'], $sub['slug']); ?>" 
+                                   class="badge rounded-pill <?php echo ($sub_slug === $sub['slug']) ? 'bg-primary text-white shadow-sm' : 'bg-light text-dark border hover-border-primary'; ?> px-3 py-2 text-decoration-none fw-medium transition-all">
+                                    <?php echo sanitizeInput($hName); ?>
+                                </a>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                <?php endif; ?>
+
+                <!-- SECTION 2: Businesses & Establishments (Pure Hindi) -->
+                <?php if (!empty($biz_subcategories)): ?>
+                    <div class="subcat-group">
+                        <div class="fw-bold text-dark small mb-2 d-flex align-items-center gap-2">
+                            <i class="bi bi-building-gear text-secondary"></i>
+                            <span>2. प्रतिष्ठान व संस्थान</span>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <?php foreach ($biz_subcategories as $sub): 
+                                $hName = !empty($sub['hindi_name']) ? $sub['hindi_name'] : $sub['name'];
+                            ?>
+                                <a href="<?php echo getCategoryUrl($selected_category['slug'], $sub['slug']); ?>" 
+                                   class="badge rounded-pill <?php echo ($sub_slug === $sub['slug']) ? 'bg-primary text-white shadow-sm' : 'bg-light text-dark border hover-border-primary'; ?> px-3 py-2 text-decoration-none fw-medium transition-all">
+                                    <?php echo sanitizeInput($hName); ?>
+                                </a>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                <?php endif; ?>
             </div>
-
-            <!-- SECTION 1: Professionals & Skilled Workers (Pure Hindi) -->
-            <?php if (!empty($prof_subcategories)): ?>
-                <div class="subcat-group mb-3">
-                    <div class="fw-bold text-primary small text-uppercase mb-2 d-flex align-items-center gap-1.5" style="letter-spacing: 0.04em;">
-                        <i class="bi bi-person-workspace text-primary"></i>
-                        <span>1. व्यवसायी व कार्यकर्ता</span>
-                    </div>
-                    <div class="d-flex flex-wrap gap-2">
-                        <?php foreach ($prof_subcategories as $sub): 
-                            $hName = !empty($sub['hindi_name']) ? $sub['hindi_name'] : $sub['name'];
-                        ?>
-                            <a href="<?php echo getCategoryUrl($selected_category['slug'], $sub['slug']); ?>" 
-                               class="badge rounded-pill <?php echo ($sub_slug === $sub['slug']) ? 'bg-primary text-white shadow-sm' : 'bg-light text-dark border hover-border-primary'; ?> px-3 py-2 text-decoration-none fw-medium transition-all">
-                                <?php echo sanitizeInput($hName); ?>
-                            </a>
-                        <?php endforeach; ?>
-                    </div>
-                </div>
-            <?php endif; ?>
-
-            <!-- SECTION 2: Businesses & Establishments (Pure Hindi) -->
-            <?php if (!empty($biz_subcategories)): ?>
-                <div class="subcat-group">
-                    <div class="fw-bold text-dark small text-uppercase mb-2 d-flex align-items-center gap-1.5" style="letter-spacing: 0.04em;">
-                        <i class="bi bi-building-gear text-secondary"></i>
-                        <span>2. प्रतिष्ठान व संस्थान</span>
-                    </div>
-                    <div class="d-flex flex-wrap gap-2">
-                        <?php foreach ($biz_subcategories as $sub): 
-                            $hName = !empty($sub['hindi_name']) ? $sub['hindi_name'] : $sub['name'];
-                        ?>
-                            <a href="<?php echo getCategoryUrl($selected_category['slug'], $sub['slug']); ?>" 
-                               class="badge rounded-pill <?php echo ($sub_slug === $sub['slug']) ? 'bg-primary text-white shadow-sm' : 'bg-light text-dark border hover-border-primary'; ?> px-3 py-2 text-decoration-none fw-medium transition-all">
-                                <?php echo sanitizeInput($hName); ?>
-                            </a>
-                        <?php endforeach; ?>
-                    </div>
-                </div>
-            <?php endif; ?>
         </div>
     <?php endif; ?>
 
-    <!-- Category Description Paragraph Card (Dynamic Database Synthesis - Hindi SEO) -->
+    <!-- Category Description Paragraph Card - Minimized by default -->
     <?php $catParagraphHindi = generateCategoryParagraph($selected_category, $subcategories, true); ?>
     <?php if (!empty($catParagraphHindi)): ?>
-        <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 mb-4 bg-light border-start border-primary border-4">
-            <div class="d-flex align-items-start gap-3">
-                <div class="bg-primary text-white rounded-circle p-2 d-none d-sm-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
-                    <i class="bi bi-info-circle-fill fs-5"></i>
-                </div>
-                <div>
-                    <h3 class="fw-bold text-dark fs-6 mb-1 font-heading">
+        <div class="card border shadow-sm rounded-4 p-3 p-md-4 mb-4 bg-light border-start border-primary border-4">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-info-circle-fill text-primary fs-5"></i>
+                    <h3 class="fw-bold text-dark fs-6 mb-0 font-heading">
                         सारण जिले में <?php echo sanitizeInput($catHindiName); ?> के बारे में
                     </h3>
-                    <div class="text-secondary small mb-0" style="line-height: 1.6;">
-                        <?php echo $catParagraphHindi; ?>
-                    </div>
+                </div>
+                <button class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#catAboutCollapse" aria-expanded="false" aria-controls="catAboutCollapse">
+                    <i class="bi bi-chevron-down me-1"></i>जानकारी देखें
+                </button>
+            </div>
+            <div class="collapse mt-3 pt-2 border-top" id="catAboutCollapse">
+                <div class="text-secondary small mb-0" style="line-height: 1.6;">
+                    <?php echo $catParagraphHindi; ?>
                 </div>
             </div>
         </div>

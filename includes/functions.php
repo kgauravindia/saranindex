@@ -291,6 +291,30 @@ function getAllSubcategories() {
     return [];
 }
 
+function getHeaderCategoriesWithSubcategories() {
+    static $cache = null;
+    if ($cache !== null) {
+        return $cache;
+    }
+    $cats = getCategories();
+    $subs = getAllSubcategories();
+    $grouped = [];
+    foreach ($subs as $s) {
+        $cid = (int)($s['category_id'] ?? 0);
+        if (!isset($grouped[$cid])) {
+            $grouped[$cid] = [];
+        }
+        $grouped[$cid][] = $s;
+    }
+    foreach ($cats as &$c) {
+        $cid = (int)($c['id'] ?? 0);
+        $c['subcategories'] = $grouped[$cid] ?? [];
+    }
+    unset($c);
+    $cache = $cats;
+    return $cache;
+}
+
 function getSubcategoriesByCategorySlug($category_slug = '') {
     $db = getDB();
     if ($db) {

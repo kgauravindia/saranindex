@@ -88,8 +88,8 @@ if (empty($top_categories)) {
         <h1 class="display-4 fw-bolder font-heading text-white mb-2 tracking-tight" style="text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);">
             सारण को डिजिटली जोड़ते हुए
         </h1>
-        <p class="lead text-white-50 mx-auto mb-4" style="max-width: 720px; font-size: 1.15rem; color: #f1f5f9 !important; line-height: 1.6; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);">
-            <strong>सारण जिला (छपरा)</strong> का विश्वसनीय डिजिटल निर्देशिका एवं नागरिक पोर्टल। सभी 20 प्रखंडों, 318 ग्राम पंचायतों एवं 1,800+ गांवों में 15,000+ सत्यापित निर्देशिकाएं खोजें।
+        <p class="lead text-white-50 mx-auto mb-4" style="max-width: 680px; font-size: 1.1rem; color: #f1f5f9 !important; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);">
+            <strong>सारण जिला (छपरा)</strong> की स्थानीय व्यापार, सेवा और नागरिक निर्देशिका।
         </p>
 
         <!-- Prominent Unified Search Bar -->
@@ -122,16 +122,13 @@ if (empty($top_categories)) {
 
         <!-- Popular Quick Search Suggestions -->
         <div class="d-flex align-items-center justify-content-center flex-wrap gap-2 pt-2">
-            <span class="text-white-50 small fw-semibold me-1"><i class="bi bi-lightning-charge-fill text-warning me-1"></i>लोकप्रिय:</span>
-            <a href="pincode.php" class="hero-tag-pill"><i class="bi bi-mailbox2 text-info me-1"></i> पिन कोड व डाकघर</a>
-            <a href="ifsc.php" class="hero-tag-pill"><i class="bi bi-bank2 text-warning me-1"></i> बैंक IFSC</a>
-            <a href="search.php?q=Doctor" class="hero-tag-pill"><i class="bi bi-heart-pulse text-warning me-1"></i> डॉक्टर</a>
-            <a href="search.php?q=School" class="hero-tag-pill"><i class="bi bi-mortarboard text-warning me-1"></i> स्कूल एवं कॉलेज</a>
-            <a href="panchayat" class="hero-tag-pill"><i class="bi bi-building text-info me-1"></i> 318 पंचायतें</a>
-            <a href="search.php?q=Ward+Member" class="hero-tag-pill"><i class="bi bi-people text-info me-1"></i> वार्ड सदस्य एवं पंच</a>
-            <a href="emergency" class="hero-tag-pill"><i class="bi bi-shield-exclamation text-warning me-1"></i> आपातकालीन 24x7</a>
-            <a href="category/legal" class="hero-tag-pill"><i class="bi bi-briefcase text-primary me-1"></i> वकील एवं कानूनी सेवा</a>
-            <a href="bus" class="hero-tag-pill"><i class="bi bi-bus-front text-info me-1"></i> बस समय सारणी</a>
+            <span class="text-white-50 small fw-semibold me-1">लोकप्रिय:</span>
+            <a href="pincode.php" class="hero-tag-pill">पिन कोड</a>
+            <a href="ifsc.php" class="hero-tag-pill">बैंक IFSC</a>
+            <a href="search.php?q=Doctor" class="hero-tag-pill">डॉक्टर</a>
+            <a href="search.php?q=School" class="hero-tag-pill">स्कूल</a>
+            <a href="panchayat" class="hero-tag-pill">पंचायतें</a>
+            <a href="emergency" class="hero-tag-pill">आपातकालीन 24x7</a>
         </div>
     </div>
 </section>
@@ -337,12 +334,9 @@ if (empty($top_categories)) {
         <div class="card border-0 rounded-4 shadow-sm mt-4 p-4 text-white overflow-hidden position-relative" style="background: linear-gradient(135deg, #091e3a 0%, #103766 100%);">
             <div class="row align-items-center position-relative z-1">
                 <div class="col-lg-8 mb-3 mb-lg-0">
-                    <span class="badge bg-warning text-dark fw-bold rounded-pill px-3 py-1 mb-2">
-                        <i class="bi bi-patch-check-fill me-1"></i>आधिकारिक अधिकारी निर्देशिका
-                    </span>
-                    <h3 class="fw-bold font-heading text-white mb-1 fs-4">सारण जिला प्रशासन: कौन-कौन हैं (Who's Who)</h3>
+                    <h3 class="fw-bold font-heading text-white mb-1 fs-4">सारण जिला प्रशासन: अधिकारी निर्देशिका (Who's Who)</h3>
                     <p class="text-white-50 small mb-0">
-                        जिलाधिकारी श्री वैभव श्रीवास्तव (भा.प्र.से.), वरीय पुलिस अधीक्षक श्री रौशन कुमार (भा.पु.से.), डीडीसी श्री लक्ष्मण तिवारी (भा.प्र.से.), एसडीओ, बीडीओ, सीओ एवं अन्य विभागाध्यक्षों की आधिकारिक संपर्क सूची।
+                        जिलाधिकारी, एसएसपी, डीडीसी, एसडीओ, बीडीओ, सीओ एवं विभागाध्यक्षों की आधिकारिक संपर्क सूची।
                     </p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
@@ -357,34 +351,21 @@ if (empty($top_categories)) {
         <div class="card border-0 rounded-4 shadow-sm mt-3 p-4 bg-white border overflow-hidden position-relative">
             <div class="row align-items-center g-3">
                 <div class="col-lg-7">
-                    <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                        <span class="badge bg-primary text-white fw-bold rounded-pill px-3 py-1 small">
-                            <i class="bi bi-mailbox2 me-1"></i>आधिकारिक भारतीय डाक निर्देशिका
-                        </span>
-                        <span class="badge bg-warning-subtle text-dark border border-warning-subtle rounded-pill px-2.5 py-1 small fw-semibold">
-                            <i class="bi bi-geo-alt-fill text-danger me-1"></i>सारण जिला (छपरा)
-                        </span>
-                    </div>
                     <h3 class="fw-bold font-heading text-dark mb-1 fs-4">
-                        सारण डाकघर एवं पिन कोड निर्देशिका (Postal & PIN Codes)
+                        सारण डाकघर एवं पिन कोड निर्देशिका
                     </h3>
                     <p class="text-secondary small mb-3">
-                        सारण जिले के सभी 20 प्रखंडों, मुख्य प्रधान डाकघर (H.O), उप-डाकघर (S.O), शाखा डाकघर (B.O) और 1,800+ गांवों की संपूर्ण सूची व पिन कोड खोजें।
+                        सारण जिले के सभी डाकघरों और गांवों का पिन कोड खोजें।
                     </p>
 
                     <!-- Popular PIN Code Quick Chips -->
-                    <div class="d-flex flex-wrap gap-1.5 align-items-center">
-                        <span class="text-muted extra-small fw-bold text-uppercase me-1"><i class="bi bi-pin-map-fill text-danger"></i> मुख्य पिन कोड:</span>
-                        <a href="pincode.php?code=841301" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841301 <small class="text-muted">(छपरा सदर)</small></a>
-                        <a href="pincode.php?code=841419" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841419 <small class="text-muted">(मिर्जापुर / अमनौर)</small></a>
-                        <a href="pincode.php?code=841418" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841418 <small class="text-muted">(मढ़ौरा)</small></a>
-                        <a href="pincode.php?code=841101" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841101 <small class="text-muted">(सोनपुर)</small></a>
-                        <a href="pincode.php?code=841219" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841219 <small class="text-muted">(परसा)</small></a>
-                        <a href="pincode.php?code=841207" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841207 <small class="text-muted">(दिघवारा)</small></a>
-                        <a href="pincode.php?code=841208" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841208 <small class="text-muted">(एकमा)</small></a>
-                        <a href="pincode.php?code=841403" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841403 <small class="text-muted">(बनियापुर)</small></a>
-                        <a href="pincode.php?code=841417" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841417 <small class="text-muted">(मशरक)</small></a>
-                        <a href="pincode.php?code=841311" class="badge bg-light text-dark border rounded-pill px-2.5 py-1 text-decoration-none fw-semibold">841311 <small class="text-muted">(गरखा)</small></a>
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                        <span class="text-muted small fw-semibold me-1">मुख्य पिन कोड:</span>
+                        <a href="pincode.php?code=841301" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841301 (छपरा)</a>
+                        <a href="pincode.php?code=841101" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841101 (सोनपुर)</a>
+                        <a href="pincode.php?code=841418" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841418 (मढ़ौरा)</a>
+                        <a href="pincode.php?code=841208" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841208 (एकमा)</a>
+                        <a href="pincode.php?code=841417" class="badge bg-light text-dark border rounded-pill px-2 py-1 text-decoration-none fw-semibold">841417 (मशरक)</a>
                     </div>
                 </div>
 
@@ -503,24 +484,17 @@ if (empty($top_categories)) {
         <div class="p-4 p-md-5 rounded-4 shadow-sm border" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);">
             <div class="row align-items-center g-4">
                 <div class="col-lg-7">
-                    <span class="badge bg-primary text-white fw-bold px-3 py-1 rounded-pill mb-2 small">मुफ़्त सार्वजनिक निर्देशिका</span>
                     <h3 class="fw-bold font-heading text-dark mb-2">सारण में आपका व्यापार या सेवा है?</h3>
                     <p class="text-secondary mb-0" style="max-width: 650px; line-height: 1.6;">
-                        <strong>सारण इंडेक्स</strong> पर अपनी दुकान, अस्पताल/क्लिनिक, स्कूल, वकालत या सेवा को मुफ़्त में पंजीकृत करें। छपरा और सभी 20 प्रखंडों से प्रतिदिन सर्च करने वाले हजारों नागरिकों से सीधे जुड़ें।
+                        <strong>सारण इंडेक्स</strong> पर अपनी दुकान, क्लिनिक, स्कूल या सेवा को मुफ़्त में पंजीकृत करें।
                     </p>
                 </div>
                 <div class="col-lg-5 text-lg-end">
                     <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
-                        <a href="add-contact" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow-sm">
+                        <a href="add-contact" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm">
                             <i class="bi bi-plus-circle me-1"></i> मुफ़्त लिस्टिंग जोड़ें
                         </a>
-                        <a href="../registration-form.pdf" target="_blank" rel="noopener" class="btn btn-success rounded-pill px-3.5 py-2.5 fw-bold shadow-sm">
-                            <i class="bi bi-file-earmark-pdf me-1"></i> पंजीकरण फॉर्म (PDF)
-                        </a>
-                        <a href="registration-help" class="btn btn-outline-primary rounded-pill px-3.5 py-2.5 fw-semibold">
-                            <i class="bi bi-question-circle me-1"></i> पंजीकरण सहायता
-                        </a>
-                        <a href="dashboard" class="btn btn-outline-secondary rounded-pill px-3.5 py-2.5 fw-semibold">
+                        <a href="dashboard" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold">
                             <i class="bi bi-shield-check me-1"></i> व्यापार क्लेम करें
                         </a>
                     </div>

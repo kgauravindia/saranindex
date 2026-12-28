@@ -118,9 +118,6 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
                     <a href="electricity" class="footer-link">
                         <i class="bi bi-lightning-charge-fill text-warning me-1"></i> विद्युत विभाग (NBPDCL)
                     </a>
-                    <a href="sonpur-mela" class="footer-link">
-                        <i class="bi bi-fire text-warning me-1"></i> सोनपुर मेला
-                    </a>
                     <a href="pricing" class="footer-link">
                         <i class="bi bi-star-fill text-warning me-1"></i> प्रमाणित व्यापार
                     </a>
@@ -132,14 +129,13 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
                 <h6 class="footer-heading">त्वरित लिंक</h6>
                 <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
                     <li><a href="./" class="footer-link"><i class="bi bi-chevron-right text-warning"></i> मुख्य पृष्ठ</a></li>
-                    <li><a href="sonpur-mela" class="footer-link"><i class="bi bi-fire text-warning"></i> हरिहर क्षेत्र सोनपुर मेला</a></li>
-                    <li><a href="hindi/today" class="footer-link"><i class="bi bi-calendar2-day-fill text-warning"></i> आज सारण में</a></li>
+                    <li><a href="today" class="footer-link"><i class="bi bi-calendar2-day-fill text-warning"></i> आज सारण में</a></li>
                     <li><a href="search-names" class="footer-link"><i class="bi bi-chevron-right text-warning"></i> नागरिक निर्देशिका</a></li>
                     <li><a href="blocks" class="footer-link"><i class="bi bi-chevron-right text-warning"></i> सभी 20 प्रखंड</a></li>
                     <li><a href="pincode.php" class="footer-link"><i class="bi bi-mailbox2 text-warning"></i> पिन कोड सूची</a></li>
-                    <li><a href="hindi/ifsc.php" class="footer-link"><i class="bi bi-bank2 text-warning"></i> बैंक IFSC खोजें</a></li>
+                    <li><a href="ifsc.php" class="footer-link"><i class="bi bi-bank2 text-warning"></i> बैंक IFSC खोजें</a></li>
                     <li><a href="categories" class="footer-link"><i class="bi bi-chevron-right text-warning"></i> सभी श्रेणियां</a></li>
-                    <li><a href="hindi/business/" class="footer-link"><i class="bi bi-lightbulb-fill text-warning"></i> 90 बिज़नेस टिप्स</a></li>
+                    <li><a href="business/" class="footer-link"><i class="bi bi-lightbulb-fill text-warning"></i> 90 बिज़नेस टिप्स</a></li>
                     <li><a href="blog/" class="footer-link"><i class="bi bi-chevron-right text-warning"></i> ब्लॉग एवं गाइड</a></li>
                     <li><a href="about" class="footer-link"><i class="bi bi-chevron-right text-warning"></i> हमारे बारे में</a></li>
                 </ul>
@@ -190,79 +186,6 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
                     <a href="<?php echo $social_wa; ?>" target="_blank" class="btn btn-sm btn-primary rounded-pill px-3 py-2 w-100 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2 mt-1">
                         <i class="bi bi-whatsapp fs-6"></i> व्हाट्सएप चैनल से जुड़ें
                     </a>
-                    <div class="mt-3 text-center">
-                        <span class="badge bg-warning-subtle text-warning border border-warning border-opacity-50 rounded-pill fw-semibold px-3 py-1.5" style="font-size: 0.78rem;">
-                            <i class="bi bi-shield-check me-1"></i> निजी डिजिटल निर्देशिका
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Business by Block Tag Cloud Section -->
-        <div class="row pt-4 mt-4 border-top border-secondary">
-            <div class="col-12">
-                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-                    <h6 class="footer-heading mb-0">
-                        <i class="bi bi-geo-alt-fill me-1"></i>प्रखंड वार व्यावसायिक निर्देशिका (सारण के सभी 20 प्रखंड)
-                    </h6>
-                    <a href="blocks" class="small text-warning text-decoration-none hover-white"><i class="bi bi-grid-fill me-1"></i>प्रखंड सूची देखें</a>
-                </div>
-                <div class="d-flex flex-wrap gap-1.5 text-white-50 small">
-                    <?php 
-                    if (!function_exists('getBlocks')) {
-                        @include_once __DIR__ . '/../../includes/functions.php';
-                    }
-                    $footer_blocks = function_exists('getBlocks') ? getBlocks() : [];
-                    if (!empty($footer_blocks)):
-                        foreach ($footer_blocks as $fblk):
-                            $bName = preg_replace('/\s+Sadar$/i', '', $fblk['block_name'] ?? $fblk['name'] ?? '');
-                    ?>
-                        <a href="search.php?q=&category=&block=<?php echo urlencode($fblk['slug']); ?>" class="block-pill-chip">
-                            <i class="bi bi-pin-map-fill text-warning"></i> Business in <?php echo sanitizeInput($bName); ?>
-                        </a>
-                    <?php 
-                        endforeach;
-                    else:
-                        $default_blocks = [
-                            'chapra-sadar' => 'Chapra', 'ekma' => 'Ekma', 'marhaura' => 'Marhaura',
-                            'sonpur' => 'Sonepur', 'garkha' => 'Garkha', 'parsa' => 'Parsa',
-                            'dighwara' => 'Dighwara', 'amanour' => 'Amanour', 'baniapur' => 'Baniapur',
-                            'taraiya' => 'Taraiya', 'isuapur' => 'Isuapur', 'lahladpur' => 'Lahladpur',
-                            'manjhi' => 'Manjhi', 'maker' => 'Maker', 'nagra' => 'Nagra',
-                            'mashrakh' => 'Mashrakh', 'panapur' => 'Panapur', 'rivilganj' => 'Revelganj'
-                        ];
-                        foreach ($default_blocks as $bslug => $bname):
-                    ?>
-                        <a href="search.php?q=&category=&block=<?php echo $bslug; ?>" class="block-pill-chip">
-                            <i class="bi bi-pin-map-fill text-warning"></i> Business in <?php echo $bname; ?>
-                        </a>
-                    <?php 
-                        endforeach;
-                    endif; 
-                    ?>
-                </div>
-            </div>
-        </div>
-
-        <!-- District Heritage, Rivers & Canal Knowledge Guides -->
-        <div class="row pt-3 mt-3 border-top border-secondary border-opacity-50">
-            <div class="col-12">
-                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2.5">
-                    <h6 class="footer-heading mb-0 text-white-50" style="font-size: 0.82rem; letter-spacing: 0.04em;">
-                        <i class="bi bi-compass-fill text-warning me-1"></i>सारण जिला ऐतिहासिक धरोहर, नदियां एवं नहर मार्गदर्शिका
-                    </h6>
-                </div>
-                <div class="d-flex flex-wrap gap-2 text-white-50 small">
-                    <a href="history" class="block-pill-chip" title="सारण का गौरवशाली इतिहास एवं ऐतिहासिक धरोहर">
-                        <i class="bi bi-hourglass-split text-warning"></i> सारण का गौरवशाली इतिहास
-                    </a>
-                    <a href="river" class="block-pill-chip" title="सारण की प्रमुख नदियां (गंगा, सरयू, गंडक)">
-                        <i class="bi bi-water text-info"></i> सारण की प्रमुख नदियां (गंगा, सरयू, गंडक)
-                    </a>
-                    <a href="nahar" class="block-pill-chip" title="सारण की नहरें (गंडक परियोजना)">
-                        <i class="bi bi-bezier2 text-info"></i> सारण की नहरें (गंडक परियोजना)
-                    </a>
                 </div>
             </div>
         </div>
@@ -270,14 +193,9 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
         <!-- Bottom Copyright Bar -->
         <div class="d-flex flex-column flex-md-row align-items-center justify-content-between pt-4 mt-4 border-top border-secondary text-white-50 small gap-3">
             <p class="mb-0 text-center text-md-start">
-                &copy; <?php echo date('Y'); ?> <strong>सारण इंडेक्स</strong>. सर्वाधिकार सुरक्षित। डिज़ाइन एवं संचालित: 
+                &copy; <?php echo date('Y'); ?> <strong>सारण इंडेक्स</strong>. सर्वाधिकार सुरक्षित। संचालित: 
                 <a href="http://offerplant.com" target="_blank" class="text-warning text-decoration-none fw-bold">ऑफ़रप्लांट टेक्नोलॉजीज प्राइवेट लिमिटेड</a>
             </p>
-            <div class="d-flex align-items-center gap-2">
-                <span class="badge bg-dark border border-secondary text-white-50 rounded-pill px-3 py-1.5">
-                    <i class="bi bi-heart-fill text-warning me-1"></i> सारण जिला (बिहार) के लिए समर्पित
-                </span>
-            </div>
             <div class="d-flex gap-3">
                 <a href="privacy-policy" class="text-white-50 text-decoration-none footer-link">गोपनीयता नीति</a>
                 <span>•</span>

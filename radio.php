@@ -85,39 +85,27 @@ require_once __DIR__ . '/includes/header.php';
             <span class="small fw-semibold text-muted"><i class="bi bi-geo-alt-fill text-danger me-1"></i>Chapra, Saran District, Bihar</span>
         </div>
         <div class="card-body p-4">
-            <div class="row align-items-center g-4">
-                <div class="col-lg-7">
-                    <h2 class="h4 fw-bold font-heading text-dark mb-2">
-                        <a href="radio/mayur" class="text-dark text-decoration-none"><i class="bi bi-mic-fill text-warning me-2"></i>Radio Mayur 90.8 FM – Chapra (Saran)</a>
-                    </h2>
-                    <p class="text-secondary small mb-3">
-                        Saran District's pioneering community FM radio station broadcasting local news, Bhojpuri culture, education, health awareness, youth shows, and community voices from Chapra.
-                    </p>
-                    <div class="d-flex flex-wrap gap-2">
-                        <a href="radio/mayur" class="btn btn-dark rounded-pill px-3.5 py-2 fw-bold btn-sm">
-                            <i class="bi bi-broadcast me-1"></i> Channel Page
-                        </a>
-                        <a href="https://play.google.com/store/apps/details?id=com.sandhyatech.radiomayur&hl=en_IN" target="_blank" rel="noopener nofollow" class="btn btn-success rounded-pill px-3.5 py-2 fw-bold btn-sm">
-                            <i class="bi bi-google-play me-1"></i> Android App (Play Store)
-                        </a>
-                        <a href="https://www.youtube.com/c/RadioMayur908FMChapraBihar" target="_blank" rel="noopener nofollow" class="btn btn-danger rounded-pill px-3.5 py-2 fw-bold btn-sm">
-                            <i class="bi bi-youtube me-1"></i> YouTube Channel
-                        </a>
-                        <a href="https://www.facebook.com/radiomayur/" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary rounded-pill px-3.5 py-2 fw-bold btn-sm">
-                            <i class="bi bi-facebook me-1"></i> Facebook
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-5">
-                    <div class="p-3 bg-light rounded-4 border small">
-                        <div class="fw-bold text-dark mb-2"><i class="bi bi-info-circle-fill text-primary me-1"></i> Quick Station Details</div>
-                        <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">Frequency</span><strong class="text-dark">90.8 FM</strong></div>
-                        <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">Location</span><strong class="text-dark">Chapra, Saran</strong></div>
-                        <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">Language</span><strong class="text-dark">Hindi &amp; Bhojpuri</strong></div>
-                        <div class="d-flex justify-content-between pt-1"><span class="text-muted">Category</span><strong class="text-dark">Community Radio</strong></div>
-                    </div>
-                </div>
+            <h2 class="h4 fw-bold font-heading text-dark mb-2">
+                <a href="radio/mayur" class="text-dark text-decoration-none"><i class="bi bi-mic-fill text-warning me-2"></i>Radio Mayur 90.8 FM – Chapra (Saran)</a>
+            </h2>
+            <p class="text-secondary small mb-3">
+                Saran District's community FM radio station broadcasting local news, Bhojpuri culture, education, and community programs from Chapra.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="radio/mayur" class="btn btn-dark rounded-pill px-3 py-2 fw-semibold btn-sm">
+                    <i class="bi bi-broadcast me-1"></i> Channel Page
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.sandhyatech.radiomayur&hl=en_IN" target="_blank" rel="noopener nofollow" class="btn btn-primary rounded-pill px-3 py-2 fw-semibold btn-sm">
+                    <i class="bi bi-google-play me-1"></i> Android App
+                </a>
+                <a href="https://www.youtube.com/c/RadioMayur908FMChapraBihar" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary rounded-pill px-3 py-2 fw-semibold btn-sm">
+                    <i class="bi bi-youtube me-1"></i> YouTube
+                </a>
+                <a href="https://www.facebook.com/radiomayur/" target="_blank" rel="noopener nofollow" class="btn btn-outline-primary rounded-pill px-3 py-2 fw-semibold btn-sm">
+                    <i class="bi bi-facebook me-1"></i> Facebook
+                </a>
             </div>
+        </div>
         </div>
     </div>
 
