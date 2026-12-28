@@ -31,7 +31,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = sanitizeInput($_POST['description'] ?? '');
     $plan_type = isset($_POST['plan_type']) && in_array($_POST['plan_type'], ['FREE', 'GOLD', 'PLATINUM']) ? $_POST['plan_type'] : 'FREE';
 
-    if (!empty($title) && !empty($category_id) && !empty($mobile) && !empty($block_id)) {
+    $cleanMob = preg_replace('/[^0-9]/', '', $mobile);
+    if (strlen($cleanMob) === 12 && strpos($cleanMob, '91') === 0) $cleanMob = substr($cleanMob, 2);
+    elseif (strlen($cleanMob) === 11 && strpos($cleanMob, '0') === 0) $cleanMob = substr($cleanMob, 1);
+
+    $cleanWa = preg_replace('/[^0-9]/', '', $whatsapp);
+    if (strlen($cleanWa) === 12 && strpos($cleanWa, '91') === 0) $cleanWa = substr($cleanWa, 2);
+    elseif (strlen($cleanWa) === 11 && strpos($cleanWa, '0') === 0) $cleanWa = substr($cleanWa, 1);
+
+    if (empty($title) || empty($category_id) || empty($mobile) || empty($block_id)) {
+        $error_msg = "कृपया सभी आवश्यक फ़ील्ड (नाम, श्रेणी, प्रखंड और मोबाइल नंबर) भरें।";
+    } elseif (!preg_match('/^[6-9][0-9]{9}$/', $cleanMob)) {
+        $error_msg = "कृपया एक मान्य 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें (6, 7, 8 या 9 से शुरू)।";
+    } elseif (!empty($cleanWa) && !preg_match('/^[6-9][0-9]{9}$/', $cleanWa)) {
+        $error_msg = "कृपया एक मान्य 10 अंकों का व्हाट्सएप नंबर दर्ज करें (6, 7, 8 या 9 से शुरू)।";
+    } else {
+        $mobile = $cleanMob;
+        $whatsapp = $cleanWa;
         $db = getDB();
         if ($db) {
             try {
@@ -440,7 +456,7 @@ require_once __DIR__ . '/includes/header.php';
                                     </label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-secondary-subtle text-muted">+91</span>
-                                        <input type="tel" name="mobile" class="form-control border-secondary-subtle rounded-end-3 py-2.5" required maxlength="10" value="<?php echo htmlspecialchars($_POST['mobile'] ?? ($currentUser['mobile'] ?? '')); ?>">
+                                        <input type="tel" name="mobile" class="form-control border-secondary-subtle rounded-end-3 py-2.5" required maxlength="10" pattern="[6-9][0-9]{9}" inputmode="numeric" title="6-9 से शुरू होने वाला 10 अंकों का मान्य मोबाइल नंबर दर्ज करें" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" value="<?php echo htmlspecialchars($_POST['mobile'] ?? ($currentUser['mobile'] ?? '')); ?>">
                                     </div>
                                 </div>
 
@@ -451,7 +467,7 @@ require_once __DIR__ . '/includes/header.php';
                                     </label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-secondary-subtle text-success"><i class="bi bi-whatsapp"></i></span>
-                                        <input type="tel" name="whatsapp" class="form-control border-secondary-subtle rounded-end-3 py-2.5" maxlength="10" value="<?php echo htmlspecialchars($_POST['whatsapp'] ?? ($currentUser['whatsapp'] ?? ($currentUser['mobile'] ?? ''))); ?>">
+                                        <input type="tel" name="whatsapp" class="form-control border-secondary-subtle rounded-end-3 py-2.5" maxlength="10" pattern="[6-9][0-9]{9}" inputmode="numeric" title="6-9 से शुरू होने वाला 10 अंकों का मान्य व्हाट्सएप नंबर दर्ज करें" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" value="<?php echo htmlspecialchars($_POST['whatsapp'] ?? ($currentUser['whatsapp'] ?? ($currentUser['mobile'] ?? ''))); ?>">
                                     </div>
                                 </div>
 
