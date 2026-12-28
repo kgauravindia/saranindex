@@ -31,14 +31,14 @@ require_once __DIR__ . '/includes/header.php';
             <div>
                 <div class="d-inline-flex align-items-center gap-2 mb-2">
                     <span class="badge bg-warning text-dark fw-bold px-3 py-1 rounded-pill small">
-                        <i class="bi bi-broadcast me-1"></i> सारण एवं बिहार लाइव रेडियो
+                        <i class="bi bi-broadcast me-1"></i> सारण के पास के स्थानीय रेडियो चैनल
                     </span>
                     <a href="../radio" class="badge bg-white bg-opacity-10 text-white text-decoration-none px-3 py-1 rounded-pill small border border-white border-opacity-25">
                         <i class="bi bi-translate me-1"></i> View in English
                     </a>
                 </div>
                 <h1 class="fw-bolder font-heading text-white display-6 mb-2">
-                    सारण के पास के स्थानीय रेडियो चैनल
+                    सारण एवं बिहार लाइव रेडियो
                 </h1>
                 <p class="text-white-50 mb-0" style="max-width: 720px;">
                     सारण का अपना <strong>रेडियो मयूर 90.8 FM (छपरा)</strong>, <strong>विविध भारती पटना</strong>, <strong>आकाशवाणी पटना</strong> और बिहार के प्रमुख लाइव FM चैनल सुनें।

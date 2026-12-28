@@ -31,14 +31,14 @@ require_once __DIR__ . '/includes/header.php';
             <div>
                 <div class="d-inline-flex align-items-center gap-2 mb-2">
                     <span class="badge bg-warning text-dark fw-bold px-3 py-1 rounded-pill small">
-                        <i class="bi bi-broadcast me-1"></i> Saran &amp; Bihar Live Radio
+                        <i class="bi bi-broadcast me-1"></i> Local Radio Channels near Saran
                     </span>
                     <a href="hindi/radio" class="badge bg-white bg-opacity-10 text-white text-decoration-none px-3 py-1 rounded-pill small border border-white border-opacity-25">
                         <i class="bi bi-translate me-1"></i> हिंदी में सुनें
                     </a>
                 </div>
                 <h1 class="fw-bolder font-heading text-white display-6 mb-2">
-                    Local Radio Channels near Saran
+                    Saran &amp; Bihar Live Radio
                 </h1>
                 <p class="text-white-50 mb-0" style="max-width: 720px;">
                     Tune in to Saran's own <strong>Radio Mayur 90.8 FM (Chapra)</strong>, <strong>Vividh Bharati Patna</strong>, <strong>Akashvani Patna</strong>, and popular Bihar FM channels.
