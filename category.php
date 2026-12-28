@@ -184,6 +184,12 @@ $itemListSchema = [
         </div>
     <?php endif; ?>
 
+    <?php
+    $isRailSubcat = ($slug === 'transport' && $sub_slug === 'railway-stations');
+    $railStations = ($isRailSubcat && function_exists('getRailwayStations')) ? getRailwayStations() : [];
+    $totalEntriesCount = count($listings) + count($railStations);
+    ?>
+
     <!-- Selected Filter Title Bar -->
     <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
         <h2 class="fw-bold text-dark fs-5 mb-0">
@@ -193,18 +199,58 @@ $itemListSchema = [
                 All <?php echo sanitizeInput($selected_category['name']); ?> Listings
             <?php endif; ?>
         </h2>
-        <span class="text-muted small fw-medium"><?php echo count($listings); ?> verified entries</span>
+        <div class="d-flex align-items-center gap-2">
+            <?php if ($isRailSubcat): ?>
+                <a href="railway-stations" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
+                    <i class="bi bi-table me-1"></i>Full Station Table
+                </a>
+            <?php endif; ?>
+            <span class="text-muted small fw-medium"><?php echo $totalEntriesCount; ?> verified entries</span>
+        </div>
     </div>
 
     <!-- Listings Grid -->
     <div class="row g-3 g-md-4">
+        <?php if (!empty($railStations)): ?>
+            <?php foreach ($railStations as $st): ?>
+                <div class="col-12 col-md-6">
+                    <div class="card border shadow-sm rounded-4 p-3 p-md-4 bg-white h-100 hover-lift d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                <span class="badge bg-dark text-white font-monospace px-2 py-1"><?php echo htmlspecialchars($st['code']); ?></span>
+                                <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1 fw-semibold small"><?php echo htmlspecialchars($st['zone']); ?> • <?php echo htmlspecialchars($st['division']); ?></span>
+                            </div>
+                            <h3 class="h5 fw-bold font-heading text-dark mb-1">
+                                <a href="<?php echo htmlspecialchars(getRailwayStationUrl($st)); ?>" class="text-dark text-decoration-none">
+                                    <?php echo htmlspecialchars($st['name']); ?>
+                                </a>
+                            </h3>
+                            <?php if (!empty($st['name_hi'])): ?>
+                                <div class="text-muted small mb-2"><?php echo htmlspecialchars($st['name_hi']); ?> • <?php echo htmlspecialchars($st['station_type']); ?></div>
+                            <?php endif; ?>
+                            <div class="small text-secondary mb-3">
+                                <div><i class="bi bi-signpost-split text-primary me-1"></i><?php echo htmlspecialchars($st['line_name']); ?></div>
+                                <?php if (!empty($st['block_name'])): ?>
+                                    <div><i class="bi bi-geo-alt text-primary me-1"></i>Block / Area: <?php echo htmlspecialchars($st['block_name']); ?></div>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-top">
+                            <a href="<?php echo htmlspecialchars(getRailwayStationUrl($st)); ?>" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold w-100">
+                                View Station &amp; Trains <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        <?php endif; ?>
         <?php if (!empty($listings)): ?>
             <?php foreach ($listings as $item): ?>
                 <div class="col-12 col-md-6">
                     <?php echo renderListingCard($item); ?>
                 </div>
             <?php endforeach; ?>
-        <?php else: ?>
+        <?php elseif (empty($railStations)): ?>
             <div class="col-12">
                 <div class="text-center py-5 bg-white rounded-4 border">
                     <i class="bi bi-search text-muted display-4 mb-3 d-block"></i>
