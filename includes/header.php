@@ -157,10 +157,10 @@ $meta_description = $meta_description ?? 'Saran Index is the digital directory o
                             </li>
                             <li><a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="dashboard"><i class="bi bi-speedometer2 text-primary"></i> Dashboard</a></li>
                             <li><a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="my-listings"><i class="bi bi-list-stars text-warning"></i> My Listings</a></li>
-                            <li><a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="add-contact"><i class="bi bi-plus-circle text-success"></i> Add New Listing</a></li>
+                            <li><a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="add-contact"><i class="bi bi-plus-circle text-primary"></i> Add New Listing</a></li>
                             <li><a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="edit-profile"><i class="bi bi-person-gear text-secondary"></i> Edit Profile (<?php echo $headerCompletion['percentage']; ?>%)</a></li>
                             <li><hr class="dropdown-divider my-1"></li>
-                            <li><a class="dropdown-item small py-2 d-flex align-items-center gap-2 text-danger" href="logout"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                            <li><a class="dropdown-item small py-2 d-flex align-items-center gap-2 text-dark" href="logout"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
                         </ul>
                     </div>
                 <?php else: ?>
@@ -211,7 +211,7 @@ $meta_description = $meta_description ?? 'Saran Index is the digital directory o
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="./"><i class="bi bi-house-door text-primary me-2"></i>Home</a>
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="blocks"><i class="bi bi-geo-alt text-primary me-2"></i>Blocks</a>
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="village"><i class="bi bi-houses text-primary me-2"></i>Villages</a>
-        <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="railway-stations"><i class="bi bi-signpost-split text-danger me-2"></i>Railway Stations</a>
+        <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="railway-stations"><i class="bi bi-signpost-split text-primary me-2"></i>Railway Stations</a>
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="trains"><i class="bi bi-train-front text-primary me-2"></i>Trains</a>
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="radio"><i class="bi bi-broadcast text-warning me-2"></i>Local Radio</a>
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="in-media"><i class="bi bi-newspaper text-info me-2"></i>In Media</a>
@@ -219,7 +219,7 @@ $meta_description = $meta_description ?? 'Saran Index is the digital directory o
         <?php if (isUserLoggedIn()): ?>
             <a class="btn btn-outline-primary rounded-pill fw-bold" href="dashboard"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
             <a class="btn btn-outline-secondary rounded-pill fw-bold" href="my-listings"><i class="bi bi-list-stars me-1"></i>My Listings</a>
-            <a class="btn btn-outline-danger rounded-pill fw-bold" href="logout"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
+            <a class="btn btn-outline-secondary rounded-pill fw-bold" href="logout"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
         <?php else: ?>
             <a class="btn btn-outline-primary rounded-pill fw-bold" href="login"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
         <?php endif; ?>

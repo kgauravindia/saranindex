@@ -187,7 +187,7 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
                             <span>सोम – शनि: सुबह 9:00 – शाम 7:00</span>
                         </div>
                     </div>
-                    <a href="<?php echo $social_wa; ?>" target="_blank" class="btn btn-sm btn-success rounded-pill px-3 py-2 w-100 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2 mt-1">
+                    <a href="<?php echo $social_wa; ?>" target="_blank" class="btn btn-sm btn-primary rounded-pill px-3 py-2 w-100 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2 mt-1">
                         <i class="bi bi-whatsapp fs-6"></i> व्हाट्सएप चैनल से जुड़ें
                     </a>
                     <div class="mt-3 text-center">
@@ -261,7 +261,7 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
                         <i class="bi bi-water text-info"></i> सारण की प्रमुख नदियां (गंगा, सरयू, गंडक)
                     </a>
                     <a href="nahar" class="block-pill-chip" title="सारण की नहरें (गंडक परियोजना)">
-                        <i class="bi bi-bezier2 text-success"></i> सारण की नहरें (गंडक परियोजना)
+                        <i class="bi bi-bezier2 text-info"></i> सारण की नहरें (गंडक परियोजना)
                     </a>
                 </div>
             </div>
@@ -275,7 +275,7 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
             </p>
             <div class="d-flex align-items-center gap-2">
                 <span class="badge bg-dark border border-secondary text-white-50 rounded-pill px-3 py-1.5">
-                    <i class="bi bi-heart-fill text-danger me-1"></i> सारण जिला (बिहार) के लिए समर्पित
+                    <i class="bi bi-heart-fill text-warning me-1"></i> सारण जिला (बिहार) के लिए समर्पित
                 </span>
             </div>
             <div class="d-flex gap-3">
@@ -320,7 +320,7 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
                     </div>
                 </div>
                 <div class="p-3 bg-light rounded-3 border text-secondary small mb-3">
-                    <i class="bi bi-shield-x text-danger me-1 fs-6"></i>
+                    <i class="bi bi-shield-x text-primary me-1 fs-6"></i>
                     कृपया ध्यान दें: यह वेबसाइट किसी भी <strong>सरकारी विभाग, सरकारी प्राधिकरण, या राजनीतिक संगठन से संबद्ध, समर्थित या प्रतिनिधित्व नहीं करती है।</strong>
                 </div>
 

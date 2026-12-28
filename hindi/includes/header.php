@@ -152,10 +152,10 @@ $meta_description = $meta_description ?? 'सारण इंडेक्स स
                             </li>
                             <li><a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="dashboard"><i class="bi bi-speedometer2 text-primary"></i> डैशबोर्ड</a></li>
                             <li><a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="my-listings"><i class="bi bi-list-stars text-warning"></i> मेरी लिस्टिंग्स</a></li>
-                            <li><a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="add-contact"><i class="bi bi-plus-circle text-success"></i> नई लिस्टिंग जोड़ें</a></li>
+                            <li><a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="add-contact"><i class="bi bi-plus-circle text-primary"></i> नई लिस्टिंग जोड़ें</a></li>
                             <li><a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="edit-profile"><i class="bi bi-person-gear text-secondary"></i> प्रोफ़ाइल बदलें (<?php echo $headerCompletion['percentage']; ?>%)</a></li>
                             <li><hr class="dropdown-divider my-1"></li>
-                            <li><a class="dropdown-item small py-2 d-flex align-items-center gap-2 text-danger" href="logout"><i class="bi bi-box-arrow-right"></i> लॉगआउट</a></li>
+                            <li><a class="dropdown-item small py-2 d-flex align-items-center gap-2 text-dark" href="logout"><i class="bi bi-box-arrow-right"></i> लॉगआउट</a></li>
                         </ul>
                     </div>
                 <?php else: ?>
@@ -206,7 +206,7 @@ $meta_description = $meta_description ?? 'सारण इंडेक्स स
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="./"><i class="bi bi-house-door text-primary me-2"></i>होम</a>
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="blocks"><i class="bi bi-geo-alt text-primary me-2"></i>प्रखंड</a>
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="village"><i class="bi bi-houses text-primary me-2"></i>गाँव</a>
-        <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="railway-stations"><i class="bi bi-signpost-split text-danger me-2"></i>रेलवे स्टेशन</a>
+        <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="railway-stations"><i class="bi bi-signpost-split text-primary me-2"></i>रेलवे स्टेशन</a>
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="trains"><i class="bi bi-train-front text-primary me-2"></i>ट्रेनें</a>
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="radio"><i class="bi bi-broadcast text-warning me-2"></i>स्थानीय रेडियो</a>
         <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="in-media"><i class="bi bi-newspaper text-info me-2"></i>मीडिया में</a>
@@ -214,7 +214,7 @@ $meta_description = $meta_description ?? 'सारण इंडेक्स स
         <?php if (isUserLoggedIn()): ?>
             <a class="btn btn-outline-primary rounded-pill fw-bold" href="dashboard"><i class="bi bi-speedometer2 me-1"></i>डैशबोर्ड</a>
             <a class="btn btn-outline-secondary rounded-pill fw-bold" href="my-listings"><i class="bi bi-list-stars me-1"></i>मेरी लिस्टिंग्स</a>
-            <a class="btn btn-outline-danger rounded-pill fw-bold" href="logout"><i class="bi bi-box-arrow-right me-1"></i>लॉगआउट</a>
+            <a class="btn btn-outline-secondary rounded-pill fw-bold" href="logout"><i class="bi bi-box-arrow-right me-1"></i>लॉगआउट</a>
         <?php else: ?>
             <a class="btn btn-outline-primary rounded-pill fw-bold" href="login"><i class="bi bi-box-arrow-in-right me-1"></i>लॉगिन</a>
         <?php endif; ?>

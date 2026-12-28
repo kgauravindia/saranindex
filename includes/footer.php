@@ -187,7 +187,7 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
                             <span>Mon – Sat: 9:00 AM – 7:00 PM</span>
                         </div>
                     </div>
-                    <a href="<?php echo $social_wa; ?>" target="_blank" class="btn btn-sm btn-success rounded-pill px-3 py-2 w-100 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2 mt-1">
+                    <a href="<?php echo $social_wa; ?>" target="_blank" class="btn btn-sm btn-primary rounded-pill px-3 py-2 w-100 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2 mt-1">
                         <i class="bi bi-whatsapp fs-6"></i> Official WhatsApp Channel
                     </a>
                     <div class="mt-3 text-center">
@@ -261,7 +261,7 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
                         <i class="bi bi-water text-info"></i> Rivers of Saran (Ganga, Sarayu, Gandak)
                     </a>
                     <a href="nahar" class="block-pill-chip" title="Canals & Irrigation Network (Gandak Project)">
-                        <i class="bi bi-bezier2 text-success"></i> Canals & Irrigation (Gandak Project)
+                        <i class="bi bi-bezier2 text-info"></i> Canals & Irrigation (Gandak Project)
                     </a>
                 </div>
             </div>
@@ -275,7 +275,7 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
             </p>
             <div class="d-flex align-items-center gap-2">
                 <span class="badge bg-dark border border-secondary text-white-50 rounded-pill px-3 py-1.5">
-                    <i class="bi bi-heart-fill text-danger me-1"></i> Made for Saran District, Bihar
+                    <i class="bi bi-heart-fill text-warning me-1"></i> Made for Saran District, Bihar
                 </span>
             </div>
             <div class="d-flex gap-3">
@@ -320,7 +320,7 @@ $social_wa = defined('SOCIAL_WHATSAPP') ? SOCIAL_WHATSAPP : 'https://whatsapp.co
                     </div>
                 </div>
                 <div class="p-3 bg-light rounded-3 border text-secondary small mb-3">
-                    <i class="bi bi-shield-x text-danger me-1 fs-6"></i>
+                    <i class="bi bi-shield-x text-primary me-1 fs-6"></i>
                     Please note: This website is <strong>NOT associated with, affiliated with, endorsed by, or representing any Government Department, Government Authority, or Political Organization</strong>.
                 </div>
 

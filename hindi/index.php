@@ -123,22 +123,21 @@ if (empty($top_categories)) {
         <!-- Popular Quick Search Suggestions -->
         <div class="d-flex align-items-center justify-content-center flex-wrap gap-2 pt-2">
             <span class="text-white-50 small fw-semibold me-1"><i class="bi bi-lightning-charge-fill text-warning me-1"></i>लोकप्रिय:</span>
-            <a href="sonpur-mela" class="hero-tag-pill" style="background: rgba(245, 158, 11, 0.25); border-color: rgba(245, 158, 11, 0.6); color: #fef08a;"><i class="bi bi-fire text-warning me-1"></i> सोनपुर मेला</a>
-            <a href="pincode.php" class="hero-tag-pill" style="background: rgba(56, 189, 248, 0.25); border-color: rgba(56, 189, 248, 0.6); color: #bae6fd;"><i class="bi bi-mailbox2 text-info me-1"></i> पिन कोड व डाकघर</a>
+            <a href="pincode.php" class="hero-tag-pill"><i class="bi bi-mailbox2 text-info me-1"></i> पिन कोड व डाकघर</a>
             <a href="ifsc.php" class="hero-tag-pill"><i class="bi bi-bank2 text-warning me-1"></i> बैंक IFSC</a>
-            <a href="search.php?q=Doctor" class="hero-tag-pill"><i class="bi bi-heart-pulse text-danger me-1"></i> डॉक्टर</a>
+            <a href="search.php?q=Doctor" class="hero-tag-pill"><i class="bi bi-heart-pulse text-warning me-1"></i> डॉक्टर</a>
             <a href="search.php?q=School" class="hero-tag-pill"><i class="bi bi-mortarboard text-warning me-1"></i> स्कूल एवं कॉलेज</a>
             <a href="panchayat" class="hero-tag-pill"><i class="bi bi-building text-info me-1"></i> 318 पंचायतें</a>
-            <a href="search.php?q=Ward+Member" class="hero-tag-pill"><i class="bi bi-people text-success me-1"></i> वार्ड सदस्य एवं पंच</a>
-            <a href="emergency" class="hero-tag-pill"><i class="bi bi-shield-exclamation text-danger me-1"></i> आपातकालीन 24x7</a>
+            <a href="search.php?q=Ward+Member" class="hero-tag-pill"><i class="bi bi-people text-info me-1"></i> वार्ड सदस्य एवं पंच</a>
+            <a href="emergency" class="hero-tag-pill"><i class="bi bi-shield-exclamation text-warning me-1"></i> आपातकालीन 24x7</a>
             <a href="category/legal" class="hero-tag-pill"><i class="bi bi-briefcase text-primary me-1"></i> वकील एवं कानूनी सेवा</a>
             <a href="bus" class="hero-tag-pill"><i class="bi bi-bus-front text-info me-1"></i> बस समय सारणी</a>
         </div>
     </div>
 </section>
 
-<!-- Sleek Master Statistics Strip (Light, Clean & Balanced) -->
-<section class="py-4 bg-white border-bottom shadow-xs">
+<!-- Master Statistics Strip -->
+<section class="py-4 bg-white border-bottom">
     <div class="container">
         <div class="row g-3 text-center align-items-stretch">
             <div class="col-6 col-md-4 col-lg">
@@ -149,25 +148,25 @@ if (empty($top_categories)) {
             </div>
             <div class="col-6 col-md-4 col-lg">
                 <div class="p-3 rounded-4 bg-light border h-100 hover-lift">
-                    <div class="h3 fw-bold text-info mb-1 font-heading"><?php echo $total_blocks; ?></div>
+                    <div class="h3 fw-bold text-primary mb-1 font-heading"><?php echo $total_blocks; ?></div>
                     <div class="text-secondary small fw-semibold">सारण के प्रखंड</div>
                 </div>
             </div>
             <div class="col-6 col-md-4 col-lg">
                 <div class="p-3 rounded-4 bg-light border h-100 hover-lift">
-                    <div class="h3 fw-bold text-success mb-1 font-heading"><?php echo $total_panchayats; ?></div>
+                    <div class="h3 fw-bold text-primary mb-1 font-heading"><?php echo $total_panchayats; ?></div>
                     <div class="text-secondary small fw-semibold">ग्राम पंचायतें</div>
                 </div>
             </div>
             <div class="col-6 col-md-4 col-lg">
                 <div class="p-3 rounded-4 bg-light border h-100 hover-lift">
-                    <div class="h3 fw-bold text-warning mb-1 font-heading"><?php echo number_format($total_villages); ?>+</div>
+                    <div class="h3 fw-bold text-primary mb-1 font-heading"><?php echo number_format($total_villages); ?>+</div>
                     <div class="text-secondary small fw-semibold">राजस्व ग्राम (LGD)</div>
                 </div>
             </div>
             <div class="col-12 col-md-4 col-lg">
                 <div class="p-3 rounded-4 bg-light border h-100 hover-lift">
-                    <div class="h3 fw-bold text-dark mb-1 font-heading"><?php echo number_format($total_reps); ?>+</div>
+                    <div class="h3 fw-bold text-primary mb-1 font-heading"><?php echo number_format($total_reps); ?>+</div>
                     <div class="text-secondary small fw-semibold">निर्वाचित जनप्रतिनिधि</div>
                 </div>
             </div>
@@ -181,12 +180,9 @@ if (empty($top_categories)) {
     <div class="container">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
             <div>
-                <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 small fw-bold mb-1">
-                    <i class="bi bi-newspaper me-1"></i> प्रेस एवं मीडिया कवरेज
-                </span>
                 <h2 class="h4 fw-bold font-heading text-dark mb-0">मीडिया में सारण इंडेक्स</h2>
             </div>
-            <a href="in-media" class="btn btn-outline-primary btn-sm rounded-pill px-3.5 fw-bold">
+            <a href="in-media" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
                 सभी मीडिया देखें <i class="bi bi-arrow-right ms-1"></i>
             </a>
         </div>
@@ -198,12 +194,12 @@ if (empty($top_categories)) {
                 $hmBadge = !empty($hm['badge_hi']) ? $hm['badge_hi'] : $hm['badge_en'];
             ?>
                 <div class="col-md-4">
-                    <a href="<?php echo htmlspecialchars($hmLink); ?>" <?php echo $hmExt ? 'target="_blank" rel="noopener nofollow"' : ''; ?> class="card border shadow-2xs rounded-4 p-3 bg-light h-100 text-decoration-none hover-lift">
-                        <div class="d-flex align-items-center justify-content-between gap-2 mb-1.5">
-                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5 small fw-semibold"><?php echo htmlspecialchars($hmBadge); ?></span>
+                    <a href="<?php echo htmlspecialchars($hmLink); ?>" <?php echo $hmExt ? 'target="_blank" rel="noopener nofollow"' : ''; ?> class="card border shadow-sm rounded-4 p-3 bg-light h-100 text-decoration-none hover-lift">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1 small fw-semibold"><?php echo htmlspecialchars($hmBadge); ?></span>
                             <span class="small text-muted"><?php echo htmlspecialchars($hm['published_date']); ?></span>
                         </div>
-                        <div class="fw-bold text-dark small mb-1"><?php echo htmlspecialchars($hmTitle); ?></div>
+                        <div class="fw-bold text-dark small mb-2"><?php echo htmlspecialchars($hmTitle); ?></div>
                         <div class="small text-primary fw-semibold mt-auto">
                             <i class="bi <?php echo $hmExt ? 'bi-box-arrow-up-right' : 'bi-newspaper'; ?> me-1"></i><?php echo htmlspecialchars($hm['source_name']); ?>
                         </div>
@@ -220,10 +216,7 @@ if (empty($top_categories)) {
     <div class="container">
         <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
             <div>
-                <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-1.5 rounded-pill uppercase tracking-wider small">
-                    <i class="bi bi-grid-3x3-gap-fill me-1"></i>मुख्य श्रेणियां
-                </span>
-                <h2 class="fw-bold font-heading text-dark mt-2 mb-0 fs-2">निर्देशिका सेवाएं खोजें</h2>
+                <h2 class="fw-bold font-heading text-dark mb-1 fs-2">निर्देशिका सेवाएं खोजें</h2>
                 <p class="text-muted small mb-0">सारण जिले में सत्यापित फोन नंबर, पते और स्थानीय सेवाएं खोजें।</p>
             </div>
             <a href="categories" class="btn btn-outline-primary rounded-pill px-4 fw-semibold shadow-sm align-self-start align-self-md-auto">
@@ -242,10 +235,10 @@ if (empty($top_categories)) {
                         </div>
                         <div class="category-title text-truncate w-100"><?php echo sanitizeInput($catName); ?></div>
                         <?php if (!empty($cat['name']) && $cat['name'] !== $catName): ?>
-                            <div class="category-hindi text-truncate w-100 mb-1"><?php echo sanitizeInput($cat['name']); ?></div>
+                            <div class="category-hindi text-truncate w-100 mb-2"><?php echo sanitizeInput($cat['name']); ?></div>
                         <?php endif; ?>
                         <?php if (isset($cat['listing_count']) && $cat['listing_count'] > 0): ?>
-                            <span class="badge bg-light text-primary border rounded-pill mt-2 small fw-semibold px-2.5 py-1">
+                            <span class="badge bg-light text-primary border rounded-pill mt-auto small fw-semibold px-3 py-1">
                                 <?php echo number_format($cat['listing_count']); ?> निर्देशिकाएं
                             </span>
                         <?php endif; ?>
@@ -256,14 +249,11 @@ if (empty($top_categories)) {
     </div>
 </section>
 
-<!-- Saran Civic & Local Governance Hub (Grassroots Democracy Spotlight) -->
+<!-- Saran Civic & Local Governance Hub -->
 <section class="py-5 bg-white border-top border-bottom">
     <div class="container">
-        <div class="text-center mb-5">
-            <span class="badge bg-success-subtle text-success fw-bold px-3 py-1.5 rounded-pill small uppercase tracking-wider">
-                <i class="bi bi-shield-check me-1"></i>जमीनी लोकतंत्र
-            </span>
-            <h2 class="fw-bold font-heading text-dark mt-2 fs-2">सारण स्थानीय स्वशासन निर्देशिका</h2>
+        <div class="text-center mb-4">
+            <h2 class="fw-bold font-heading text-dark fs-2">सारण स्थानीय स्वशासन निर्देशिका</h2>
             <p class="text-muted mx-auto" style="max-width: 680px;">
                 राज्य निर्वाचन आयोग बिहार (<a href="https://sec.bihar.gov.in" target="_blank" rel="noopener noreferrer" class="text-primary text-decoration-none fw-semibold">sec.bihar.gov.in</a>) से सत्यापित जनप्रतिनिधियों, प्रशासनिक कार्यालयों एवं हलकों की संपूर्ण डिजिटल निर्देशिका।
             </p>
@@ -272,7 +262,7 @@ if (empty($top_categories)) {
         <div class="row g-4">
             <!-- 1. Gram Panchayats -->
             <div class="col-lg-3 col-md-6">
-                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-light hover-lift transition-all d-flex flex-column justify-content-between">
+                <div class="card h-100 border shadow-sm rounded-4 p-4 bg-light hover-lift transition-all d-flex flex-column justify-content-between">
                     <div>
                         <div class="rounded-circle bg-primary-subtle text-primary p-3 d-inline-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px;">
                             <i class="bi bi-building fs-4"></i>
@@ -281,7 +271,7 @@ if (empty($top_categories)) {
                         <p class="text-secondary small mb-3">सभी 20 प्रखंडों के मुखिया, सरपंच, उप-मुखिया एवं उप-सरपंच के सत्यापित प्रोफाइल।</p>
                     </div>
                     <div>
-                        <a href="panchayat" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold w-100">
+                        <a href="panchayat" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-2 fw-semibold w-100">
                             पंचायतें देखें <i class="bi bi-arrow-right ms-1"></i>
                         </a>
                     </div>
@@ -290,16 +280,16 @@ if (empty($top_categories)) {
 
             <!-- 2. Ward Members & Panch -->
             <div class="col-lg-3 col-md-6">
-                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-light hover-lift transition-all d-flex flex-column justify-content-between">
+                <div class="card h-100 border shadow-sm rounded-4 p-4 bg-light hover-lift transition-all d-flex flex-column justify-content-between">
                     <div>
-                        <div class="rounded-circle bg-success-subtle text-success p-3 d-inline-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px;">
+                        <div class="rounded-circle bg-primary-subtle text-primary p-3 d-inline-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px;">
                             <i class="bi bi-people-fill fs-4"></i>
                         </div>
                         <h4 class="fw-bold font-heading text-dark mb-1 fs-5">8,274 वार्ड नेतृत्व</h4>
                         <p class="text-secondary small mb-3">सारण के प्रत्येक गांव के 4,492 वार्ड सदस्य एवं 3,782 ग्राम कचहरी पंच।</p>
                     </div>
                     <div>
-                        <a href="search.php?q=Ward" class="btn btn-outline-success btn-sm rounded-pill px-3 fw-semibold w-100">
+                        <a href="search.php?q=Ward" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-2 fw-semibold w-100">
                             वार्ड सदस्य खोजें <i class="bi bi-arrow-right ms-1"></i>
                         </a>
                     </div>
@@ -308,16 +298,16 @@ if (empty($top_categories)) {
 
             <!-- 3. Panchayat Samiti (BDC) & Zila Parishad -->
             <div class="col-lg-3 col-md-6">
-                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-light hover-lift transition-all d-flex flex-column justify-content-between">
+                <div class="card h-100 border shadow-sm rounded-4 p-4 bg-light hover-lift transition-all d-flex flex-column justify-content-between">
                     <div>
-                        <div class="rounded-circle bg-info-subtle text-info p-3 d-inline-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px;">
+                        <div class="rounded-circle bg-primary-subtle text-primary p-3 d-inline-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px;">
                             <i class="bi bi-award-fill fs-4"></i>
                         </div>
                         <h4 class="fw-bold font-heading text-dark mb-1 fs-5">पंचायत समिति (BDC)</h4>
                         <p class="text-secondary small mb-3">452 निर्वाचित पंचायत समिति सदस्य एवं 47 जिला परिषद प्रतिनिधि।</p>
                     </div>
                     <div>
-                        <a href="search.php?q=Panchayat+Samiti" class="btn btn-outline-info btn-sm rounded-pill px-3 fw-semibold w-100">
+                        <a href="search.php?q=Panchayat+Samiti" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-2 fw-semibold w-100">
                             समिति सदस्य देखें <i class="bi bi-arrow-right ms-1"></i>
                         </a>
                     </div>
@@ -326,16 +316,16 @@ if (empty($top_categories)) {
 
             <!-- 4. Blocks & Villages (Maujas) -->
             <div class="col-lg-3 col-md-6">
-                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-light hover-lift transition-all d-flex flex-column justify-content-between">
+                <div class="card h-100 border shadow-sm rounded-4 p-4 bg-light hover-lift transition-all d-flex flex-column justify-content-between">
                     <div>
-                        <div class="rounded-circle bg-warning-subtle text-warning-emphasis p-3 d-inline-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px;">
+                        <div class="rounded-circle bg-primary-subtle text-primary p-3 d-inline-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px;">
                             <i class="bi bi-map-fill fs-4"></i>
                         </div>
                         <h4 class="fw-bold font-heading text-dark mb-1 fs-5">20 प्रखंड व 1,876 गांव</h4>
                         <p class="text-secondary small mb-3">अनुमंडल मुख्यालय, हलका वृत्त, पिन कोड, जनगणना आंकड़े और राजस्व मौजा।</p>
                     </div>
                     <div>
-                        <a href="blocks" class="btn btn-outline-warning text-dark btn-sm rounded-pill px-3 fw-semibold w-100">
+                        <a href="blocks" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-2 fw-semibold w-100">
                             सभी प्रखंड देखें <i class="bi bi-arrow-right ms-1"></i>
                         </a>
                     </div>
@@ -488,11 +478,11 @@ if (empty($top_categories)) {
 </section>
 
 <!-- 24/7 Emergency Helplines Quick Access Banner (Hindi) -->
-<section class="py-4 bg-danger text-white">
+<section class="py-4 bg-dark text-white">
     <div class="container">
         <div class="d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-3">
-                <div class="bg-white text-danger rounded-circle p-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 52px; height: 52px;">
+                <div class="bg-warning text-dark rounded-circle p-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 52px; height: 52px;">
                     <i class="bi bi-shield-exclamation fs-3"></i>
                 </div>
                 <div>
@@ -500,7 +490,7 @@ if (empty($top_categories)) {
                     <p class="mb-0 text-white-50 small">पुलिस (112) • एम्बुलेंस (108) • फायर (101) • सदर अस्पताल छपरा • ब्लड बैंक</p>
                 </div>
             </div>
-            <a href="emergency" class="btn btn-light text-danger fw-bold rounded-pill px-4 py-2 flex-shrink-0 shadow-sm">
+            <a href="emergency" class="btn btn-warning text-dark fw-bold rounded-pill px-4 py-2 flex-shrink-0 shadow-sm">
                 <i class="bi bi-telephone-fill me-1"></i> आपातकालीन निर्देशिका देखें <i class="bi bi-arrow-right ms-1"></i>
             </a>
         </div>
