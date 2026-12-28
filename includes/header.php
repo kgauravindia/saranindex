@@ -117,19 +117,11 @@ $meta_description = $meta_description ?? 'Saran Index is the digital directory o
             </div>
         </a>
 
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-label="Toggle navigation">
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileOffcanvasMenu" aria-controls="mobileOffcanvasMenu" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="mainNavbar" aria-labelledby="mainNavbarLabel" style="max-width: 84vw;">
-            <div class="offcanvas-header border-bottom d-lg-none">
-                <div class="d-flex align-items-center" id="mainNavbarLabel">
-                    <img src="assets/logo.png" alt="Saran Index Logo" width="36" height="36" class="me-2 rounded-2">
-                    <span class="fw-bold text-dark">Saran Index</span>
-                </div>
-                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#mainNavbar" aria-label="Close"></button>
-            </div>
-            <div class="offcanvas-body align-items-lg-center flex-column flex-lg-row w-100 gap-3 gap-lg-0">
+        <div class="collapse navbar-collapse d-none d-lg-flex" id="mainNavbar">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-semibold">
                 <li class="nav-item">
                     <a class="nav-link text-dark px-3" href="./"><i class="bi bi-house-door me-1"></i>Home</a>
@@ -142,7 +134,7 @@ $meta_description = $meta_description ?? 'Saran Index is the digital directory o
                 </li>
             </ul>
 
-            <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
+            <div class="d-flex align-items-center gap-2">
                 <?php if (isUserLoggedIn()): 
                     $headerUser = getLoggedInUser();
                     $headerCompletion = getUserProfileCompletionDetails($headerUser);
@@ -199,7 +191,46 @@ $meta_description = $meta_description ?? 'Saran Index is the digital directory o
                     <i class="bi bi-plus-lg me-1"></i>Add Listing
                 </a>
             </div>
-            </div>
         </div>
     </div>
 </nav>
+
+<!-- Mobile Left-Side Offcanvas Drawer (outside sticky-top nav) -->
+<div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="mobileOffcanvasMenu" aria-labelledby="mobileOffcanvasMenuLabel" style="width: 290px; max-width: 85vw;">
+    <div class="offcanvas-header border-bottom bg-light">
+        <div class="d-flex align-items-center" id="mobileOffcanvasMenuLabel">
+            <img src="assets/logo.png" alt="Saran Index Logo" width="36" height="36" class="me-2 rounded-2">
+            <div>
+                <div class="fw-bold text-dark lh-1" style="font-size: 0.95rem;">Saran Index</div>
+                <small class="text-muted" style="font-size: 0.7rem;">Saran Digital Directory</small>
+            </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-2 p-3">
+        <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="./"><i class="bi bi-house-door text-primary me-2"></i>Home</a>
+        <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="blocks"><i class="bi bi-geo-alt text-primary me-2"></i>Blocks</a>
+        <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="village"><i class="bi bi-houses text-primary me-2"></i>Villages</a>
+        <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="railway-stations"><i class="bi bi-signpost-split text-danger me-2"></i>Railway Stations</a>
+        <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="trains"><i class="bi bi-train-front text-primary me-2"></i>Trains</a>
+        <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="radio"><i class="bi bi-broadcast text-warning me-2"></i>Local Radio</a>
+        <a class="btn btn-light text-start fw-semibold rounded-3 py-2 px-3" href="in-media"><i class="bi bi-newspaper text-info me-2"></i>In Media</a>
+        <hr class="my-2">
+        <?php if (isUserLoggedIn()): ?>
+            <a class="btn btn-outline-primary rounded-pill fw-bold" href="dashboard"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
+            <a class="btn btn-outline-secondary rounded-pill fw-bold" href="my-listings"><i class="bi bi-list-stars me-1"></i>My Listings</a>
+            <a class="btn btn-outline-danger rounded-pill fw-bold" href="logout"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
+        <?php else: ?>
+            <a class="btn btn-outline-primary rounded-pill fw-bold" href="login"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
+        <?php endif; ?>
+        <a href="<?php echo htmlspecialchars($langSwitchUrl); ?>" class="btn btn-outline-warning text-dark border-warning rounded-pill fw-bold">
+            <i class="bi bi-translate me-1"></i>हिन्दी
+        </a>
+        <a href="search" class="btn btn-outline-secondary rounded-pill fw-semibold">
+            <i class="bi bi-search me-1"></i>Search Directory
+        </a>
+        <a href="add-listing" class="btn btn-primary rounded-pill fw-bold shadow-sm">
+            <i class="bi bi-plus-lg me-1"></i>Add Listing
+        </a>
+    </div>
+</div>
