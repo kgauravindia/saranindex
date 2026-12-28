@@ -1142,6 +1142,40 @@ footer a {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
+/* Global Mobile-Friendly Enhancements */
+@media (max-width: 767.98px) {
+    .display-4 {
+        font-size: 1.9rem !important;
+    }
+    .display-6 {
+        font-size: 1.45rem !important;
+    }
+    .hero-wrapper {
+        padding: 1.75rem 0 2.25rem !important;
+    }
+    .search-card {
+        flex-wrap: nowrap;
+        padding: 6px 8px !important;
+    }
+    .search-card .search-input {
+        font-size: 0.9rem !important;
+        min-width: 0;
+    }
+    .search-card .search-submit-btn {
+        padding: 8px 14px !important;
+        font-size: 0.85rem !important;
+        white-space: nowrap;
+    }
+    .table-responsive {
+        -webkit-overflow-scrolling: touch;
+    }
+    .card, .alert, .modal-body {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+}
+
+
 
 
 

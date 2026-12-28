@@ -94,6 +94,8 @@ $staticPages = [
     'hindi/trains'      => ['freq' => 'weekly',  'prio' => '0.9'],
     'in-media'          => ['freq' => 'weekly',  'prio' => '0.7'],
     'hindi/in-media'    => ['freq' => 'weekly',  'prio' => '0.7'],
+    'radio'             => ['freq' => 'weekly',  'prio' => '0.7'],
+    'hindi/radio'       => ['freq' => 'weekly',  'prio' => '0.7'],
     'site-map'          => ['freq' => 'weekly',  'prio' => '0.7'],
     'hindi/site-map'    => ['freq' => 'weekly',  'prio' => '0.7'],
     'hindi/about'       => ['freq' => 'monthly', 'prio' => '0.5'],
