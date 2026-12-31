@@ -1,4 +1,4 @@
-<?php
+ <?php
 require_once __DIR__ . '/includes/functions.php';
 
 $page_title = "सारण जिले की सभी ट्रेनें और स्टेशन समय-सारणी (CPR, SEE, CI) | सारण इंडेक्स";
